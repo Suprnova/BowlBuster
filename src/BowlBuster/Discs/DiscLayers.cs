@@ -25,6 +25,7 @@ namespace BowlBuster.Discs;
 public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSource
 {
     private const string HipExtension = ".HIP";
+    private const string Padding = nameof(Padding);
 
     private readonly Platform platform = profile.Platform switch
     {
@@ -52,9 +53,11 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
         if (layout.Locate(offset) is not { } location)
             return new LayerSlackName(layer, RefOf(((AssetEntry)layout.Entries[^1]).Asset), offset - layout.Length);
 
-        return location.Asset is { } asset
-            ? new LayerAssetName(layer, RefOf(asset), location.OffsetInEntry)
-            : new LayerPaddingName(layer, RefOf(location.Previous!.Asset), RefOf(location.Next!.Asset), location.OffsetInEntry);
+        if (location.Asset is not { } asset)
+            return new LayerPaddingName(layer, RefOf(location.Previous!.Asset), RefOf(location.Next!.Asset), location.OffsetInEntry);
+
+        var field = ViewOf(layer.Archive)!.Describe(asset).Locate(location.OffsetInEntry) is { Field: var entry } ? FieldOf(entry) : null;
+        return new LayerAssetName(layer, RefOf(asset), location.OffsetInEntry, field);
     }
 
     /// <inheritdoc/>
@@ -79,6 +82,18 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     }
 
     private static AssetRef RefOf(Asset asset) => new(asset.Id.Value, asset.Name, asset.Type.ToString());
+
+    /// <summary>
+    /// The field an entry of a field map names: a member, or a codec's padding. A read EvilHop hasn't named, the bytes a
+    /// codec passes over or leaves, and a payload's bytes name none.
+    /// </summary>
+    private static LiveField? FieldOf(FieldEntry entry) => entry.Path.Split('.')[^1] switch
+    {
+        FieldMap.Unnamed => null,
+        Padding => new LiveField(entry.Path, entry.Offset, entry.Size),
+        _ when entry.Surface is FieldSurface.Unmodeled => null,
+        _ => new LiveField(entry.Path, entry.Offset, entry.Size),
+    };
 
     /// <summary>
     /// The layer a block of <paramref name="blockSize"/> holds, when the disc has it and the size matches.

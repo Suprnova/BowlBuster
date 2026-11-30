@@ -47,13 +47,15 @@ public enum NamingDepth
 /// <param name="Layer">The archive and layer.</param>
 /// <param name="Asset">The asset.</param>
 /// <param name="OffsetInAsset">The offset from the asset's first byte.</param>
-public sealed record LayerAssetName(LayerId Layer, AssetRef Asset, uint OffsetInAsset) : RegionName
+/// <param name="Field">
+/// The asset's field that covers the offset, named by its member path in EvilHop's field map (<c>Physical.BaseId</c>,
+/// <c>Links[2].Params[1]</c>, <c>InitialValue.Padding</c>), or <see langword="null"/> when EvilHop doesn't name the
+/// bytes there: a read it hasn't named, or bytes it doesn't parse.
+/// </param>
+public sealed record LayerAssetName(LayerId Layer, AssetRef Asset, uint OffsetInAsset, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
-    public override NamingDepth Depth => NamingDepth.Identity;
-
-    /// <summary>Whether the offset is in the asset's first word, which holds a base asset's own ID.</summary>
-    public bool IsFirstWord => OffsetInAsset < sizeof(uint);
+    public override NamingDepth Depth => Field is not null ? NamingDepth.Field : NamingDepth.Identity;
 }
 
 /// <summary>

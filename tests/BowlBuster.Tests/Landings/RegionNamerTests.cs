@@ -8,7 +8,7 @@ public class RegionNamerTests
 {
     private static readonly PlatformProfile Platform = PlatformProfile.XboxNtscU;
     private static readonly LayerId Layer = new("TARG", 0);
-    private static readonly RegionName Named = new LayerAssetName(Layer, new AssetRef(1, "asset", "Counter"), 4);
+    private static readonly RegionName Named = new LayerAssetName(Layer, new AssetRef(1, "asset", "Counter"), 4, null);
 
     private static PlacedBlock Block(uint caller, LayerId? layer = null) =>
         new(0, 0, 0x6FFFF4, 0x700000, 0x800, new AllocRequest(0x800, 0x40, 0x700000, caller, layer));

@@ -24,18 +24,21 @@ public sealed class DiscLayersTests : IDisposable
     {
         WriteArchive("MN/mnui.HIP", initialValue: 3);
         WriteArchive("B1/b101.HOP", initialValue: 5);
+        WriteArchive("MN/tail.HIP", initialValue: 0, tail: [1, 2, 3, 4]);
         layers = new DiscLayers(disc.FullName, Platform);
     }
 
     public void Dispose() => disc.Delete(recursive: true);
 
-    private void WriteArchive(string path, short initialValue)
+    private void WriteArchive(string path, short initialValue, byte[]? tail = null)
     {
         var archive = Archive.Create(Serializer.Create(GameVersion.TSSM, EvilHop.Common.Platform.Xbox));
         using (var session = archive.OpenAssets())
         {
             var layer = session.CreateLayer(LayerType.Default);
-            layer.Add(new CounterAsset { Id = new AssetId(1), Name = "first", InitialValue = initialValue });
+            var first = new CounterAsset { Id = new AssetId(1), Name = "first", InitialValue = initialValue };
+            if (tail is not null) first.SetUnparsedTail(tail);
+            layer.Add(first);
             layer.Add(new CounterAsset { Id = new AssetId(2), Name = "second" });
         }
 
@@ -123,24 +126,34 @@ public sealed class DiscLayersTests : IDisposable
     }
 
     private static readonly LayerId Mnui = new("MN\\MNUI", 0);
+    private static readonly LayerId Tail = new("MN\\TAIL", 0);
     private static readonly AssetRef First = new(1, "first", nameof(AssetType.Counter));
     private static readonly AssetRef Second = new(2, "second", nameof(AssetType.Counter));
 
     [Theory]
-    [InlineData(0u, true)]
-    [InlineData(3u, true)]
-    [InlineData(8u, false)]
-    public void Name_InAnAsset_NamesItAndTheOffsetInIt(uint offset, bool firstWord)
-    {
-        var name = Assert.IsType<LayerAssetName>(layers.Name(Mnui, BlockSize, offset));
+    [InlineData(0u, "Physical.BaseId", 0u, 4u)]
+    [InlineData(3u, "Physical.BaseId", 0u, 4u)]
+    [InlineData(5u, "Physical.LinkCount", 5u, 1u)]
+    [InlineData(9u, "InitialValue", 8u, 2u)]
+    public void Name_InAnAsset_NamesItTheOffsetAndTheField(uint offset, string path, uint fieldOffset, uint size) =>
+        Assert.Equal(new LayerAssetName(Mnui, First, offset, new LiveField(path, fieldOffset, size)), layers.Name(Mnui, BlockSize, offset));
 
-        Assert.Equal(new LayerAssetName(Mnui, First, offset), name);
-        Assert.Equal(firstWord, name.IsFirstWord);
-    }
+    [Fact]
+    public void Name_InACodecsPadding_NamesThePaddingForTheFieldBefore() =>
+        Assert.Equal(new LiveField("InitialValue.Padding", 10, 2), Assert.IsType<LayerAssetName>(layers.Name(Mnui, BlockSize, 11)).Field);
 
     [Fact]
     public void Name_InTheSecondAsset_CountsFromItsStart() =>
-        Assert.Equal(new LayerAssetName(Mnui, Second, 4), layers.Name(Mnui, BlockSize, 20));
+        Assert.Equal(new LayerAssetName(Mnui, Second, 4, new LiveField("Physical.BaseType", 4, 1)), layers.Name(Mnui, BlockSize, 20));
+
+    [Fact]
+    public void Name_InBytesTheCodecLeaves_NamesTheAssetWithNoField()
+    {
+        var name = Assert.IsType<LayerAssetName>(layers.Name(Tail, BlockSize, 13));
+
+        Assert.Equal(new LayerAssetName(Tail, First, 13, null), name);
+        Assert.Equal(NamingDepth.Identity, name.Depth);
+    }
 
     [Fact]
     public void Name_InThePaddingBetweenAssets_NamesBoth() =>

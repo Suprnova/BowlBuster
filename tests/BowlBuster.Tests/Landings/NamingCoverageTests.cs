@@ -9,7 +9,7 @@ namespace BowlBuster.Tests.Landings;
 public class NamingCoverageTests
 {
     private static readonly PlatformProfile Platform = PlatformProfile.XboxNtscU;
-    private static readonly RegionName Named = new LayerAssetName(new LayerId("ORIG", 0), new AssetRef(1, "asset", "Counter"), 0);
+    private static readonly RegionName Named = new LayerAssetName(new LayerId("ORIG", 0), new AssetRef(1, "asset", "Counter"), 0, null);
 
     private static IReadOnlyList<LoadNaming> Measure(ScriptedGame game, ILayerSource? layers) =>
         new NamingCoverage(Platform, new RegionNamer(Platform, layers), new FakeCaptures(game.CaptureTops)).Measure(game.Recording);

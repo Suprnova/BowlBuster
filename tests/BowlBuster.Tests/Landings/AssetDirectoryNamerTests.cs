@@ -61,7 +61,7 @@ public class AssetDirectoryNamerTests
     [Fact]
     public void Name_BlockTheDiscNamesAsALayer_StaysALayer()
     {
-        LayerAssetName layer = new(new LayerId("SCENE", 0), Scene[0], 0);
+        LayerAssetName layer = new(new LayerId("SCENE", 0), Scene[0], 0, null);
 
         Assert.Equal(layer, Name(0, ["SCENE"], disc: new Directories(layer), layer: layer.Layer));
     }
