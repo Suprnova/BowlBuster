@@ -96,7 +96,7 @@ internal static partial class VocabularyReader
     {
         foreach ((string name, string? meaning) in terms ?? [])
         {
-            if (!Term().IsMatch(name)) problems.Add($"{what} '{name}': a name is lower-case words of letters and digits joined by single hyphens, starting with a letter.");
+            if (!CatalogChecks.IsName(name)) problems.Add($"{what} '{name}': a name is lower-case words of letters and digits joined by single hyphens, starting with a letter.");
             if (string.IsNullOrWhiteSpace(meaning)) problems.Add($"{what} '{name}': the meaning is blank.");
         }
 
@@ -130,7 +130,4 @@ internal static partial class VocabularyReader
 
     [GeneratedRegex("^[A-Z0-9]{4}$")]
     private static partial Regex SceneTag();
-
-    [GeneratedRegex("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")]
-    private static partial Regex Term();
 }

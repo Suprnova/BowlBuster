@@ -8,7 +8,7 @@ namespace BowlBuster.Catalog;
 /// </summary>
 internal static partial class RuleReader
 {
-    private const string Render = "render";
+    private const string Render = CatalogChecks.Render;
     private const string SuspectedCrash = "suspected-crash";
     private const string NoEffect = "none";
 
@@ -36,7 +36,7 @@ internal static partial class RuleReader
         List<string> problems = [];
         List<Rule> rules = [];
 
-        CatalogType? type = FileType(document, names, problems);
+        CatalogType? type = CatalogChecks.FindType(document.Region, document.Type, "The file", names, problems);
         if (type is not null && document.Rules is null or [])
             problems.Add("The file has no rules.");
 
@@ -53,28 +53,6 @@ internal static partial class RuleReader
         return problems.Count is 0 ? rules : throw new CatalogException(source, problems);
     }
 
-    private static CatalogType? FileType(FileDocument document, CatalogNames names, List<string> problems)
-    {
-        if (string.IsNullOrWhiteSpace(document.Region))
-        {
-            problems.Add("The file names no region.");
-            return null;
-        }
-
-        if (document.Type is null)
-        {
-            if (names.Regions.TryGetValue(document.Region, out CatalogRegion? region) && region.Sole is { } sole) return sole;
-            problems.Add(names.Regions.ContainsKey(document.Region)
-                ? $"Region '{document.Region}' has several types, so the file must name one."
-                : $"There is no region '{document.Region}'.");
-            return null;
-        }
-
-        if (names.TryFindType(document.Region, document.Type, out CatalogType? type, out string? problem)) return type;
-        problems.Add($"The file's type: {problem}");
-        return null;
-    }
-
     private static Rule? ReadRule(RuleDocument document, Context context)
     {
         string where = $"Rule '{document.Id}'";
@@ -84,14 +62,7 @@ internal static partial class RuleReader
         if (document.Id is null || !RuleId().IsMatch(document.Id))
             problems.Add($"{where}: an ID is lower-case words of letters and digits, joined by hyphens and separated by dots.");
 
-        string[] fields = [.. (document.Fields ?? []).Select(static field => field ?? "")];
-        if (context.Region is Render && fields.Length > 0) problems.Add($"{where}: a render rule claims no fields; it is classified once per landing.");
-        else if (context.Region is not Render && fields.Length is 0) problems.Add($"{where}: it claims no fields.");
-        else
-            foreach (string field in fields.Where(field => !context.Type.Fields.Contains(field)))
-                problems.Add($"{where}: {context.Type.Name} has no field '{field}'.");
-        foreach (string field in fields.GroupBy(static field => field).Where(static group => group.Count() > 1).Select(static group => group.Key))
-            problems.Add($"{where}: it claims '{field}' twice.");
+        string[] fields = CatalogChecks.ReadFields(document.Fields, context.Region, context.Type, where, problems);
 
         if (document.Object is not null && string.IsNullOrWhiteSpace(document.Object)) problems.Add($"{where}: the object is blank.");
         if (document.Otherwise is not (null or "inherit")) problems.Add($"{where}: 'otherwise' can only be 'inherit'.");
@@ -135,10 +106,10 @@ internal static partial class RuleReader
         List<string> problems = context.Problems;
         int before = problems.Count;
 
-        if (document.Id is null || !OutcomeId().IsMatch(document.Id))
+        if (!CatalogChecks.IsName(document.Id))
             problems.Add($"{where}: an ID is lower-case words of letters and digits joined by hyphens.");
 
-        Dictionary<string, IReadOnlyList<string>> when = ReadWhen(document.When, where, context);
+        Dictionary<string, IReadOnlyList<string>> when = CatalogChecks.ReadWhen(document.When, where, context.Names, problems);
         List<Effect> effects = [.. (document.Effects ?? []).Select(effect => ReadEffect(effect ?? new(), where, context)).OfType<Effect>()];
         if (effects.Count > 1 && effects.Any(static effect => effect.Kind is NoEffect))
             problems.Add($"{where}: 'none' can't sit beside other effects.");
@@ -176,36 +147,6 @@ internal static partial class RuleReader
                 Notes = document.Notes?.Trim(),
             }
             : null;
-    }
-
-    private static Dictionary<string, IReadOnlyList<string>> ReadWhen(Dictionary<string, object?>? when, string where, Context context)
-    {
-        if (when is { Count: 0 }) context.Problems.Add($"{where}: 'when' is empty; leave it out for an outcome that always applies.");
-
-        Dictionary<string, IReadOnlyList<string>> read = [];
-        foreach ((string name, object? value) in when ?? [])
-        {
-            string[] values = value switch
-            {
-                string single => [single],
-                IEnumerable<object?> list => [.. list.Select(static item => item as string ?? "")],
-                _ => [],
-            };
-
-            if (name is "object" or "object.type" or "type")
-                context.Problems.Add($"{where}: a rule's type and object choose the rule, so 'when' can't test '{name}'.");
-            else if (!context.Names.Conditions.TryGetValue(name, out ConditionValues? accepted))
-                context.Problems.Add($"{where}: there is no condition '{name}'.");
-            else if (values.Length is 0)
-                context.Problems.Add($"{where}: condition '{name}' needs a value or a list of values.");
-            else
-                foreach (string bad in values.Where(item => !accepted.Accepts(item)))
-                    context.Problems.Add($"{where}: condition '{name}' can't be '{bad}'.");
-
-            read[name] = values;
-        }
-
-        return read;
     }
 
     private static Effect? ReadEffect(EffectDocument document, string where, Context context)
@@ -298,9 +239,6 @@ internal static partial class RuleReader
 
     [GeneratedRegex(@"^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)*$")]
     private static partial Regex RuleId();
-
-    [GeneratedRegex("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")]
-    private static partial Regex OutcomeId();
 
     [GeneratedRegex(@"\{([^{}]*)\}")]
     private static partial Regex Placeholder();

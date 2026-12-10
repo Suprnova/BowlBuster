@@ -187,7 +187,7 @@ public class RuleReadingTests
             """).Single().Fields);
 
     [Theory]
-    [InlineData("region: live\nrules: []", "must name one")]
+    [InlineData("region: live\nrules: []", "has several")]
     [InlineData("region: hud\nrules: []", "no region 'hud'")]
     [InlineData("type: CNTR\nrules: []", "names no region")]
     [InlineData("region: live\ntype: COUNTER\nrules: []", "no type 'COUNTER'")]
@@ -205,7 +205,7 @@ public class RuleReadingTests
 
     [Theory]
     [InlineData("[counts]", "no field 'counts'")]
-    [InlineData("[count, count]", "claims 'count' twice")]
+    [InlineData("[count, count]", "names 'count' twice")]
     public void ReadFile_RuleClaimingFieldsWrongly_Throws(string fields, string problem) =>
         Assert.Contains(problem, Assert.Single(ReadFailing(WithOutcome("unknown: untraced-reader, report: r", fields: fields)).Problems), StringComparison.Ordinal);
 
@@ -213,7 +213,7 @@ public class RuleReadingTests
     [InlineData("when: { written: one }, unknown: untraced-reader, report: r", "can't be 'one'")]
     [InlineData("when: { written: [] }, unknown: untraced-reader, report: r", "needs a value")]
     [InlineData("when: { colour: red }, unknown: untraced-reader, report: r", "no condition 'colour'")]
-    [InlineData("when: { object.type: CNTR }, unknown: untraced-reader, report: r", "choose the rule")]
+    [InlineData("when: { object.type: CNTR }, unknown: untraced-reader, report: r", "chosen on their own")]
     [InlineData("when: {}, unknown: untraced-reader, report: r", "'when' is empty")]
     [InlineData("effects: [{ kind: explodes, at: now }], status: modelled, report: r", "no effect kind 'explodes'")]
     [InlineData("effects: [{ kind: counter-expiry }], status: modelled, report: r", "needs 'at'")]
@@ -307,8 +307,8 @@ public class RuleReadingTests
             """).Problems), StringComparison.Ordinal);
 
     [Theory]
-    [InlineData("region: render\nrules:\n  - { id: render.bucket, fields: [flags], outcomes: [{ id: any, unknown: untraced-reader, report: r }] }", "claims no fields; it is")]
-    [InlineData("region: walk\nrules:\n  - { id: walk.record, outcomes: [{ id: any, unknown: untraced-reader, report: r }] }", "it claims no fields.")]
+    [InlineData("region: render\nrules:\n  - { id: render.bucket, fields: [flags], outcomes: [{ id: any, unknown: untraced-reader, report: r }] }", "render region has no fields")]
+    [InlineData("region: walk\nrules:\n  - { id: walk.record, outcomes: [{ id: any, unknown: untraced-reader, report: r }] }", "it names no fields.")]
     [InlineData("region: walk\nrules:\n  - { id: walk.record, fields: [object] }", "no outcomes")]
     public void ReadFile_RuleWithFieldsItCannotHave_Throws(string yaml, string problem) =>
         Assert.Contains(problem, Assert.Single(ReadFailing(yaml).Problems), StringComparison.Ordinal);

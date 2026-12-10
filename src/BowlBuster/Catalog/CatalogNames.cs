@@ -40,6 +40,8 @@ public sealed class CatalogNames
     /// <summary>The field of a pointer array's entry.</summary>
     public const string Entry = "entry";
 
+    private const string Asset = "asset";
+
     /// <summary>
     /// Builds the names a platform's layouts give.
     /// </summary>
@@ -131,7 +133,7 @@ public sealed class CatalogNames
         int slash = type.LastIndexOf('/');
 
         if (!Regions.TryGetValue(region, out CatalogRegion? named))
-            problem = $"there is no region '{region}'.";
+            problem = NoRegion(region);
         else if (named.Types.TryGetValue(type, out found))
             return true;
         else if (slash < 0)
@@ -146,6 +148,10 @@ public sealed class CatalogNames
 
         return found is not null;
     }
+
+    internal static string NoRegion(string region) => region is Asset
+        ? "asset fields can't be checked yet: EvilHop doesn't expose their paths."
+        : $"there is no region '{region}'.";
 
     internal CatalogNames WithDiscriminators(IReadOnlyList<Discriminator> discriminators) => new(this, discriminators);
 
