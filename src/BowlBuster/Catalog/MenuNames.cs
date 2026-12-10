@@ -16,7 +16,8 @@ public sealed record WorldName(int Number, string? Name, string? GameName, IRead
 
     /// <summary>
     /// What BowlBuster prints for one of the world's task slots: the world's <see cref="Label"/> followed by the task's
-    /// <see cref="TaskName.Name"/>, as "Weenie Time", or just the task's name when it is the world's own, as "Frogfish".
+    /// <see cref="TaskName.Name"/>, as "Hill Sprint" for the task "Sprint" of the world "Hill", or just the task's name
+    /// when it is the world's own, as "Lagoon" for the task "Lagoon" of the world "Lagoon".
     /// A task with no name prints its <see cref="TaskName.GameName"/> as it is.
     /// </summary>
     /// <param name="task">One of the world's task slots.</param>
@@ -35,7 +36,7 @@ public sealed record WorldName(int Number, string? Name, string? GameName, IRead
 /// <param name="World">The number of the world the slot belongs to.</param>
 /// <param name="Slot">The slot's number within its world, from 1.</param>
 /// <param name="Name">
-/// The community name without the world's, as "Time" for "Weenie Time", or <see langword="null"/> when the slot has none.
+/// The community name without the world's, as "Sprint" for "Hill Sprint", or <see langword="null"/> when the slot has none.
 /// </param>
 /// <param name="GameName">The in-game text, kept as the game spells it, or <see langword="null"/> when the game has none.</param>
 public sealed record TaskName(int World, int Slot, string? Name, string? GameName);
