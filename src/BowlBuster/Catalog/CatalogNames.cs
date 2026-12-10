@@ -1,4 +1,5 @@
 using BowlBuster.Platforms;
+using System.Diagnostics.CodeAnalysis;
 
 namespace BowlBuster.Catalog;
 
@@ -25,8 +26,8 @@ public sealed record CatalogRegion(string Name, IReadOnlyDictionary<string, Cata
 public sealed record CatalogType(string Name, IReadOnlyList<string> Chain, IReadOnlySet<string> Fields);
 
 /// <summary>
-/// The names the catalog can use on a platform: the regions with their types and fields, and the conditions an outcome
-/// can test.
+/// The names the catalog can use on a platform: the regions with their types and fields, the subtypes
+/// <c>types.yaml</c> splits them into, and the conditions an outcome can test.
 /// </summary>
 public sealed class CatalogNames
 {
@@ -71,6 +72,14 @@ public sealed class CatalogNames
         };
         foreach (PredicateDeclaration predicate in Predicates.All) conditions.Add(predicate.Name, predicate.Values);
         Conditions = conditions;
+        Discriminators = [];
+    }
+
+    private CatalogNames(CatalogNames names, IReadOnlyList<Discriminator> discriminators)
+    {
+        Regions = names.Regions;
+        Conditions = names.Conditions;
+        Discriminators = discriminators;
     }
 
     /// <summary>
@@ -83,6 +92,62 @@ public sealed class CatalogNames
     /// field, the platform, the scene, and the predicates.
     /// </summary>
     public IReadOnlyDictionary<string, ConditionValues> Conditions { get; }
+
+    /// <summary>
+    /// The discriminators that split types into subtypes.
+    /// </summary>
+    public IReadOnlyList<Discriminator> Discriminators { get; }
+
+    /// <summary>
+    /// Reads <c>types.yaml</c>'s discriminators and adds them to these names.
+    /// </summary>
+    /// <param name="reader">The YAML to read.</param>
+    /// <param name="source">What the YAML comes from, named by the exception when it has problems.</param>
+    /// <returns>These names with the subtypes the discriminators give.</returns>
+    /// <exception cref="CatalogException">
+    /// The YAML is invalid, names a region or type there is none of, a field its type doesn't have, or an enum EvilHop
+    /// doesn't have exactly one of.
+    /// </exception>
+    public CatalogNames WithSubtypes(TextReader reader, string source = "types.yaml")
+    {
+        ArgumentNullException.ThrowIfNull(reader);
+        return WithDiscriminators(TypesReader.Read(reader, source, this));
+    }
+
+    /// <summary>
+    /// Finds a type or a subtype. A subtype has its type's fields, and its chain continues its type's.
+    /// </summary>
+    /// <param name="region">The region.</param>
+    /// <param name="type">The type, or a subtype written as its type, a slash and the value (<c>PLAT/Mechanism</c>).</param>
+    /// <param name="found">The type, when there is one.</param>
+    /// <param name="problem">Why there is none, when there isn't.</param>
+    /// <returns><see langword="true"/> when the region has the type.</returns>
+    public bool TryFindType(string region, string type, [NotNullWhen(true)] out CatalogType? found, [NotNullWhen(false)] out string? problem)
+    {
+        ArgumentNullException.ThrowIfNull(region);
+        ArgumentNullException.ThrowIfNull(type);
+        found = null;
+        problem = null;
+        int slash = type.LastIndexOf('/');
+
+        if (!Regions.TryGetValue(region, out CatalogRegion? named))
+            problem = $"there is no region '{region}'.";
+        else if (named.Types.TryGetValue(type, out found))
+            return true;
+        else if (slash < 0)
+            problem = $"region '{region}' has no type '{type}'.";
+        else if (TryFindType(region, type[..slash], out CatalogType? parent, out problem))
+        {
+            problem = Discriminators.SingleOrDefault(by => by.Region == region && by.Type == parent.Name) is { } discriminator
+                ? discriminator.ProblemWith(type[(slash + 1)..])
+                : $"'{parent.Name}' has no subtypes: types.yaml gives it no discriminator.";
+            if (problem is null) found = new CatalogType(type, [.. parent.Chain, type], parent.Fields);
+        }
+
+        return found is not null;
+    }
+
+    internal CatalogNames WithDiscriminators(IReadOnlyList<Discriminator> discriminators) => new(this, discriminators);
 
     private static CatalogRegion Live(LiveLayouts live)
     {

@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+
+# The fields that split a type into subtypes, so a rule can be written for one subtype alone.
+#
+# Changing a discriminator
+#   Edit this file, then run `dotnet test`, which reads it and fails with every problem it finds.
+#
+# Keyed by region, then by type. Each type has at most one discriminator:
+#   by       The field whose value selects the subtype. The type must have it.
+#   values   The EvilHop enum that names the field's values. Optional.
+#
+# A subtype is written as its type, a slash and the value: the value's name in `values` (PLAT/Mechanism), or else its
+# number as 0x and at least two upper-case hexadecimal digits (PLAT/0x0E). A subtype that splits again is keyed by its
+# own name. The type an object belongs to is decided by the value it was built with, so a landing that overwrites the
+# field is classified by that field's own rule.
+
+live:
+  PLAT:
+    by: platform.type
+    values: PlatformType

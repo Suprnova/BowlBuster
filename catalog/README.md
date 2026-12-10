@@ -4,7 +4,8 @@ This directory holds the YAML files BowlBuster reads to classify and describe th
 
 ## Files
 
-- [`vocabulary.yaml`](vocabulary.yaml): the names of costumes, levels, worlds and task slots, and the effect kinds and unknown reasons a rule's outcome can name. The file's opening comment is the guide to adding or changing a name: its shape, the naming conventions and the rules a name must meet. `dotnet test` reads the file and reports every problem it finds.
+- [`vocabulary.yaml`](vocabulary.yaml): the names of costumes, levels, worlds and task slots, and the effect kinds and unknown reasons a rule's outcome can name.
+- [`types.yaml`](types.yaml): the fields that split a type into subtypes, so a rule can be written for one subtype alone. Its opening comment says how a subtype is written. The file's opening comment is the guide to adding or changing a name: its shape, the naming conventions and the rules a name must meet. `dotnet test` reads the file and reports every problem it finds.
 
 ## License
 

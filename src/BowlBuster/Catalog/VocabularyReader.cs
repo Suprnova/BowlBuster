@@ -1,8 +1,5 @@
 using BowlBuster.Chains.Parsing;
 using System.Text.RegularExpressions;
-using YamlDotNet.Core;
-using YamlDotNet.Serialization;
-using YamlDotNet.Serialization.NamingConventions;
 using static BowlBuster.Catalog.VocabularyDocument;
 
 namespace BowlBuster.Catalog;
@@ -12,22 +9,9 @@ namespace BowlBuster.Catalog;
 /// </summary>
 internal static partial class VocabularyReader
 {
-    private static readonly IDeserializer Deserializer = new DeserializerBuilder()
-        .WithNamingConvention(CamelCaseNamingConvention.Instance)
-        .WithDuplicateKeyChecking()
-        .Build();
-
     public static Vocabulary Read(TextReader reader, string source)
     {
-        VocabularyDocument document;
-        try
-        {
-            document = Deserializer.Deserialize<VocabularyDocument?>(reader) ?? new();
-        }
-        catch (YamlException exception)
-        {
-            throw new CatalogException(source, [$"Line {exception.Start.Line}, column {exception.Start.Column}: {(exception.InnerException ?? exception).Message}"]);
-        }
+        VocabularyDocument document = CatalogYaml.Read<VocabularyDocument>(reader, source);
 
         List<string> problems = [];
         List<LevelName> levels = [.. (document.Levels ?? []).Select(pair => ReadLevel(pair.Key, pair.Value, problems)).OfType<LevelName>()];
