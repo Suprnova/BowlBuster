@@ -1,0 +1,7 @@
+region: live
+type: CNTR
+rules:
+  - id: live.counter.count
+    fields: [counts]
+    outcomes:
+      - { id: any, unknown: untraced-reader, report: r }

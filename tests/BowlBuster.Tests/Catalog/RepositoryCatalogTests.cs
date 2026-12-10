@@ -1,4 +1,5 @@
 using BowlBuster.Catalog;
+using BowlBuster.Platforms;
 
 namespace BowlBuster.Tests.Catalog;
 
@@ -11,6 +12,14 @@ public class RepositoryCatalogTests
 
         Assert.Equal("BL03", vocabulary.SceneOf("BL03"));
         Assert.NotEqual("BL03", vocabulary.ResolveLevel("BL03"));
+    }
+
+    [Fact]
+    public void Load_WholeRepositoryCatalog_HasNoProblems()
+    {
+        RuleCatalog catalog = RuleCatalog.Load(Path.Combine(AppContext.BaseDirectory, "catalog"), PlatformProfile.XboxNtscU);
+
+        Assert.Matches("^[0-9a-f]{64}$", catalog.Hash);
     }
 
     [Fact]

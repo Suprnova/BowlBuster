@@ -1,0 +1,2 @@
+live:
+  PLAT: { by: platform.type, values: PlatformType }

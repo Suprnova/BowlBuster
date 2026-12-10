@@ -1,0 +1,14 @@
+region: live
+type: CNTR
+rules:
+  - id: live.counter.count
+    fields: [count]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: counter-expiry, at: event }]
+        status: modelled
+        report: "{object} runs out"
+      - id: other
+        unknown: untraced-reader
+        report: "{field} changed"

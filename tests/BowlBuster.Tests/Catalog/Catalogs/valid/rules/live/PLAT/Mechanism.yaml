@@ -1,0 +1,7 @@
+region: live
+type: PLAT/Mechanism
+rules:
+  - id: live.platform.mechanism.kind
+    fields: [motion.kind]
+    outcomes:
+      - { id: any, unknown: untraced-reader, report: "{object}'s motion changed" }

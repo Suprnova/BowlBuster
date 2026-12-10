@@ -1,0 +1,14 @@
+effectKinds:
+  none: Nothing changes.
+  counter-expiry: A counter runs out.
+  events-ignored: An object ignores events.
+unknownReasons:
+  no-rule: No rule.
+  partial-write: Part of the field.
+  suspected-crash: Maybe a crash.
+  no-original-bytes: No original bytes.
+  volatile-original: Volatile.
+  untraced-reader: No trace.
+  no-predicate: No predicate.
+  unknown-region: Unknown memory.
+  unnamed-field: Unnamed.

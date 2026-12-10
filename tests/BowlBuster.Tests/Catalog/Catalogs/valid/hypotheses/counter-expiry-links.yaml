@@ -1,0 +1,5 @@
+id: counter-expiry-links
+match: { region: live, type: CNTR, fields: [count], when: { written: zero } }
+idea: Its links fire.
+basis: [an invented section]
+result: open
