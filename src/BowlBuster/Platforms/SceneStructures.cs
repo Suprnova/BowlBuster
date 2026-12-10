@@ -47,6 +47,11 @@ public sealed record SceneStructures(
     IReadOnlyList<RecordArraySite> RecordArrays)
 {
     /// <summary>
+    /// The name a group's item array goes by, beside the arrays of <see cref="PointerArrays"/>.
+    /// </summary>
+    public const string GroupItems = "items";
+
+    /// <summary>
     /// The Xbox structures.
     /// </summary>
     public static SceneStructures Xbox { get; } = new(

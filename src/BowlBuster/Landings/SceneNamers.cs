@@ -35,7 +35,7 @@ internal sealed class GroupItemsNamer(RegionNamer namer, LiveLayouts live, Scene
 
     public RegionName? Name(PlacedBlock block, uint offset, NamingContext context) =>
         block.Size % sizeof(uint) is 0
-            ? new PointerEntryName("items", (int)(offset / sizeof(uint)), PointerArrayNamer.Target(namer, block, offset, context), Owner(block, context))
+            ? new PointerEntryName(SceneStructures.GroupItems, (int)(offset / sizeof(uint)), PointerArrayNamer.Target(namer, block, offset, context), Owner(block, context))
             : null;
 
     private RegionName? Owner(PlacedBlock items, NamingContext context)
