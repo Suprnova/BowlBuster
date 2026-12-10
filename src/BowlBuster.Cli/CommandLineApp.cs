@@ -22,12 +22,13 @@ internal static class CommandLineApp
     public const int Usage = 64;
 
     /// <summary>
-    /// The exit code for a recording that replay validation rejected.
+    /// The exit code for an input that was read and rejected: a recording replay validation rejected, or a catalog with
+    /// problems.
     /// </summary>
     public const int Rejected = 65;
 
     /// <summary>
-    /// The exit code for a recording that could not be read.
+    /// The exit code for an input that could not be read: a recording, or a catalog directory.
     /// </summary>
     public const int Unreadable = 66;
 
@@ -77,6 +78,7 @@ internal static class CommandLineApp
         recordings.Subcommands.Add(BlocksCommand.Build(output, error));
         root.Subcommands.Add(recordings);
         root.Subcommands.Add(PlaceCommand.Build(output, error));
+        root.Subcommands.Add(CatalogCommand.Build(output, error));
 
         return root;
     }
