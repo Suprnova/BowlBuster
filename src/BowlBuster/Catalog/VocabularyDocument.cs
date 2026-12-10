@@ -11,6 +11,10 @@ internal sealed class VocabularyDocument
 
     public Dictionary<int, WorldEntry>? Worlds { get; set; }
 
+    public Dictionary<string, string?>? EffectKinds { get; set; }
+
+    public Dictionary<string, string?>? UnknownReasons { get; set; }
+
     public sealed class CostumeEntry
     {
         public string? Character { get; set; }

@@ -25,6 +25,13 @@ public class VocabularyReadingTests
             tasks:
               2: { name: Time, game: Time Challenge }
               1: { game: "Now, How Do We Get Out Of Here ?" }
+
+        effectKinds:
+          none: No effect.
+          link-count-changed: "  More links are walked. "
+
+        unknownReasons:
+          no-rule: No rule covers this field.
         """;
 
     private static Vocabulary Read(string yaml) => Vocabulary.Read(new StringReader(yaml));
@@ -53,6 +60,17 @@ public class VocabularyReadingTests
         Assert.Equal("SCDA Spongeball", vocabulary.ResolveLevel("BL03"));
         Assert.Equal("MNUC", vocabulary.ResolveLevel("mnuc"));
         Assert.Equal(new Costumes("Mermaid Man", "Disco Patrick"), vocabulary.ResolveCostumes(["mm", "DP"]));
+    }
+
+    [Fact]
+    public void Read_EveryFileSection_ReadsEffectKindsAndUnknownReasonsWithTheirMeanings()
+    {
+        Vocabulary vocabulary = Read(Full);
+
+        Assert.Equal(
+            new Dictionary<string, string> { ["none"] = "No effect.", ["link-count-changed"] = "More links are walked." },
+            vocabulary.EffectKinds);
+        Assert.Equal(new Dictionary<string, string> { ["no-rule"] = "No rule covers this field." }, vocabulary.UnknownReasons);
     }
 
     [Fact]
@@ -88,6 +106,8 @@ public class VocabularyReadingTests
         Vocabulary vocabulary = Read(yaml);
 
         Assert.Empty(vocabulary.Worlds);
+        Assert.Empty(vocabulary.EffectKinds);
+        Assert.Empty(vocabulary.UnknownReasons);
         Assert.Equal("TR01", vocabulary.SceneOf("TR01"));
     }
 
@@ -116,6 +136,15 @@ public class VocabularyReadingTests
     [InlineData("costumes:\n  Mermaid Man: { character: squidward }", "spongebob or patrick")]
     [InlineData("costumes:\n  Mermaid Man: { aliases: [MM] }", "spongebob or patrick")]
     [InlineData("costumes:\n  Mermaid Man: { character: '1' }", "spongebob or patrick")]
+    [InlineData("effectKinds:\n  Lookup-Drop: Lookups fail.", "Effect kind 'Lookup-Drop'")]
+    [InlineData("effectKinds:\n  lookup_drop: Lookups fail.", "Effect kind 'lookup_drop'")]
+    [InlineData("effectKinds:\n  lookup--drop: Lookups fail.", "Effect kind 'lookup--drop'")]
+    [InlineData("effectKinds:\n  -lookup: Lookups fail.", "Effect kind '-lookup'")]
+    [InlineData("effectKinds:\n  4-drop: Lookups fail.", "Effect kind '4-drop'")]
+    [InlineData("effectKinds:\n  lookup-drop: ' '", "the meaning is blank")]
+    [InlineData("effectKinds:\n  lookup-drop:", "the meaning is blank")]
+    [InlineData("unknownReasons:\n  No-Rule: No rule.", "Unknown reason 'No-Rule'")]
+    [InlineData("unknownReasons:\n  no-rule: ''", "the meaning is blank")]
     public void Read_BreakingARule_Throws(string yaml, string problem)
     {
         CatalogException exception = ReadFailing(yaml);
@@ -207,9 +236,18 @@ public class VocabularyReadingTests
         Assert.Contains("Line 2,", Assert.Single(exception.Problems), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("levels:\n  TR01: { name: Rock Slide }\n  TR01: { name: Rock Slide 2 }\n")]
+    [InlineData("effectKinds:\n  lookup-drop: Lookups fail.\n  lookup-drop: Lookups fail again.\n")]
+    public void Read_KeyWrittenTwice_Throws(string yaml) => ReadFailing(yaml);
+
     [Fact]
-    public void Read_KeyWrittenTwice_Throws() =>
-        ReadFailing("levels:\n  TR01: { name: Rock Slide }\n  TR01: { name: Rock Slide 2 }\n");
+    public void Read_KindNamesWithDigits_AreAllowed()
+    {
+        Vocabulary vocabulary = Read("effectKinds:\n  link-dead2: A link never fires.\n  stage-3-drop: Lookups fail.");
+
+        Assert.Equal(["link-dead2", "stage-3-drop"], vocabulary.EffectKinds.Keys.Order(StringComparer.Ordinal));
+    }
 
     [Fact]
     public void Read_Problems_NameTheSource()

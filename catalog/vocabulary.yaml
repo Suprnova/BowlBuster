@@ -42,6 +42,11 @@
 #   a word or two: Main, Time, Ring, Macho, Guitar, FB, Spongeball, Bungee, Combat, or what the task is about
 #   (Bounce, Creek, Ice Skating).
 #
+# effectKinds     Keyed by the kind's name, which a rule's outcome names in its effects; each maps to its meaning.
+# unknownReasons  Keyed by the reason's name, which a rule's outcome gives for an unknown; each maps to its meaning.
+#                 A name is lower-case words of letters and digits joined by single hyphens. The meaning is
+#                 documentation: changing it reclassifies nothing.
+#
 # A level or costume name must be writable in a chain: it can't contain > , ( ) [ ], end in " x" and a number, begin
 # with the word "burn", or be "non-SB". Keys are camel case, and a key the file doesn't use is an error.
 
@@ -478,3 +483,40 @@ worlds:
         game: Defeat Buckethead King Neptune
       2:
         name: Credits
+
+effectKinds:
+  none: Nothing changes.
+  stream-shift: At the next reset the level's saved state is read out of step, so later objects, such as task boxes, load the wrong saved values.
+  enabled-changed: An object is switched on or off.
+  entity-flags: An object's flags, such as whether it moves or is drawn, change at the next reset.
+  transform: An object moves, turns or changes size at the next reset.
+  events-ignored: An object stops reacting to anything sent to it.
+  link-dead: One of an object's links never fires.
+  link-fires-for-any: A link meant to fire for one object fires for anything.
+  link-changed: A link fires on a different event, sends a different event, or goes to a different object.
+  link-count-changed: The game runs more or fewer of an object's links than it has.
+  lookup-drop: The game can no longer find an object by its ID, so anything sent to it that way is lost.
+  player-disable: Triggers and events can no longer find the player.
+  menu-slots-kept: The pause menu stops clearing task slots when another world is chosen, so every slot stays selectable.
+  condition-changed: A condition check gives a different answer.
+  timer-duration: A timer runs for a different length of time.
+  counter-set: A counter's count becomes another number.
+  counter-expiry: A counter runs out at its next step, and whatever it does when it runs out happens.
+  counter-start: A counter starts from a different number after a reset.
+  sound-stopped: A sound effect stops playing.
+  ui-motion-stopped: A menu or HUD element stops moving.
+  drawn-differently: A model is drawn at a different size, colour or transparency.
+  drawn-stale: An old copy of a model is drawn where nothing should be.
+  memory-write: Every frame the object is on screen, the game writes into another part of memory; what that does depends on what is there.
+
+unknownReasons:
+  no-rule: No rule covers this field yet.
+  partial-write: Only part of the field was written, and the rule needs the whole field.
+  suspected-crash: The game may crash, but no test has shown it.
+  no-original-bytes: No recording shows what the field held before the landing.
+  volatile-original: The field lies in memory the game rewrites every frame, so what it held before can't be known.
+  untraced-reader: The code that reads the field hasn't been traced.
+  untraced-target: Where the write ends up hasn't been traced.
+  no-predicate: A check the rule needs isn't implemented for this platform yet.
+  unknown-region: What this memory is isn't known.
+  unnamed-field: The object is known, but not what this part of it is.

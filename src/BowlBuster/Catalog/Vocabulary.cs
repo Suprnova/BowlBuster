@@ -24,11 +24,18 @@ public sealed class Vocabulary
     /// <param name="levels">The levels with their names.</param>
     /// <param name="costumes">The costumes with their names.</param>
     /// <param name="worlds">The pause menu's worlds with their task slots.</param>
+    /// <param name="effectKinds">The kinds of effect an outcome can name, each with its meaning.</param>
+    /// <param name="unknownReasons">The reasons an outcome can give for an unknown, each with its meaning.</param>
     /// <exception cref="ArgumentException">
     /// A name is used by more than one level or by more than one costume, a scene is used by more than one level, a
     /// level's name is another level's scene, or an archive is the archive of more than one costume.
     /// </exception>
-    public Vocabulary(IEnumerable<LevelName> levels, IEnumerable<CostumeName> costumes, IEnumerable<WorldName>? worlds = null)
+    public Vocabulary(
+        IEnumerable<LevelName> levels,
+        IEnumerable<CostumeName> costumes,
+        IEnumerable<WorldName>? worlds = null,
+        IReadOnlyDictionary<string, string>? effectKinds = null,
+        IReadOnlyDictionary<string, string>? unknownReasons = null)
     {
         ArgumentNullException.ThrowIfNull(levels);
         ArgumentNullException.ThrowIfNull(costumes);
@@ -38,12 +45,26 @@ public sealed class Vocabulary
         this.costumes = Index("costume", named, static costume => [costume.Preferred, .. costume.Aliases]);
         archives = Index("costume archive", named.Where(static costume => costume.Archive is not null), static costume => [costume.Archive!]);
         Worlds = [.. worlds ?? []];
+        EffectKinds = effectKinds?.ToDictionary() ?? [];
+        UnknownReasons = unknownReasons?.ToDictionary() ?? [];
     }
 
     /// <summary>
     /// The pause menu's worlds with their task slots.
     /// </summary>
     public IReadOnlyList<WorldName> Worlds { get; }
+
+    /// <summary>
+    /// The kinds of effect an outcome can name, such as <c>lookup-drop</c>, each mapped to its meaning. The meaning is
+    /// documentation only.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> EffectKinds { get; }
+
+    /// <summary>
+    /// The reasons an outcome can give for an unknown, such as <c>no-rule</c>, each mapped to its meaning. The meaning
+    /// is documentation only.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> UnknownReasons { get; }
 
     /// <summary>
     /// Reads a vocabulary from the text of <c>vocabulary.yaml</c>.

@@ -36,11 +36,13 @@ internal static partial class VocabularyReader
         ReportDuplicates("worlds", worlds.Select(static world => world.Name), problems);
         foreach (WorldName world in worlds)
             ReportDuplicates($"task slots of world {world.Number}", world.Tasks.Select(static task => task.Name), problems);
+        Dictionary<string, string> effectKinds = ReadTerms("Effect kind", document.EffectKinds, problems);
+        Dictionary<string, string> unknownReasons = ReadTerms("Unknown reason", document.UnknownReasons, problems);
 
         Vocabulary? vocabulary = null;
         try
         {
-            vocabulary = new Vocabulary(levels, costumes, worlds);
+            vocabulary = new Vocabulary(levels, costumes, worlds, effectKinds, unknownReasons);
         }
         catch (ArgumentException exception)
         {
@@ -106,6 +108,17 @@ internal static partial class VocabularyReader
         return problems.Count == before ? new TaskName(world, slot, entry.Name?.Trim(), entry.Game?.Trim()) : null;
     }
 
+    private static Dictionary<string, string> ReadTerms(string what, Dictionary<string, string?>? terms, List<string> problems)
+    {
+        foreach ((string name, string? meaning) in terms ?? [])
+        {
+            if (!Term().IsMatch(name)) problems.Add($"{what} '{name}': a name is lower-case words of letters and digits joined by single hyphens, starting with a letter.");
+            if (string.IsNullOrWhiteSpace(meaning)) problems.Add($"{what} '{name}': the meaning is blank.");
+        }
+
+        return (terms ?? []).ToDictionary(static pair => pair.Key, static pair => pair.Value?.Trim() ?? "");
+    }
+
     private static void CheckTexts(string where, string? name, string? game, List<string> problems)
     {
         if (name is null && game is null) problems.Add($"{where}: needs a name or a game text.");
@@ -133,4 +146,7 @@ internal static partial class VocabularyReader
 
     [GeneratedRegex("^[A-Z0-9]{4}$")]
     private static partial Regex SceneTag();
+
+    [GeneratedRegex("^[a-z][a-z0-9]*(-[a-z0-9]+)*$")]
+    private static partial Regex Term();
 }

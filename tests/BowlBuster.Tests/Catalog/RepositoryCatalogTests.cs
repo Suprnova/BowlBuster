@@ -13,6 +13,15 @@ public class RepositoryCatalogTests
         Assert.NotEqual("BL03", vocabulary.ResolveLevel("BL03"));
     }
 
+    [Fact]
+    public void Load_RepositoryCatalog_DeclaresEffectKindsAndUnknownReasons()
+    {
+        Vocabulary vocabulary = Vocabulary.Load(Path.Combine(AppContext.BaseDirectory, "catalog"));
+
+        Assert.Contains("none", vocabulary.EffectKinds.Keys);
+        Assert.Contains("no-rule", vocabulary.UnknownReasons.Keys);
+    }
+
     [Theory]
     [InlineData("PLSB", "Mermaid Man")]
     [InlineData("PLSD", "Plain Sponge")]
