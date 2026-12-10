@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="../../catalog/**/*.yaml" Link="catalog/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../catalog/**/*.yaml;../../catalog/**/*.json" Link="catalog/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Recordings/Fixtures/**" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Catalog/Catalogs/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

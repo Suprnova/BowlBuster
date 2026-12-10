@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A rule file: the rules for one type of one region",
+  "type": "object",
+  "properties": {
+    "region": {
+      "description": "The region of the blocks every rule in the file is for: live, render, walk, model and so on.",
+      "type": "string"
+    },
+    "type": {
+      "description": "The type or subtype the rules are for, such as CNTR or PLAT/Mechanism. Left out in a region of one layout.",
+      "type": "string"
+    },
+    "rules": {
+      "description": "The file's rules.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The rule's ID: lower-case words joined by hyphens and separated by dots, such as live.counter.count.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "The fields the rule claims; none in the render region.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "object": {
+            "description": "The exact asset name of the one object the rule is for. Left out for every object of the type.",
+            "type": "string"
+          },
+          "covers": {
+            "description": "A condition whose every value the outcomes map, which makes the rule total.",
+            "type": "string"
+          },
+          "otherwise": {
+            "description": "inherit: a landing no outcome matches goes to the next rule that claims the field.",
+            "enum": [
+              "inherit"
+            ]
+          },
+          "notes": {
+            "description": "Technical notes on the rule. Read by people only.",
+            "type": "string"
+          },
+          "outcomes": {
+            "description": "The outcomes, tried in order. The first whose conditions all match applies.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "The outcome's ID within its rule: lower-case words joined by hyphens.",
+                  "type": "string"
+                },
+                "when": {
+                  "description": "The conditions, each a value or a list of values; every one must match. Leave it out for an outcome that always applies.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "effects": {
+                  "description": "What the landing does, each an effect kind from the vocabulary and when it takes effect.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "description": "The effect kind, from the vocabulary.",
+                        "type": "string"
+                      },
+                      "at": {
+                        "description": "When it takes effect. Not given for none.",
+                        "enum": [
+                          "now",
+                          "event",
+                          "reset",
+                          "exit",
+                          "view"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "crash": {
+                  "description": "When the landing crashes the game: view, event, or { from, by }. Observed, or derived with a full trace.",
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "view",
+                        "event"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "enum": [
+                            "play",
+                            "reset",
+                            "exit"
+                          ]
+                        },
+                        "by": {
+                          "enum": [
+                            "play",
+                            "reset",
+                            "leave",
+                            "exit"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "by"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "unknown": {
+                  "description": "The unknown reason, from the vocabulary, why what the landing does isn't known.",
+                  "type": "string"
+                },
+                "suspect": {
+                  "description": "When a suspected crash would happen, with unknown: suspected-crash: view, event, or { from, by }.",
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "view",
+                        "event"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "enum": [
+                            "play",
+                            "reset",
+                            "exit"
+                          ]
+                        },
+                        "by": {
+                          "enum": [
+                            "play",
+                            "reset",
+                            "leave",
+                            "exit"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "by"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "status": {
+                  "description": "What backs the claim: observed (a run or recording), derived (a reading of the executable) or modelled.",
+                  "enum": [
+                    "observed",
+                    "derived",
+                    "modelled"
+                  ]
+                },
+                "traced": {
+                  "description": "full: the evidence cites every step from the written value to its result.",
+                  "enum": [
+                    "full"
+                  ]
+                },
+                "evidence": {
+                  "description": "run <id>, recording <id>, or exe <platform> 0x<address>: <what the code there shows>.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "report": {
+                  "description": "A one-line summary in plain English, with placeholders such as {object}.",
+                  "type": "string"
+                },
+                "explanation": {
+                  "description": "A few plain-English sentences for a runner on what happens and why it matters. No addresses.",
+                  "type": "string"
+                },
+                "notes": {
+                  "description": "Technical notes: mechanism, trace steps, caveats, credit and runners' terms.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

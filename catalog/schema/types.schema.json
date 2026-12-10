@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "types.yaml: the discriminator of each type, keyed by region and type",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+      "type": "object",
+      "properties": {
+        "by": {
+          "description": "The field whose value selects the subtype. The type must have it.",
+          "type": "string"
+        },
+        "values": {
+          "description": "The EvilHop enum that names the field's values. Without one, subtypes are written by number.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

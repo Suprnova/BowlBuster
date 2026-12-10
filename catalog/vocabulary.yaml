@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Suprnova
 # SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=schema/vocabulary.schema.json
 
 # The names BowlBuster prints and accepts for costumes, levels, worlds and task slots.
 #

@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Suprnova
 # SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=schema/types.schema.json
 
 # The fields that split a type into subtypes, so a rule can be written for one subtype alone.
 #

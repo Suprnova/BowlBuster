@@ -1,4 +1,5 @@
 using EvilHop.Assets;
+using System.ComponentModel;
 
 namespace BowlBuster.Catalog;
 
@@ -51,8 +52,10 @@ internal static class TypesReader
 
     internal sealed class Entry
     {
+        [Description("The field whose value selects the subtype. The type must have it.")]
         public string? By { get; set; }
 
+        [Description("The EvilHop enum that names the field's values. Without one, subtypes are written by number.")]
         public string? Values { get; set; }
     }
 }

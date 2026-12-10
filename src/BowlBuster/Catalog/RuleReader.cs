@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -12,11 +13,11 @@ internal static partial class RuleReader
     private const string SuspectedCrash = "suspected-crash";
     private const string NoEffect = "none";
 
-    private static readonly Dictionary<string, EffectTime> Times = Enum.GetValues<EffectTime>().ToDictionary(static time => Name(time));
-    private static readonly Dictionary<string, OutcomeStatus> Statuses = Enum.GetValues<OutcomeStatus>().ToDictionary(static status => Name(status));
-    private static readonly Dictionary<string, CrashStage> Stages = Enum.GetValues<CrashStage>().ToDictionary(static stage => Name(stage));
+    internal static readonly Dictionary<string, EffectTime> Times = Enum.GetValues<EffectTime>().ToDictionary(static time => Name(time));
+    internal static readonly Dictionary<string, OutcomeStatus> Statuses = Enum.GetValues<OutcomeStatus>().ToDictionary(static status => Name(status));
+    internal static readonly Dictionary<string, CrashStage> Stages = Enum.GetValues<CrashStage>().ToDictionary(static stage => Name(stage));
 
-    private static readonly HashSet<CrashWindow> Windows =
+    internal static readonly HashSet<CrashWindow> Windows =
     [
         new(CrashStage.Play, CrashStage.Play),
         new(CrashStage.Play, CrashStage.Reset),
@@ -235,7 +236,7 @@ internal static partial class RuleReader
                 problems.Add($"{where}: the {name}'s '{{{placeholder}}}' isn't one the region fills: {string.Join(", ", placeholders.Select(static known => $"{{{known}}}"))}.");
     }
 
-    private static string Name<T>(T value) where T : struct, Enum => JsonNamingPolicy.CamelCase.ConvertName(value.ToString());
+    internal static string Name<T>(T value) where T : struct, Enum => JsonNamingPolicy.CamelCase.ConvertName(value.ToString());
 
     [GeneratedRegex(@"^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)*$")]
     private static partial Regex RuleId();
@@ -250,61 +251,85 @@ internal static partial class RuleReader
 
     internal sealed class FileDocument
     {
+        [Description("The region of the blocks every rule in the file is for: live, render, walk, model and so on.")]
         public string? Region { get; set; }
 
+        [Description("The type or subtype the rules are for, such as CNTR or PLAT/Mechanism. Left out in a region of one layout.")]
         public string? Type { get; set; }
 
+        [Description("The file's rules.")]
         public List<RuleDocument?>? Rules { get; set; }
     }
 
     internal sealed class RuleDocument
     {
+        [Description("The rule's ID: lower-case words joined by hyphens and separated by dots, such as live.counter.count.")]
         public string? Id { get; set; }
 
+        [Description("The fields the rule claims; none in the render region.")]
         public List<string?>? Fields { get; set; }
 
+        [Description("The exact asset name of the one object the rule is for. Left out for every object of the type.")]
         public string? Object { get; set; }
 
+        [Description("A condition whose every value the outcomes map, which makes the rule total.")]
         public string? Covers { get; set; }
 
+        [Description("inherit: a landing no outcome matches goes to the next rule that claims the field.")]
         public string? Otherwise { get; set; }
 
+        [Description("Technical notes on the rule. Read by people only.")]
         public string? Notes { get; set; }
 
+        [Description("The outcomes, tried in order. The first whose conditions all match applies.")]
         public List<OutcomeDocument?>? Outcomes { get; set; }
     }
 
     internal sealed class OutcomeDocument
     {
+        [Description("The outcome's ID within its rule: lower-case words joined by hyphens.")]
         public string? Id { get; set; }
 
+        [Description("The conditions, each a value or a list of values; every one must match. Leave it out for an outcome that always applies.")]
         public Dictionary<string, object?>? When { get; set; }
 
+        [Description("What the landing does, each an effect kind from the vocabulary and when it takes effect.")]
         public List<EffectDocument?>? Effects { get; set; }
 
+        [Description("When the landing crashes the game: view, event, or { from, by }. Observed, or derived with a full trace.")]
         public object? Crash { get; set; }
 
+        [Description("The unknown reason, from the vocabulary, why what the landing does isn't known.")]
         public string? Unknown { get; set; }
 
+        [Description("When a suspected crash would happen, with unknown: suspected-crash: view, event, or { from, by }.")]
         public object? Suspect { get; set; }
 
+        [Description("What backs the claim: observed (a run or recording), derived (a reading of the executable) or modelled.")]
         public string? Status { get; set; }
 
+        [Description("full: the evidence cites every step from the written value to its result.")]
         public string? Traced { get; set; }
 
+        [Description("run <id>, recording <id>, or exe <platform> 0x<address>: <what the code there shows>.")]
         public List<string?>? Evidence { get; set; }
 
+        [Description("A one-line summary in plain English, with placeholders such as {object}.")]
         public string? Report { get; set; }
 
+        [Description("A few plain-English sentences for a runner on what happens and why it matters. No addresses.")]
         public string? Explanation { get; set; }
 
+        [Description("Technical notes: mechanism, trace steps, caveats, credit and runners' terms.")]
         public string? Notes { get; set; }
     }
 
     internal sealed class EffectDocument
     {
+        [Description("The effect kind, from the vocabulary.")]
         public string? Kind { get; set; }
 
+        [Description("When it takes effect. Not given for none.")]
         public string? At { get; set; }
     }
 }

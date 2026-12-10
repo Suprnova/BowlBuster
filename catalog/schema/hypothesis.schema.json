@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A hypothesis: an idea about some fields that no run has settled",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "The hypothesis's ID, which is its file's name.",
+      "type": "string"
+    },
+    "match": {
+      "description": "The landings the hypothesis is about.",
+      "type": "object",
+      "properties": {
+        "region": {
+          "description": "The region of the blocks it is about.",
+          "type": "string"
+        },
+        "type": {
+          "description": "The type or subtype it is about. Left out in a region of one layout.",
+          "type": "string"
+        },
+        "fields": {
+          "description": "The fields it is about; none in the render region.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "object": {
+          "description": "The exact asset name of the one object it is about.",
+          "type": "string"
+        },
+        "when": {
+          "description": "Conditions a landing must also match, as in a rule's outcome. A scene is one: { scene: [TR01] }.",
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "idea": {
+      "description": "What the landing might do, in plain English.",
+      "type": "string"
+    },
+    "basis": {
+      "description": "The sections of the design, readings of the executable and runs the idea rests on.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result": {
+      "description": "Whether a run has settled it.",
+      "enum": [
+        "open",
+        "confirmed",
+        "ruled-out"
+      ]
+    },
+    "evidence": {
+      "description": "The runs or recordings that settled it: run <id> or recording <id>. None while it's open.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "description": "Technical notes. Read by people only.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

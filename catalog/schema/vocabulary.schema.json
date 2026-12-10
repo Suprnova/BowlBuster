@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vocabulary.yaml: names, effect kinds and unknown reasons",
+  "type": "object",
+  "properties": {
+    "costumes": {
+      "description": "Each costume's name, keyed by its four-character player archive.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "description": "The character who wears it.",
+            "type": "string"
+          },
+          "archive": {
+            "description": "The scene tag of its archive.",
+            "type": "string"
+          },
+          "aliases": {
+            "description": "Other names it is accepted by.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "levels": {
+      "description": "Each level's name, keyed by its scene tag.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The level's name.",
+            "type": "string"
+          },
+          "aliases": {
+            "description": "Other names it is accepted by.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "worlds": {
+      "description": "Each world's name and task slots, keyed by its number.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The world's name.",
+            "type": "string"
+          },
+          "game": {
+            "description": "The game's own name for it, when it differs.",
+            "type": "string"
+          },
+          "tasks": {
+            "description": "Each task slot's name, keyed by its number.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The task's name.",
+                  "type": "string"
+                },
+                "game": {
+                  "description": "The game's own name for it, when it differs.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "effectKinds": {
+      "description": "Each effect kind's name and its meaning in plain English.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "unknownReasons": {
+      "description": "Each unknown reason's name and its meaning in plain English.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

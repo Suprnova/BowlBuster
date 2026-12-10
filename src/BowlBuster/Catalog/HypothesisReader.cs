@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace BowlBuster.Catalog;
 
 /// <summary>
@@ -7,7 +9,7 @@ internal static class HypothesisReader
 {
     private const string Match = "The match";
 
-    private static readonly Dictionary<string, HypothesisResult> Results = new()
+    internal static readonly Dictionary<string, HypothesisResult> Results = new()
     {
         ["open"] = HypothesisResult.Open,
         ["confirmed"] = HypothesisResult.Confirmed,
@@ -62,31 +64,43 @@ internal static class HypothesisReader
 
     internal sealed class Document
     {
+        [Description("The hypothesis's ID, which is its file's name.")]
         public string? Id { get; set; }
 
+        [Description("The landings the hypothesis is about.")]
         public MatchDocument? Match { get; set; }
 
+        [Description("What the landing might do, in plain English.")]
         public string? Idea { get; set; }
 
+        [Description("The sections of the design, readings of the executable and runs the idea rests on.")]
         public List<string?>? Basis { get; set; }
 
+        [Description("Whether a run has settled it.")]
         public string? Result { get; set; }
 
+        [Description("The runs or recordings that settled it: run <id> or recording <id>. None while it's open.")]
         public List<string?>? Evidence { get; set; }
 
+        [Description("Technical notes. Read by people only.")]
         public string? Notes { get; set; }
     }
 
     internal sealed class MatchDocument
     {
+        [Description("The region of the blocks it is about.")]
         public string? Region { get; set; }
 
+        [Description("The type or subtype it is about. Left out in a region of one layout.")]
         public string? Type { get; set; }
 
+        [Description("The fields it is about; none in the render region.")]
         public List<string?>? Fields { get; set; }
 
+        [Description("The exact asset name of the one object it is about.")]
         public string? Object { get; set; }
 
+        [Description("Conditions a landing must also match, as in a rule's outcome. A scene is one: { scene: [TR01] }.")]
         public Dictionary<string, object?>? When { get; set; }
     }
 }
