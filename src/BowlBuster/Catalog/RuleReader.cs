@@ -194,7 +194,7 @@ internal static partial class RuleReader
         {
             if (!Evidence.TryParse(text ?? "", out Evidence? read))
                 problems.Add($"{where}: evidence '{text}' isn't 'run <id>', 'recording <id>' or 'exe <platform> 0x<address>: <what it shows>'.");
-            else if (read is ExecutableEvidence exe && !context.Names.Conditions["platform"].Accepts(exe.Platform))
+            else if (read is ExecutableEvidence exe && !context.Names.Conditions[CatalogNames.Platform].Accepts(exe.Platform))
                 problems.Add($"{where}: evidence '{text}' names no known platform.");
             else
                 evidence.Add(read);

@@ -3,6 +3,7 @@ using BowlBuster.Classification;
 using BowlBuster.Landings;
 using BowlBuster.Platforms;
 using BowlBuster.Recordings;
+using BowlBuster.Tests.Recordings;
 using EvilHop.Assets;
 
 namespace BowlBuster.Tests.Classification;
@@ -215,21 +216,5 @@ public class FieldTargetsTests
         LookupEntryName entry = new(4, true, null, null);
 
         Assert.Equal(new LookupTarget(entry), Target(Named(entry)));
-    }
-
-    private sealed class PresetCapture(Dictionary<uint, byte> bytes) : ILoadCapture
-    {
-        public uint HeapTop => uint.MaxValue;
-
-        public bool TryRead(uint address, Span<byte> destination)
-        {
-            for (int index = 0; index < destination.Length; index++)
-            {
-                if (!bytes.TryGetValue(address + (uint)index, out byte value)) return false;
-                destination[index] = value;
-            }
-
-            return true;
-        }
     }
 }

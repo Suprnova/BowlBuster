@@ -29,3 +29,22 @@ internal sealed class FakeCaptures(IReadOnlyDictionary<string, uint> tops) : ICa
     public ILoadCapture? Find(string recordingId, string captureId) =>
         tops.TryGetValue(captureId, out uint top) ? new FakeCapture(top) : null;
 }
+
+/// <summary>
+/// A capture that holds only the bytes a test sets, at their recorded addresses.
+/// </summary>
+internal sealed class PresetCapture(IReadOnlyDictionary<uint, byte> bytes) : ILoadCapture
+{
+    public uint HeapTop => uint.MaxValue;
+
+    public bool TryRead(uint address, Span<byte> destination)
+    {
+        for (int index = 0; index < destination.Length; index++)
+        {
+            if (!bytes.TryGetValue(address + (uint)index, out byte value)) return false;
+            destination[index] = value;
+        }
+
+        return true;
+    }
+}

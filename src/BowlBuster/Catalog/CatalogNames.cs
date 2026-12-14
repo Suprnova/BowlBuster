@@ -40,6 +40,33 @@ public sealed class CatalogNames
     /// <summary>The field of a pointer array's entry.</summary>
     public const string Entry = "entry";
 
+    /// <summary>The condition that says which value the landing writes to the field.</summary>
+    public const string Written = "written";
+
+    /// <summary>The value of <see cref="Written"/> for a field only the zero word lands on.</summary>
+    public const string WrittenZero = "zero";
+
+    /// <summary>The value of <see cref="Written"/> for a field only float words land on.</summary>
+    public const string WrittenFloat = "4.1f";
+
+    /// <summary>The value of <see cref="Written"/> for a field both the zero word and a float word land on.</summary>
+    public const string WrittenBoth = "both";
+
+    /// <summary>The condition that says how much of the field the landing writes.</summary>
+    public const string Write = "write";
+
+    /// <summary>The value of <see cref="Write"/> for a field the landing writes every byte of.</summary>
+    public const string WriteWhole = "whole";
+
+    /// <summary>The value of <see cref="Write"/> for a field the landing leaves some bytes of.</summary>
+    public const string WritePartial = "partial";
+
+    /// <summary>The condition that is the platform the landing is on.</summary>
+    public const string Platform = "platform";
+
+    /// <summary>The condition that is the scene of the load the landing is in.</summary>
+    public const string Scene = "scene";
+
     private const string Asset = "asset";
 
     /// <summary>
@@ -67,10 +94,10 @@ public sealed class CatalogNames
 
         Dictionary<string, ConditionValues> conditions = new()
         {
-            ["written"] = new NamedValues(["zero", "4.1f", "both"]),
-            ["write"] = new NamedValues(["whole", "partial"]),
-            ["platform"] = new NamedValues([profile.Platform]),
-            ["scene"] = SceneValues.Instance,
+            [Written] = new NamedValues([WrittenZero, WrittenFloat, WrittenBoth]),
+            [Write] = new NamedValues([WriteWhole, WritePartial]),
+            [Platform] = new NamedValues([profile.Platform]),
+            [Scene] = SceneValues.Instance,
         };
         foreach (PredicateDeclaration predicate in Predicates.All) conditions.Add(predicate.Name, predicate.Values);
         Conditions = conditions;
