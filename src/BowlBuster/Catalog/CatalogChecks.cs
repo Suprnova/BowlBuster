@@ -47,7 +47,7 @@ internal static partial class CatalogChecks
         }
     }
 
-    public static Dictionary<string, IReadOnlyList<string>> ReadWhen(Dictionary<string, object?>? when, string where, CatalogNames names, List<string> problems)
+    public static Dictionary<string, IReadOnlyList<string>> ReadWhen(Dictionary<string, object?>? when, string? region, string where, CatalogNames names, List<string> problems)
     {
         if (when is { Count: 0 }) problems.Add($"{where}: 'when' is empty; leave it out instead.");
 
@@ -63,6 +63,8 @@ internal static partial class CatalogChecks
 
             if (name is "object" or "object.type" or "type")
                 problems.Add($"{where}: the type and the object are chosen on their own, so 'when' can't test '{name}'.");
+            else if (region is Render && name is CatalogNames.Written or CatalogNames.Write)
+                problems.Add($"{where}: the render path is classified once per landing, with no field, so 'when' can't test '{name}'.");
             else if (!names.Conditions.TryGetValue(name, out ConditionValues? accepted))
                 problems.Add($"{where}: there is no condition '{name}'.");
             else if (values.Length is 0)

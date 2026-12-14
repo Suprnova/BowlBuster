@@ -23,9 +23,9 @@ public interface IPredicate
     /// <summary>
     /// Computes the predicate for a field.
     /// </summary>
-    /// <param name="context">The field and its landing.</param>
+    /// <param name="context">The landing, and for a field's condition, a <see cref="FieldContext"/> with the field.</param>
     /// <returns>One of the values the predicate is declared with, or the reason it can't be computed.</returns>
-    ConditionValue Evaluate(FieldContext context);
+    ConditionValue Evaluate(ConditionContext context);
 }
 
 /// <summary>
@@ -68,22 +68,22 @@ public sealed class PredicateSet
     public static PredicateSet Library { get; } = new([]);
 
     /// <summary>
-    /// Evaluates a condition for a field.
+    /// Evaluates a condition.
     /// </summary>
     /// <param name="condition">The condition's name.</param>
-    /// <param name="context">The field and its landing.</param>
+    /// <param name="context">The landing, and for a field's condition, a <see cref="FieldContext"/> with the field.</param>
     /// <returns>The condition's value, or <see cref="Unavailable.NoPredicate"/> for a predicate with no implementation on the landing's platform.</returns>
-    /// <exception cref="ArgumentException">No condition has the name.</exception>
+    /// <exception cref="ArgumentException">No condition has the name, or it is a field's and the context has no field.</exception>
     /// <exception cref="InvalidOperationException">The predicate gave a value it isn't declared with.</exception>
-    public ConditionValue Evaluate(string condition, FieldContext context)
+    public ConditionValue Evaluate(string condition, ConditionContext context)
     {
         ArgumentNullException.ThrowIfNull(condition);
         ArgumentNullException.ThrowIfNull(context);
 
         ConditionValue? builtIn = condition switch
         {
-            CatalogNames.Written => ConditionValue.Of(context.Written),
-            CatalogNames.Write => ConditionValue.Of(context.Write),
+            CatalogNames.Written => ConditionValue.Of(FieldOf(context, condition).Written),
+            CatalogNames.Write => ConditionValue.Of(FieldOf(context, condition).Write),
             CatalogNames.Platform => ConditionValue.Of(context.Platform),
             CatalogNames.Scene => ConditionValue.Of(context.Scene),
             _ => null,
@@ -98,4 +98,7 @@ public sealed class PredicateSet
             ? value
             : throw new InvalidOperationException($"'{predicate.Name}' on {predicate.Platform} gave '{value.Value}', which it isn't declared with.");
     }
+
+    private static FieldContext FieldOf(ConditionContext context, string condition) =>
+        context as FieldContext ?? throw new ArgumentException($"'{condition}' is a field's condition, and the render path has no field.", nameof(context));
 }

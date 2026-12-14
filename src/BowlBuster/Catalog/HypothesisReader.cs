@@ -30,7 +30,7 @@ internal static class HypothesisReader
         CatalogType? type = CatalogChecks.FindType(match.Region, match.Type, Match, names, problems);
         string[] fields = type is null ? [] : CatalogChecks.ReadFields(match.Fields, match.Region!, type, Match, problems);
         if (match.Object is not null && string.IsNullOrWhiteSpace(match.Object)) problems.Add("The match's object is blank.");
-        Dictionary<string, IReadOnlyList<string>> when = CatalogChecks.ReadWhen(match.When, Match, names, problems);
+        Dictionary<string, IReadOnlyList<string>> when = CatalogChecks.ReadWhen(match.When, match.Region, Match, names, problems);
 
         if (string.IsNullOrWhiteSpace(document.Idea)) problems.Add("It has no idea.");
         if (document.Basis is null or [] || document.Basis.Any(string.IsNullOrWhiteSpace))

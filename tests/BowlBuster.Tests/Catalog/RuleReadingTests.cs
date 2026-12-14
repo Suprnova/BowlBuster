@@ -181,6 +181,23 @@ public class RuleReadingTests
         Assert.Contains(ReadFailing(yaml).Problems, static found => found.Contains("'{written}' isn't one", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("written: zero")]
+    [InlineData("write: whole")]
+    public void ReadFile_ARenderOutcomeTestingAFieldsCondition_Throws(string when)
+    {
+        string yaml = $$"""
+            region: render
+            rules:
+              - id: render.bucket
+                outcomes:
+                  - { id: only, when: { {{when}} }, unknown: untraced-reader, report: r }
+                  - { id: other, unknown: untraced-reader, report: r }
+            """;
+
+        Assert.Contains(ReadFailing(yaml).Problems, static found => found.Contains("no field, so 'when' can't test", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void ReadFile_InheritingRule_NeedsNoFinalOutcome() =>
         Assert.True(Read(WithOutcomes(

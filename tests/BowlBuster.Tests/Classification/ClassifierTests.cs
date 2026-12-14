@@ -310,12 +310,87 @@ public class ClassifierTests
         Assert.Equal(fields, result.Fields.Select(static field => field.Field));
     }
 
+    private const string BucketAdd = "render.bucket-add";
+
+    private const string RenderRule = $$"""
+        region: render
+        rules:
+          - id: render.bucket
+            outcomes:
+              - { id: returns, when: { {{BucketAdd}}: returns }, effects: [{ kind: none }], status: modelled, report: r }
+              - { id: other, unknown: untraced-reader, report: r }
+        """;
+
+    private static RenderClassification Render(RuleCatalog catalog, PredicateSet? predicates = null) =>
+        new Classifier(catalog, Platform, predicates).Classify(LandingOf(Mechanism(1, 0), Objects, FlagsField), "TEST").Render;
+
+    [Fact]
+    public void Classify_TheRenderPath_IsClassifiedOnceByTheRenderRule()
+    {
+        PredicateSet predicates = new([new Fixed(BucketAdd, Platform.Platform, ConditionValue.Of("returns"))]);
+
+        RenderClassification render = Render(Catalog([RenderRule]), predicates);
+
+        Assert.Equal(("render.bucket", "returns", Effect.None), (render.Rule?.Id, render.Outcome?.Id, Assert.Single(render.Effects)));
+    }
+
+    [Fact]
+    public void Classify_TheRenderPathsPredicate_SeesTheLandingWithNoField()
+    {
+        Seen seen = new(BucketAdd, Platform.Platform);
+
+        Render(Catalog([RenderRule]), new PredicateSet([seen]));
+
+        Assert.IsNotType<FieldContext>(seen.Context);
+    }
+
+    [Fact]
+    public void Classify_TheRenderPathsPredicateNotImplemented_IsNoPredicate() =>
+        Assert.Equal(new UnknownResult("no-predicate", new PredicateKey(BucketAdd, Platform.Platform)), Render(Catalog([RenderRule])).Unknown);
+
+    [Fact]
+    public void Classify_TheRenderPathWithNoRule_IsNoRuleForTheRegion() =>
+        Assert.Equal(new UnknownResult("no-rule", new FieldKey("render", "render", "")), Render(Catalog([])).Unknown);
+
+    [Fact]
+    public void Classify_ARenderHypothesis_IsListedOnTheRenderPathOnly()
+    {
+        const string hypothesis = """
+            id: idea
+            match: { region: render }
+            idea: An idea.
+            basis: [an invented section]
+            result: open
+            """;
+        Classifier classifier = new(Catalog([RenderRule], hypothesis), Platform);
+
+        LandingClassification result = classifier.Classify(LandingOf(Mechanism(1, 0), Objects, FlagsField), "TEST");
+
+        Assert.Equal("idea", Assert.Single(result.Render.Hypotheses).Id);
+        Assert.Empty(result.Fields.Single().Hypotheses);
+    }
+
+    private sealed class Seen(string name, string platform) : IPredicate
+    {
+        public ConditionContext? Context { get; private set; }
+
+        public string Name => name;
+
+        public string Platform => platform;
+
+        public ConditionValue Evaluate(ConditionContext context)
+        {
+            Context = context;
+            return ConditionValue.Of("returns");
+        }
+    }
+
     private sealed class Fixed(string name, string platform, ConditionValue value) : IPredicate
     {
         public string Name => name;
 
         public string Platform => platform;
 
-        public ConditionValue Evaluate(FieldContext context) => value;
+        public ConditionValue Evaluate(ConditionContext context) => value;
     }
 }

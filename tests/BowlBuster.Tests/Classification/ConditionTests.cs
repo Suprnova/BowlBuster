@@ -144,6 +144,16 @@ public class ConditionTests
     public void Evaluate_AConditionNothingDeclares_Throws() =>
         Assert.Throws<ArgumentException>(() => Set().Evaluate("test.nothing", Context(Field(0, 4))));
 
+    [Theory]
+    [InlineData(CatalogNames.Written)]
+    [InlineData(CatalogNames.Write)]
+    public void Evaluate_AFieldsConditionWithNoField_Throws(string condition)
+    {
+        ConditionContext landing = new(LandingOn(Objects, []), Xbox, "TEST");
+
+        Assert.Throws<ArgumentException>(() => Set().Evaluate(condition, landing));
+    }
+
     [Fact]
     public void PredicateSet_AnUndeclaredImplementation_Throws() =>
         Assert.Throws<ArgumentException>(() => Set(new Fixed("test.nothing", Xbox, ConditionValue.Of(true))));
@@ -176,6 +186,6 @@ public class ConditionTests
 
         public string Platform => platform;
 
-        public ConditionValue Evaluate(FieldContext context) => value;
+        public ConditionValue Evaluate(ConditionContext context) => value;
     }
 }

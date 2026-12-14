@@ -6,8 +6,8 @@ using System.Globalization;
 namespace BowlBuster.Classification;
 
 /// <summary>
-/// Classifies landings by the catalog's rules: what each field the write touches does in the game, or what isn't known
-/// about it.
+/// Classifies landings by the catalog's rules: what the render path does with the stale instance, and what each field
+/// the write touches does in the game, or what isn't known about it.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -16,7 +16,8 @@ namespace BowlBuster.Classification;
 /// type first, then those for every object, most specific first. A rule's outcomes are tried in order: one with a false
 /// condition is skipped; one with no false condition and a condition that can't be evaluated stops the rule with that
 /// unknown, since a later outcome may only apply once this one is ruled out; the first with every condition true
-/// applies. A rule none of whose outcomes match hands the field to the next candidate when it inherits.
+/// applies. A rule none of whose outcomes match hands the field to the next candidate when it inherits. The render
+/// path is classified the same way, once per landing, by the <c>render</c> region's rules.
 /// </para>
 /// <para>
 /// A crash is rated only when a harness run shows it; a crash an outcome derives, however fully traced, is a suspect.
@@ -57,7 +58,9 @@ public sealed class Classifier
         ArgumentNullException.ThrowIfNull(landing);
         ArgumentNullException.ThrowIfNull(scene);
 
-        return new(landing, [.. landing.Fields.Select(field =>
+        RenderClassification render = new Evaluation(this, new ConditionContext(landing, platform, scene)).ByRules(new RenderClassification(), RenderClaim);
+
+        return new(landing, render, [.. landing.Fields.Select(field =>
             Classify(new FieldContext(landing, field, FieldTargets.Of(field, landing.Memory, catalog), platform, scene)))]);
     }
 
@@ -70,7 +73,7 @@ public sealed class Classifier
 
         return context.Target switch
         {
-            RuleTarget target => new Evaluation(this, context).ByRules(result, target),
+            RuleTarget target => new Evaluation(this, context).ByRules(result, new Claim(target.Owner.Region, target.Owner.Chain, target.Owner.ObjectName, target.Field)),
             VerdictTarget { Verdict: EngineVerdict.Volatile } => Unknown(result, EngineVerdict.Volatile, Unavailable.VolatileOriginal.ReasonName(), new CallerKey(context.Field.Region.Block?.Request.Caller ?? 0)),
             VerdictTarget verdict => result with { Verdict = verdict.Verdict, Effects = [Effect.None] },
             UnknownRegionTarget unknown => Unknown(result, EngineVerdict.UnknownRegion, "unknown-region", new CallerKey(unknown.Caller)),
@@ -84,21 +87,35 @@ public sealed class Classifier
     private static FieldClassification Unknown(FieldClassification result, EngineVerdict verdict, string reason, UnknownKey key) =>
         result with { Verdict = verdict, Unknown = new UnknownResult(reason, key) };
 
+    private static readonly Claim RenderClaim = new(CatalogChecks.Render, [CatalogChecks.Render], null, "");
+
     private static string Offset(uint offset) => string.Create(CultureInfo.InvariantCulture, $"+0x{offset:X}");
 
     /// <summary>
-    /// One field's way through its candidate rules, evaluating each condition at most once.
+    /// What a rule claims: a field of an object, or the render path, which is the render region's landings with no field.
     /// </summary>
-    private sealed class Evaluation(Classifier classifier, FieldContext context)
+    private sealed record Claim(string Region, IReadOnlyList<string> Chain, string? ObjectName, string Field)
+    {
+        public bool IsClaimedBy(string region, CatalogType type, IReadOnlyList<string> fields) =>
+            region == Region && Chain.Contains(type.Name) && (Field is "" ? fields.Count is 0 : fields.Contains(Field));
+    }
+
+    /// <summary>
+    /// One field's, or the render path's, way through its candidate rules, evaluating each condition at most once.
+    /// </summary>
+    private sealed class Evaluation(Classifier classifier, ConditionContext context)
     {
         private readonly Dictionary<string, ConditionValue> values = new(StringComparer.Ordinal);
 
-        public FieldClassification ByRules(FieldClassification result, RuleTarget target)
-        {
-            FieldOwner owner = target.Owner;
-            result = result with { Hypotheses = Hypotheses(target) };
+        public T ByRules<T>(T result, Claim claim)
+            where T : Ruling => (T)ByRules((Ruling)result, claim);
 
-            foreach (Rule rule in Candidates(target))
+        private Ruling ByRules(Ruling result, Claim claim)
+        {
+            FieldKey field = new(claim.Region, claim.Chain[^1], claim.Field);
+            result = result with { Hypotheses = Hypotheses(claim) };
+
+            foreach (Rule rule in Candidates(claim))
             {
                 foreach (Outcome outcome in rule.Outcomes)
                 {
@@ -124,9 +141,7 @@ public sealed class Classifier
                     if (matches is null)
                     {
                         (string name, ConditionValue unavailable) = tested.First(static condition => condition.Value.Reason is not null);
-                        UnknownKey key = unavailable.Reason is Unavailable.NoPredicate
-                            ? new PredicateKey(name, context.Platform)
-                            : new FieldKey(owner.Region, owner.Type, target.Field);
+                        UnknownKey key = unavailable.Reason is Unavailable.NoPredicate ? new PredicateKey(name, context.Platform) : field;
                         return result with { Rule = rule, Conditions = Recorded(rule, tested), Unknown = new UnknownResult(unavailable.Reason!.Value.ReasonName(), key) };
                     }
 
@@ -136,7 +151,7 @@ public sealed class Classifier
                 if (!rule.Inherits) break;
             }
 
-            return result with { Verdict = EngineVerdict.NoRule, Unknown = new UnknownResult(NoRule, new FieldKey(owner.Region, owner.Type, target.Field)) };
+            return result with { Verdict = EngineVerdict.NoRule, Unknown = new UnknownResult(NoRule, field) };
         }
 
         private List<KeyValuePair<string, ConditionValue>> Recorded(Rule rule, List<KeyValuePair<string, ConditionValue>> tested)
@@ -149,7 +164,7 @@ public sealed class Classifier
             return tested;
         }
 
-        private static FieldClassification Apply(FieldClassification result, Rule rule, Outcome outcome)
+        private static Ruling Apply(Ruling result, Rule rule, Outcome outcome)
         {
             OutcomeKey key = new(rule.Id, outcome.Id);
             UnknownResult? unknown = outcome.Unknown is { } reason ? new UnknownResult(reason, key, outcome.Suspect) : null;
@@ -164,27 +179,20 @@ public sealed class Classifier
             return result with { Effects = outcome.Effects, Crash = crash, Unknown = unknown, Status = outcome.Status, Traced = outcome.Traced };
         }
 
-        private IEnumerable<Rule> Candidates(RuleTarget target)
+        private IEnumerable<Rule> Candidates(Claim claim)
         {
-            FieldOwner owner = target.Owner;
-            Rule[] claiming = [.. classifier.catalog.Rules.Where(rule =>
-                rule.Region == owner.Region && rule.Fields.Contains(target.Field) && owner.Chain.Contains(rule.Type.Name))];
-            Dictionary<string, int> depths = owner.Chain.Index().ToDictionary(static type => type.Item, static type => type.Index, StringComparer.Ordinal);
+            Rule[] claiming = [.. classifier.catalog.Rules.Where(rule => claim.IsClaimedBy(rule.Region, rule.Type, rule.Fields))];
+            Dictionary<string, int> depths = claim.Chain.Index().ToDictionary(static type => type.Item, static type => type.Index, StringComparer.Ordinal);
             int Depth(Rule rule) => depths[rule.Type.Name];
 
-            return claiming.Where(rule => rule.ObjectName is not null && rule.ObjectName == owner.ObjectName).OrderByDescending(Depth)
+            return claiming.Where(rule => rule.ObjectName is not null && rule.ObjectName == claim.ObjectName).OrderByDescending(Depth)
                 .Concat(claiming.Where(static rule => rule.ObjectName is null).OrderByDescending(Depth));
         }
 
-        private IReadOnlyList<Hypothesis> Hypotheses(RuleTarget target)
-        {
-            FieldOwner owner = target.Owner;
-            return [.. classifier.catalog.Hypotheses.Where(hypothesis => hypothesis.Region == owner.Region
-                && owner.Chain.Contains(hypothesis.Type.Name)
-                && hypothesis.Fields.Contains(target.Field)
-                && (hypothesis.ObjectName is null || hypothesis.ObjectName == owner.ObjectName)
+        private IReadOnlyList<Hypothesis> Hypotheses(Claim claim) =>
+            [.. classifier.catalog.Hypotheses.Where(hypothesis => claim.IsClaimedBy(hypothesis.Region, hypothesis.Type, hypothesis.Fields)
+                && (hypothesis.ObjectName is null || hypothesis.ObjectName == claim.ObjectName)
                 && hypothesis.When.All(condition => Evaluate(condition.Key).IsAnyOf(condition.Value) is true))];
-        }
 
         private ConditionValue Evaluate(string name)
         {

@@ -4,29 +4,21 @@ using BowlBuster.Landings;
 namespace BowlBuster.Classification;
 
 /// <summary>
-/// What a landing does: a classification of every field it touches.
+/// What a landing does: what the render path does with the stale instance, and a classification of every field the
+/// write touches.
 /// </summary>
 /// <param name="Landing">The landing.</param>
+/// <param name="Render">The render path's classification.</param>
 /// <param name="Fields">One classification per touched field, in address order.</param>
-public sealed record LandingClassification(Landing Landing, IReadOnlyList<FieldClassification> Fields);
+public sealed record LandingClassification(Landing Landing, RenderClassification Render, IReadOnlyList<FieldClassification> Fields);
 
 /// <summary>
-/// What a landing does to one field: by a rule's outcome, or by the engine's own verdict.
+/// What a landing does to a field or to the render path: by a rule's outcome, or by the engine's own verdict.
 /// </summary>
-/// <param name="Field">The field.</param>
-/// <param name="Target">What the field is to the classifier.</param>
-/// <param name="Written">Which value the landing writes, as the <c>written</c> condition gives it.</param>
-/// <param name="Write">How much of the field it writes, as the <c>write</c> condition gives it.</param>
-public sealed record FieldClassification(LandingField Field, FieldTarget Target, string Written, string Write)
+public abstract record Ruling
 {
-    /// <summary>The field's bytes after the landing, or why they can't be known.</summary>
-    public required FieldBytes Value { get; init; }
-
-    /// <summary>The field's bytes before the landing, or why they can't be known.</summary>
-    public required FieldBytes Original { get; init; }
-
     /// <summary>
-    /// The rule that classified the field, or that stopped on a condition it couldn't evaluate; <see langword="null"/>
+    /// The rule that classified it, or that stopped on a condition it couldn't evaluate; <see langword="null"/>
     /// for the engine's own verdict.
     /// </summary>
     public Rule? Rule { get; init; }
@@ -43,7 +35,7 @@ public sealed record FieldClassification(LandingField Field, FieldTarget Target,
     /// <summary>A crash a harness run shows, or <see langword="null"/>.</summary>
     public CrashWindow? Crash { get; init; }
 
-    /// <summary>What isn't known about the field, or <see langword="null"/>.</summary>
+    /// <summary>What isn't known, or <see langword="null"/>.</summary>
     public UnknownResult? Unknown { get; init; }
 
     /// <summary>What backs the outcome's claim, or <see langword="null"/> when it claims nothing.</summary>
@@ -61,6 +53,27 @@ public sealed record FieldClassification(LandingField Field, FieldTarget Target,
     /// <summary>The hypotheses the field definitely matches.</summary>
     public IReadOnlyList<Hypothesis> Hypotheses { get; init; } = [];
 }
+
+/// <summary>
+/// What a landing does to one field.
+/// </summary>
+/// <param name="Field">The field.</param>
+/// <param name="Target">What the field is to the classifier.</param>
+/// <param name="Written">Which value the landing writes, as the <c>written</c> condition gives it.</param>
+/// <param name="Write">How much of the field it writes, as the <c>write</c> condition gives it.</param>
+public sealed record FieldClassification(LandingField Field, FieldTarget Target, string Written, string Write) : Ruling
+{
+    /// <summary>The field's bytes after the landing, or why they can't be known.</summary>
+    public required FieldBytes Value { get; init; }
+
+    /// <summary>The field's bytes before the landing, or why they can't be known.</summary>
+    public required FieldBytes Original { get; init; }
+}
+
+/// <summary>
+/// What the render path does with the stale instance, classified once per landing by the <c>render</c> region's rules.
+/// </summary>
+public sealed record RenderClassification : Ruling;
 
 /// <summary>
 /// Something not known about a field, as a work item.

@@ -4,8 +4,17 @@ using BowlBuster.Landings;
 namespace BowlBuster.Classification;
 
 /// <summary>
-/// What a condition is evaluated against: a field a landing touches, where the landing is, and the field's bytes
-/// before and after it.
+/// What a condition is evaluated against: a landing and where it is. The render path's conditions see only this; a
+/// field's see a <see cref="FieldContext"/>.
+/// </summary>
+/// <param name="Landing">The landing.</param>
+/// <param name="Platform">The platform the landing is on, as the catalog writes it.</param>
+/// <param name="Scene">The scene of the load the landing is in, as its tag.</param>
+public record ConditionContext(Landing Landing, string Platform, string Scene);
+
+/// <summary>
+/// What a field's condition is evaluated against: a field a landing touches, where the landing is, and the field's
+/// bytes before and after it.
 /// </summary>
 /// <param name="Landing">The landing.</param>
 /// <param name="Field">The field.</param>
@@ -13,6 +22,7 @@ namespace BowlBuster.Classification;
 /// <param name="Platform">The platform the landing is on, as the catalog writes it.</param>
 /// <param name="Scene">The scene of the load the landing is in, as its tag.</param>
 public sealed record FieldContext(Landing Landing, LandingField Field, FieldTarget Target, string Platform, string Scene)
+    : ConditionContext(Landing, Platform, Scene)
 {
     /// <summary>
     /// Which value the landing writes to the field: <see cref="CatalogNames.WrittenZero"/>,

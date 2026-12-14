@@ -126,7 +126,7 @@ internal static partial class RuleReader
         if (!CatalogChecks.IsName(document.Id))
             problems.Add($"{where}: an ID is lower-case words of letters and digits joined by hyphens.");
 
-        Dictionary<string, IReadOnlyList<string>> when = CatalogChecks.ReadWhen(document.When, where, context.Names, problems);
+        Dictionary<string, IReadOnlyList<string>> when = CatalogChecks.ReadWhen(document.When, context.Region, where, context.Names, problems);
         List<Effect> effects = [.. (document.Effects ?? []).Select(effect => ReadEffect(effect ?? new(), where, context)).OfType<Effect>()];
         if (effects.Count > 1 && effects.Any(static effect => effect.Kind is NoEffect))
             problems.Add($"{where}: 'none' can't sit beside other effects.");
