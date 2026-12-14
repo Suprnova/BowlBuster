@@ -237,7 +237,7 @@ public sealed record RecordArrayName(string Array, int Record, uint OffsetInReco
 }
 
 /// <summary>
-/// In a block no layout names yet, known only by the return address of its allocation (4.3): an unknown region (5.6).
+/// In a block no layout names yet, known only by the return address of its allocation: an unknown region.
 /// </summary>
 /// <param name="Caller">The allocation's caller.</param>
 public sealed record UnknownRegionName(uint Caller) : RegionName

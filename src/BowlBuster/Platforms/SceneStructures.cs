@@ -16,7 +16,7 @@ public sealed record PointerArraySite(uint Caller, string Name);
 public sealed record RecordArraySite(uint Caller, string Name, RecordLayout Record);
 
 /// <summary>
-/// The scene's own structures in heap 0, beyond its live objects (2.4).
+/// The scene's own structures in heap 0, beyond its live objects.
 /// </summary>
 /// <param name="SceneSite">The site of the <c>zScene</c> record.</param>
 /// <param name="Scene">The <c>zScene</c> record's layout.</param>

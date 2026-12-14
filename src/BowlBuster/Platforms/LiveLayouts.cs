@@ -121,7 +121,7 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
     public LiveType? Find(byte id) => byId.GetValueOrDefault(id);
 
     /// <summary>
-    /// The Xbox layouts (2.4): the static type table at <c>0x2B6AA0</c>, the dynamic kinds ending at <c>0x29784C</c>,
+    /// The Xbox layouts: the static type table at <c>0x2B6AA0</c>, the dynamic kinds ending at <c>0x29784C</c>,
     /// the fields the executable confirms, and the array sites: the scene's own five, the MovePoints', the surfaces' and
     /// the dispatchers', the player entity (a <c>PLYR</c> of <c>0x2B8</c> bytes), and the NPCs, which <c>operator new</c>
     /// allocates among other classes.

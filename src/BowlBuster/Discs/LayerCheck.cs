@@ -55,7 +55,7 @@ public sealed record LayerComparison(
 
 /// <summary>
 /// Checks that a recording's class-1 layer blocks hold their layers' images as the disc has them, which is how the
-/// simulator maps a layer into its block (4.3).
+/// simulator maps a layer into its block.
 /// </summary>
 /// <param name="profile">The platform's constants.</param>
 /// <param name="disc">The disc's layers.</param>
