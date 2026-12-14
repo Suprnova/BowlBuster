@@ -23,8 +23,16 @@ namespace BowlBuster.Classification;
 /// A crash is rated only when a harness run shows it; a crash an outcome derives, however fully traced, is a suspect.
 /// A rule's result records the conditions its outcome tested, then the one it covers and those it shows.
 /// </para>
+/// <para>
+/// A write to the lookup table is classified on the objects whose lookups it changes, each on
+/// <see cref="CatalogNames.LookupUnfindable"/> or <see cref="CatalogNames.LookupInvalid"/>. A write over an entry's ID
+/// loses the entry's object, and a zero there also cuts off every later entry, up to the next empty slot, whose probe
+/// starts at or before it. A write over an entry's pointer loses the object when it leaves zero and makes its lookups
+/// return an invalid pointer otherwise, unless the same landing writes the entry's ID, when no lookup reaches the
+/// pointer. An empty slot changes nothing.
+/// </para>
 /// </remarks>
-public sealed class Classifier
+public sealed partial class Classifier
 {
     private const string NoRule = "no-rule";
 
@@ -60,11 +68,13 @@ public sealed class Classifier
 
         RenderClassification render = new Evaluation(this, new ConditionContext(landing, platform, scene)).ByRules(new RenderClassification(), RenderClaim);
 
-        return new(landing, render, [.. landing.Fields.Select(field =>
-            Classify(new FieldContext(landing, field, FieldTargets.Of(field, landing.Memory, catalog), platform, scene)))]);
+        FieldContext[] fields = [.. landing.Fields.Select(field => new FieldContext(landing, field, FieldTargets.Of(field, landing.Memory, catalog), platform, scene))];
+        FieldContext[] lookups = [.. fields.Where(static field => field.Target is LookupTarget)];
+
+        return new(landing, render, [.. fields.Select(field => Classify(field, lookups))]);
     }
 
-    private FieldClassification Classify(FieldContext context)
+    private FieldClassification Classify(FieldContext context, IReadOnlyList<FieldContext> lookups)
     {
         FieldClassification result = new(context.Field, context.Target, context.Written, context.Write) { Value = context.Value, Original = context.Original };
 
@@ -73,16 +83,22 @@ public sealed class Classifier
 
         return context.Target switch
         {
-            RuleTarget target => new Evaluation(this, context).ByRules(result, new Claim(target.Owner.Region, target.Owner.Chain, target.Owner.ObjectName, target.Field)),
+            RuleTarget target => ByRules(result, context, target),
             VerdictTarget { Verdict: EngineVerdict.Volatile } => Unknown(result, EngineVerdict.Volatile, Unavailable.VolatileOriginal.ReasonName(), new CallerKey(context.Field.Region.Block?.Request.Caller ?? 0)),
             VerdictTarget verdict => result with { Verdict = verdict.Verdict, Effects = [Effect.None] },
             UnknownRegionTarget unknown => Unknown(result, EngineVerdict.UnknownRegion, "unknown-region", new CallerKey(unknown.Caller)),
             UnnamedFieldTarget unnamed => Unknown(result, EngineVerdict.UnnamedField, "unnamed-field", new FieldKey(unnamed.Owner.Region, unnamed.Owner.Type, Offset(unnamed.Offset))),
-            UnreadDiscriminatorTarget unread => Unknown(result, EngineVerdict.UnreadDiscriminator, Unavailable.NoOriginalBytes.ReasonName(), new FieldKey(unread.Owner.Region, unread.Owner.Type, unread.Field)),
-            LookupTarget => Unknown(result, EngineVerdict.NoRule, NoRule, new FieldKey("lookup", "lookup", CatalogNames.Entry)),
+            UnreadDiscriminatorTarget unread => Unread(result, unread),
+            LookupTarget lookup => Lookup(result, context, lookup.Entry, lookups),
             _ => throw new ArgumentOutOfRangeException(nameof(context)),
         };
     }
+
+    private FieldClassification ByRules(FieldClassification result, FieldContext context, RuleTarget target) =>
+        new Evaluation(this, context).ByRules(result, new Claim(target.Owner.Region, target.Owner.Chain, target.Owner.ObjectName, target.Field));
+
+    private static FieldClassification Unread(FieldClassification result, UnreadDiscriminatorTarget unread) =>
+        Unknown(result, EngineVerdict.UnreadDiscriminator, Unavailable.NoOriginalBytes.ReasonName(), new FieldKey(unread.Owner.Region, unread.Owner.Type, unread.Field));
 
     private static FieldClassification Unknown(FieldClassification result, EngineVerdict verdict, string reason, UnknownKey key) =>
         result with { Verdict = verdict, Unknown = new UnknownResult(reason, key) };

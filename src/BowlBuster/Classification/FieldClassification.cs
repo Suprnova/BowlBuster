@@ -68,6 +68,12 @@ public sealed record FieldClassification(LandingField Field, FieldTarget Target,
 
     /// <summary>The field's bytes before the landing, or why they can't be known.</summary>
     public required FieldBytes Original { get; init; }
+
+    /// <summary>
+    /// For a lookup slot, the objects whose lookups the write changes, each classified on
+    /// <see cref="CatalogNames.LookupUnfindable"/> or <see cref="CatalogNames.LookupInvalid"/>; otherwise empty.
+    /// </summary>
+    public IReadOnlyList<FieldClassification> Affected { get; init; } = [];
 }
 
 /// <summary>

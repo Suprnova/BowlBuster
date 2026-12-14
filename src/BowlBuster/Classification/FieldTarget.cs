@@ -101,6 +101,12 @@ public enum EngineVerdict
 
     /// <summary>No rule claims the field, or none matched and the last one inherited.</summary>
     NoRule,
+
+    /// <summary>A lookup slot: what the write does is what it does to the objects whose lookups it changes.</summary>
+    Lookup,
+
+    /// <summary>A lookup slot that was empty, so probing just continues past it.</summary>
+    EmptySlot,
 }
 
 /// <summary>
@@ -124,6 +130,8 @@ public static class EngineVerdicts
         EngineVerdict.UnnamedField => "unnamed-field",
         EngineVerdict.UnreadDiscriminator => "unread-discriminator",
         EngineVerdict.NoRule => "no-rule",
+        EngineVerdict.Lookup => "lookup",
+        EngineVerdict.EmptySlot => "empty-slot",
         _ => throw new ArgumentOutOfRangeException(nameof(verdict)),
     };
 }

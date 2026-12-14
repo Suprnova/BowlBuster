@@ -45,6 +45,18 @@ public sealed class LandingMemory
     }
 
     /// <summary>
+    /// Finds where an address of a load's recorded run lies in the simulation, as a pointer among that load's original
+    /// bytes holds it.
+    /// </summary>
+    /// <param name="recorded">The address in the recording's run.</param>
+    /// <param name="position">The position in the chain of the load whose run the address is from.</param>
+    /// <returns>The simulated address, or <see langword="null"/> when none of the load's live blocks held it.</returns>
+    public uint? FromRecorded(uint recorded, int position) => live
+        .Where(block => block.Position == position && recorded >= block.Request.Address && recorded - block.Request.Address < block.Size)
+        .Select(block => (uint?)(block.Address + (recorded - block.Request.Address)))
+        .FirstOrDefault();
+
+    /// <summary>
     /// Reads original bytes. The bytes must lie in one live block, in bytes the game doesn't rebuild every frame.
     /// </summary>
     /// <param name="address">The first byte's address.</param>

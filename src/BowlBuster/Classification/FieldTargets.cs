@@ -46,7 +46,8 @@ internal static partial class FieldTargets
 
     private static FieldTarget Named(LandingField field, PlacedBlock block, LandingMemory memory, RuleCatalog catalog) => field.Name switch
     {
-        LiveObjectName live => LiveObject(live, field.Address - live.OffsetInObject, memory, catalog),
+        LiveObjectName { Field: null } live => new UnnamedFieldTarget(Owner(live, field.Address - live.OffsetInObject, memory, catalog).Owner, live.OffsetInObject),
+        LiveObjectName { Field.Name: var named } live => Of(live, field.Address - live.OffsetInObject, named, memory, catalog),
         LayerAssetName asset => Claim(new FieldOwner("asset", Chain(asset.Asset.Class), asset.Asset.Name, null, asset.Asset.Id), asset.Field is { } named ? Indexless(named.Name) : null, asset.OffsetInAsset),
         AssetDirectoryName directory => Claim(Single("asset-dir", directory.Asset.Name, directory.Record, directory.Asset.Id), directory.Field?.Name, directory.OffsetInRecord),
         PointerEntryName pointers => new RuleTarget(new FieldOwner("pointer-array", [pointers.Array], null, pointers.Entry, null), CatalogNames.Entry),
@@ -64,7 +65,23 @@ internal static partial class FieldTargets
         _ => new UnknownRegionTarget(block.Request.Caller),
     };
 
-    private static FieldTarget LiveObject(LiveObjectName live, uint objectAddress, LandingMemory memory, RuleCatalog catalog)
+    /// <summary>
+    /// Finds the target of a live object's field, as a rule claims it.
+    /// </summary>
+    /// <param name="live">The object.</param>
+    /// <param name="objectAddress">The object's first byte.</param>
+    /// <param name="field">The field, from its layout or one every live object has, such as <see cref="CatalogNames.LookupUnfindable"/>.</param>
+    /// <param name="memory">The landing's memory, which the object's discriminators are read from.</param>
+    /// <param name="catalog">The catalog, whose discriminators and claims decide the chain.</param>
+    /// <returns>A <see cref="RuleTarget"/>, or an <see cref="UnreadDiscriminatorTarget"/>.</returns>
+    public static FieldTarget Of(LiveObjectName live, uint objectAddress, string field, LandingMemory memory, RuleCatalog catalog)
+    {
+        (FieldOwner owner, string? unread) = Owner(live, objectAddress, memory, catalog);
+
+        return unread is not null && IsClaimedBelow(catalog, owner.Type, field) ? new UnreadDiscriminatorTarget(owner, field, unread) : new RuleTarget(owner, field);
+    }
+
+    private static (FieldOwner Owner, string? Unread) Owner(LiveObjectName live, uint objectAddress, LandingMemory memory, RuleCatalog catalog)
     {
         List<string> chain = [.. live.Type.Chain];
         string? unread = null;
@@ -80,11 +97,7 @@ internal static partial class FieldTargets
             chain.Add($"{chain[^1]}/{value}");
         }
 
-        FieldOwner owner = new(Live, chain, live.Asset?.Name, live.Element, live.Id);
-
-        return live.Field is not { Name: var field } ? new UnnamedFieldTarget(owner, live.OffsetInObject)
-            : unread is not null && IsClaimedBelow(catalog, owner.Type, field) ? new UnreadDiscriminatorTarget(owner, field, unread)
-            : new RuleTarget(owner, field);
+        return (new FieldOwner(Live, chain, live.Asset?.Name, live.Element, live.Id), unread);
     }
 
     private static string? Subtype(Discriminator discriminator, LiveObjectName live, uint objectAddress, LandingMemory memory)
