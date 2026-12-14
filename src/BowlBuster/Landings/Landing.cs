@@ -1,4 +1,5 @@
 using BowlBuster.Platforms;
+using System.Buffers.Binary;
 
 namespace BowlBuster.Landings;
 
@@ -9,7 +10,10 @@ namespace BowlBuster.Landings;
 /// <param name="PlayerEntity">The address of the player entity this load leaked, which names the player's lookup entry.</param>
 /// <param name="Heap">The heap at the cutoff.</param>
 /// <param name="Words">Every field the write stores and the render path reads, in the footprint's order.</param>
-public sealed record Landing(SphereAssignment Sphere, uint? PlayerEntity, LandingHeap Heap, IReadOnlyList<LandingWord> Words)
+/// <param name="Fields">Every field the write puts bytes on, in address order.</param>
+/// <param name="Memory">The original bytes and names of the load's live memory, beyond the footprint.</param>
+public sealed record Landing(
+    SphereAssignment Sphere, uint? PlayerEntity, LandingHeap Heap, IReadOnlyList<LandingWord> Words, IReadOnlyList<LandingField> Fields, LandingMemory Memory)
 {
     /// <summary>
     /// Finds the word at an offset from the stale pointer.
@@ -47,6 +51,49 @@ public readonly record struct LandingHeap(uint Top, uint Cursor, int Depth);
 /// <param name="IsVolatile">Whether the game rebuilds these bytes every frame, so a capture can't say what a later frame holds.</param>
 /// <param name="Name">What the block it lies in holds there, or <see langword="null"/> when it lies in no live block.</param>
 public readonly record struct LandingWord(FootprintWord Word, uint Address, LandingRegion Region, OriginalBytes? Original, bool IsVolatile, RegionName? Name);
+
+/// <summary>
+/// A field the write puts bytes on: a named field, a run of bytes no layout names, or a run of memory outside every
+/// live block.
+/// </summary>
+/// <param name="Address">The field's first byte. A named field starts where its layout says, which may be before the first written byte.</param>
+/// <param name="Size">The field's size: a named field's whole size, or the run's.</param>
+/// <param name="Region">What the field's first byte lies in.</param>
+/// <param name="Name">
+/// What the block holds there, at the field's first byte, or <see langword="null"/> outside every live block. A named
+/// field's name is its <see cref="RegionName.Piece"/>.
+/// </param>
+/// <param name="Writes">The parts of the written words that land on the field, in address order.</param>
+public sealed record LandingField(uint Address, uint Size, LandingRegion Region, RegionName? Name, IReadOnlyList<FieldWrite> Writes)
+{
+    /// <summary>
+    /// Whether the write covers every byte of the field.
+    /// </summary>
+    public bool IsWhole => Writes.Sum(static write => write.Length) == Size;
+}
+
+/// <summary>
+/// The bytes of one written word that land on a field.
+/// </summary>
+/// <param name="Word">The word.</param>
+/// <param name="WordOffset">The offset in the word of the first byte that lands on the field.</param>
+/// <param name="FieldOffset">The offset in the field it lands at.</param>
+/// <param name="Length">How many bytes land.</param>
+public readonly record struct FieldWrite(FootprintWord Word, uint WordOffset, uint FieldOffset, uint Length)
+{
+    /// <summary>
+    /// The bytes that land, little-endian.
+    /// </summary>
+    public IReadOnlyList<byte> Bytes
+    {
+        get
+        {
+            byte[] word = new byte[sizeof(uint)];
+            BinaryPrimitives.WriteUInt32LittleEndian(word, Word.Written ?? 0);
+            return word[(int)WordOffset..(int)(WordOffset + Length)];
+        }
+    }
+}
 
 /// <summary>
 /// The bytes a field held before the write. They are as the recording's run held them, so a pointer among them is in that

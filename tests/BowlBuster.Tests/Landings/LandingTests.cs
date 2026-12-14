@@ -108,6 +108,22 @@ public class LandingTests
     }
 
     [Fact]
+    public void Fields_TakeEveryWrittenByteOnce()
+    {
+        Landing landing = LandingOf(1, OriginRecordedAt, OriginKey, TargetKey);
+
+        Assert.Equal(16u, (uint)landing.Fields.SelectMany(static field => field.Writes).Sum(static write => write.Length));
+    }
+
+    [Fact]
+    public void Memory_NamesEachWrittenWordAsTheWordIsNamed()
+    {
+        Landing landing = LandingOf(1, OriginRecordedAt, OriginKey, TargetKey);
+
+        Assert.All(landing.Words.Where(static word => word.Word.Written is not null), word => Assert.Equal(word.Name, landing.Memory.Name(word.Address)));
+    }
+
+    [Fact]
     public void WordAt_TheFlags_IsTheTwoByteRead()
     {
         Landing landing = LandingOf(1, OriginRecordedAt, OriginKey, TargetKey);

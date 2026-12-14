@@ -151,7 +151,17 @@ public sealed class ChainSimulator(
         sphere,
         tracker.FindFrom(profile.Sites.PlayerEntity)?.Address,
         new LandingHeap(tracker.HeapTop, heap.Current.Cursor, heap.Depth),
-        [.. profile.Footprint.Words.Select(word => Resolve(word, sphere, tracker, contexts))]);
+        [.. profile.Footprint.Words.Select(word => Resolve(word, sphere, tracker, contexts))],
+        FieldSplitter.Split(sphere.Address, profile.Footprint.Words, address => At(address, sphere, tracker, contexts)),
+        new LandingMemory(originals, namer, [.. tracker.Live], contexts));
+
+    private (LandingRegion Region, RegionName? Name) At(uint address, SphereAssignment sphere, BlockTracker tracker, LoadContext[] contexts)
+    {
+        LandingRegion region = tracker.Locate(address, sphere.Position);
+        LoadContext? load = region.Block is { } block ? contexts[block.Position] : null;
+
+        return (region, namer.Name(region, load, tracker.Live));
+    }
 
     private LandingWord Resolve(FootprintWord word, SphereAssignment sphere, BlockTracker tracker, LoadContext[] contexts)
     {

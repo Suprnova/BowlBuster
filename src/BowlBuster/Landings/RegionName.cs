@@ -18,7 +18,28 @@ public abstract record RegionName
 {
     /// <summary>How far the name reaches.</summary>
     public abstract NamingDepth Depth { get; }
+
+    /// <summary>
+    /// What the named byte belongs to, as one name for all its bytes: this name with its offset moved to the start of the
+    /// field, or, where no field is named, to the start of the element, so two bytes of one field, or two unnamed bytes
+    /// of one element, have equal pieces.
+    /// </summary>
+    public abstract RegionName Piece { get; }
+
+    /// <summary>
+    /// The field the named byte lies in and its offset in it, or <see langword="null"/> where no field is named.
+    /// </summary>
+    public virtual FieldPosition? InField => null;
+
+    private protected static FieldPosition? Position(LiveField? field, uint offset) => field is null ? null : new(field, offset - field.Offset);
 }
+
+/// <summary>
+/// Where a byte lies in a named field.
+/// </summary>
+/// <param name="Field">The field.</param>
+/// <param name="Offset">The byte's offset from the field's first byte.</param>
+public readonly record struct FieldPosition(LiveField Field, uint Offset);
 
 /// <summary>
 /// How far a <see cref="RegionName"/> reaches into its block, from the allocation's caller alone to the field.
@@ -55,6 +76,12 @@ public enum NamingDepth
 public sealed record LayerAssetName(LayerId Layer, AssetRef Asset, uint OffsetInAsset, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInAsset = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInAsset);
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null ? NamingDepth.Field : NamingDepth.Identity;
 }
 
@@ -68,6 +95,9 @@ public sealed record LayerAssetName(LayerId Layer, AssetRef Asset, uint OffsetIn
 public sealed record LayerPaddingName(LayerId Layer, AssetRef Before, AssetRef After, uint OffsetInPadding) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInPadding = 0 };
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Field;
 }
 
@@ -79,6 +109,9 @@ public sealed record LayerPaddingName(LayerId Layer, AssetRef Before, AssetRef A
 /// <param name="OffsetPastEnd">The offset from the image's end.</param>
 public sealed record LayerSlackName(LayerId Layer, AssetRef Last, uint OffsetPastEnd) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetPastEnd = 0 };
+
     /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Field;
 }
@@ -94,6 +127,12 @@ public sealed record LayerSlackName(LayerId Layer, AssetRef Last, uint OffsetPas
 /// <param name="Field">The field that covers the offset, or <see langword="null"/> when the layout names none there.</param>
 public sealed record LiveObjectName(LiveType Type, int Element, uint? Id, AssetRef? Asset, uint OffsetInObject, LiveField? Field) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInObject = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInObject);
+
     /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null ? NamingDepth.Field
         : Id is not null ? NamingDepth.Identity
@@ -111,6 +150,12 @@ public sealed record LiveObjectName(LiveType Type, int Element, uint? Id, AssetR
 public sealed record AssetDirectoryName(string Archive, int Record, AssetRef Asset, uint OffsetInRecord, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInRecord = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInRecord);
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null ? NamingDepth.Field : NamingDepth.Identity;
 }
 
@@ -123,6 +168,9 @@ public sealed record AssetDirectoryName(string Archive, int Record, AssetRef Ass
 /// <param name="Asset">The asset of that ID in the load's archives, or <see langword="null"/> when the disc doesn't name it.</param>
 public sealed record LookupEntryName(int Slot, bool IsPointer, uint? Id, AssetRef? Asset) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this;
+
     /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Field;
 }
@@ -137,6 +185,9 @@ public sealed record LookupEntryName(int Slot, bool IsPointer, uint? Id, AssetRe
 public sealed record PointerEntryName(string Array, int Entry, RegionName? Target, RegionName? Owner = null) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this;
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Field;
 }
 
@@ -148,6 +199,12 @@ public sealed record PointerEntryName(string Array, int Entry, RegionName? Targe
 public sealed record SceneName(uint OffsetInScene, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInScene = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInScene);
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null ? NamingDepth.Field : NamingDepth.Kind;
 }
 
@@ -157,6 +214,9 @@ public sealed record SceneName(uint OffsetInScene, LiveField? Field) : RegionNam
 /// <param name="OffsetInEnv">The offset from its first byte.</param>
 public sealed record EnvName(uint OffsetInEnv) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInEnv = 0 };
+
     /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Kind;
 }
@@ -171,6 +231,12 @@ public sealed record EnvName(uint OffsetInEnv) : RegionName
 public sealed record WalkRecordName(int Category, int? Record, uint Offset, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { Offset = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, Offset);
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null || Record is null ? NamingDepth.Field : NamingDepth.Element;
 }
 
@@ -184,6 +250,9 @@ public sealed record WalkRecordName(int Category, int? Record, uint Offset, Live
 public sealed record ModelMatrixName(ModelPoolShape? Pool, int Instance, int Matrix, uint OffsetInMatrix) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInMatrix = 0 };
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Field;
 }
 
@@ -195,6 +264,12 @@ public sealed record ModelMatrixName(ModelPoolShape? Pool, int Instance, int Mat
 /// <param name="Field">The field that covers the offset.</param>
 public sealed record ModelPoolHeaderName(ModelPoolShape Pool, uint OffsetInHeader, LiveField? Field) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInHeader = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInHeader);
+
     /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Field;
 }
@@ -209,6 +284,12 @@ public sealed record ModelPoolHeaderName(ModelPoolShape Pool, uint OffsetInHeade
 public sealed record ModelInstanceName(ModelPoolShape? Pool, int Instance, uint OffsetInInstance, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInInstance = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInInstance);
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null ? NamingDepth.Field : NamingDepth.Element;
 }
 
@@ -219,6 +300,9 @@ public sealed record ModelInstanceName(ModelPoolShape? Pool, int Instance, uint 
 /// <param name="OffsetInChunk">The offset from the chunk's first byte.</param>
 public sealed record ParticlePoolName(int Chunk, uint OffsetInChunk) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInChunk = 0 };
+
     /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Element;
 }
@@ -233,6 +317,12 @@ public sealed record ParticlePoolName(int Chunk, uint OffsetInChunk) : RegionNam
 public sealed record RecordArrayName(string Array, int Record, uint OffsetInRecord, LiveField? Field) : RegionName
 {
     /// <inheritdoc/>
+    public override RegionName Piece => this with { OffsetInRecord = Field?.Offset ?? 0 };
+
+    /// <inheritdoc/>
+    public override FieldPosition? InField => Position(Field, OffsetInRecord);
+
+    /// <inheritdoc/>
     public override NamingDepth Depth => Field is not null ? NamingDepth.Field : NamingDepth.Element;
 }
 
@@ -242,6 +332,9 @@ public sealed record RecordArrayName(string Array, int Record, uint OffsetInReco
 /// <param name="Caller">The allocation's caller.</param>
 public sealed record UnknownRegionName(uint Caller) : RegionName
 {
+    /// <inheritdoc/>
+    public override RegionName Piece => this;
+
     /// <inheritdoc/>
     public override NamingDepth Depth => NamingDepth.Caller;
 }

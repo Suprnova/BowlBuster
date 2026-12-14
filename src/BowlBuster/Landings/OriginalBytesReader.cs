@@ -37,22 +37,38 @@ public sealed class OriginalBytesReader(PlatformProfile profile, ILayerSource? l
 
         if (IsVolatile(block, region.Offset)) return (null, true);
 
-        if (region.Offset + (uint)word.Size > block.Size) return (null, false);
-
-        uint recordedAddress = block.Request.Address + region.Offset;
         Span<byte> bytes = stackalloc byte[sizeof(uint)];
-        Span<byte> field = bytes[..word.Size];
 
-        if (capture?.TryRead(recordedAddress, field) is true)
-            return (new OriginalBytes(BinaryPrimitives.ReadUInt32LittleEndian(bytes), ByteSource.Capture, recordedAddress), false);
-
-        if (block.Request.Layer is { } layer && layers?.TryRead(layer, block.Size, region.Offset, field) is true)
-            return (new OriginalBytes(BinaryPrimitives.ReadUInt32LittleEndian(bytes), ByteSource.Disk, recordedAddress), false);
-
-        return (null, false);
+        return Read(block, region.Offset, bytes[..word.Size], capture) is { } source
+            ? (new OriginalBytes(BinaryPrimitives.ReadUInt32LittleEndian(bytes), source, block.Request.Address + region.Offset), false)
+            : (null, false);
     }
 
-    private bool IsVolatile(PlacedBlock block, uint offset)
+    /// <summary>
+    /// Reads a block's original bytes at an offset: from the capture, else from the archive layer on disc.
+    /// </summary>
+    /// <param name="block">The block.</param>
+    /// <param name="offset">The offset in the block.</param>
+    /// <param name="destination">Where to put the bytes; its length is how many to read.</param>
+    /// <param name="capture">The capture of the load that placed the block, if it has one.</param>
+    /// <returns>Where the bytes came from, or <see langword="null"/> when they run past the block's end or nothing holds them.</returns>
+    public ByteSource? Read(PlacedBlock block, uint offset, Span<byte> destination, ILoadCapture? capture)
+    {
+        if ((ulong)offset + (uint)destination.Length > block.Size) return null;
+
+        if (capture?.TryRead(block.Request.Address + offset, destination) is true) return ByteSource.Capture;
+
+        return block.Request.Layer is { } layer && layers?.TryRead(layer, block.Size, offset, destination) is true ? ByteSource.Disk : null;
+    }
+
+    /// <summary>
+    /// Tells whether the game rebuilds a block's bytes every frame at an offset, so a capture can't say what a later frame
+    /// holds there.
+    /// </summary>
+    /// <param name="block">The block.</param>
+    /// <param name="offset">The offset in the block.</param>
+    /// <returns><see langword="true"/> for a model's bone matrices.</returns>
+    public bool IsVolatile(PlacedBlock block, uint offset)
     {
         ModelPoolProfile pools = profile.Pools;
 
