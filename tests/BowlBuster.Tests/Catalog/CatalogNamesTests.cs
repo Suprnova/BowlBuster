@@ -50,7 +50,7 @@ public class CatalogNamesTests
     [Fact]
     public void Types_LayoutsWithoutAFamilysTypes_LeaveTheFamilyOut()
     {
-        LiveLayouts live = new([new LiveType(0x16, "CNTR", 0x1C, [new LiveField("count", 0x18, 2)])], [], [], new RecordLayout(0x60, []));
+        LiveLayouts live = new([new LiveType(0x16, "CNTR", 0x1C, [new LiveField("count", 0x18, 2, ValueKind.S16)])], [], [], new RecordLayout(0x60, []));
 
         CatalogNames onlyBase = new(PlatformProfile.XboxNtscU with { Live = live });
 

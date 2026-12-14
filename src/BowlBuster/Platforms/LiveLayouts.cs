@@ -1,13 +1,23 @@
+using EvilHop.Assets;
+using static BowlBuster.Platforms.ValueKind;
+
 namespace BowlBuster.Platforms;
 
 /// <summary>
-/// A named field of a structure the game builds at run time.
+/// A named field of a structure the game builds at run time, or of an asset.
 /// </summary>
 /// <param name="Name">The field's name, as rules claim it.</param>
 /// <param name="Offset">The field's offset in the object.</param>
 /// <param name="Size">The field's size in bytes.</param>
-public sealed record LiveField(string Name, uint Offset, uint Size)
+/// <param name="Kind">How the game reads the field's bytes, from the code that reads it. A field larger than one value of its kind is an array of them.</param>
+public sealed record LiveField(string Name, uint Offset, uint Size, ValueKind Kind)
 {
+    /// <summary>
+    /// The enum that names the values of an <see cref="ValueKind.Enum"/> field or the bits of a
+    /// <see cref="ValueKind.Flags"/> field, or <see langword="null"/> when nothing names them.
+    /// </summary>
+    public Type? Values { get; init; }
+
     /// <summary>The first offset past the field.</summary>
     public uint End => Offset + Size;
 }
@@ -132,71 +142,71 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
     {
         LiveField[] header =
         [
-            new("vtable", 0x0, 4),
-            new("id", 0x4, 4),
-            new("baseType", 0x8, 1),
-            new("linkCount", 0x9, 1),
-            new("baseFlags", 0xA, 2),
-            new("links", 0xC, 4),
-            new("eventHandler", 0x10, 4),
+            new("vtable", 0x0, 4, Address),
+            new("id", 0x4, 4, AssetId),
+            new("baseType", 0x8, 1, BaseType),
+            new("linkCount", 0x9, 1, U8),
+            new("baseFlags", 0xA, 2, Flags) { Values = typeof(LiveBaseBits) },
+            new("links", 0xC, 4, Address),
+            new("eventHandler", 0x10, 4, Address),
         ];
-        LiveField[] @base = [.. header, new("asset", 0x14, 4)];
+        LiveField[] @base = [.. header, new("asset", 0x14, 4, Address)];
         LiveField[] entity =
         [
             .. @base,
-            new("flags", 0x1A, 1),
-            new("pflags", 0x1D, 1),
-            new("moreFlags", 0x1E, 2),
-            new("visUpdate", 0x28, 4),
-            new("model", 0x2C, 4),
-            new("collModel", 0x30, 4),
-            new("camcollModel", 0x34, 4),
-            new("update", 0x38, 4),
-            new("endUpdate", 0x3C, 4),
-            new("bupdate", 0x40, 4),
-            new("move", 0x44, 4),
-            new("render", 0x48, 4),
-            new("frame", 0x4C, 4),
-            new("collis", 0x50, 4),
-            new("gridb", 0x54, 0xC),
-            new("gridb.grid", 0x60, 4),
-            new("gridb.head", 0x64, 4),
-            new("gridb.next", 0x68, 4),
-            new("bound.type", 0x8C, 1),
-            new("bound.mat", 0xB4, 4),
-            new("transl", 0xB8, 4),
-            new("ffx", 0xBC, 4),
-            new("driver", 0xC0, 4),
-            new("driven", 0xC4, 4),
-            new("simpShadow", 0xCC, 4),
-            new("atbl", 0xDC, 4),
+            new("flags", 0x1A, 1, Flags),
+            new("pflags", 0x1D, 1, Flags),
+            new("moreFlags", 0x1E, 2, Flags),
+            new("visUpdate", 0x28, 4, Address),
+            new("model", 0x2C, 4, Address),
+            new("collModel", 0x30, 4, Address),
+            new("camcollModel", 0x34, 4, Address),
+            new("update", 0x38, 4, Address),
+            new("endUpdate", 0x3C, 4, Address),
+            new("bupdate", 0x40, 4, Address),
+            new("move", 0x44, 4, Address),
+            new("render", 0x48, 4, Address),
+            new("frame", 0x4C, 4, Address),
+            new("collis", 0x50, 4, Address),
+            new("gridb", 0x54, 0xC, Bytes),
+            new("gridb.grid", 0x60, 4, Address),
+            new("gridb.head", 0x64, 4, Address),
+            new("gridb.next", 0x68, 4, Address),
+            new("bound.type", 0x8C, 1, U8),
+            new("bound.mat", 0xB4, 4, Address),
+            new("transl", 0xB8, 4, Address),
+            new("ffx", 0xBC, 4, Address),
+            new("driver", 0xC0, 4, Address),
+            new("driven", 0xC4, 4, Address),
+            new("simpShadow", 0xCC, 4, Address),
+            new("atbl", 0xDC, 4, Address),
         ];
-        LiveField[] ui = [.. @base, new("custom", 0x54, 4), new("motion", 0x60, 4), new("motionTime", 0x64, 4)];
+        LiveField[] ui = [.. @base, new("custom", 0x54, 4, Address), new("motion", 0x60, 4, Address), new("motionTime", 0x64, 4, Bytes)];
 
         LiveType[] types =
         [
-            new(0x01, "TRIG", 0x1C0, [.. entity, new("box", 0xE0, 0x18)]) { Family = LiveFamily.Entity },
+            new(0x01, "TRIG", 0x1C0, [.. entity, new("box", 0xE0, 0x18, F32)]) { Family = LiveFamily.Entity },
             new(0x03, "PLYR", 0xE0, entity) { Family = LiveFamily.Entity },
-            new(0x04, "PKUP", 0x2B0, [.. entity, new("state", 0x2A4, 4), new("pickupFlags", 0x2AC, 4)]) { Family = LiveFamily.Entity },
+            new(0x04, "PKUP", 0x2B0, [.. entity, new("state", 0x2A4, 4, U32), new("pickupFlags", 0x2AC, 4, Flags)]) { Family = LiveFamily.Entity },
             new(0x05, "ENV", 0x18, @base),
             new(0x06, "PLAT", 0x2C0, Sorted(
             [
                 .. entity,
-                new("platform.type", 0x1C, 1),
-                new("motion.kind", 0xF4, 1),
-                new("mech.rotptr", 0x1AC, 4),
-                new("drv.odriver", 0x1FC, 4),
-                new("drv.driver", 0x200, 4),
-                new("destructible", 0x2A4, 4),
+                new("platform.type", 0x1C, 1, ValueKind.Enum) { Values = typeof(PlatformType) },
+                new("motion.kind", 0xF4, 1, U8),
+                new("mech.rotptr", 0x1AC, 4, Address),
+                new("drv.odriver", 0x1FC, 4, Address),
+                new("drv.driver", 0x200, 4, Address),
+                new("destructible", 0x2A4, 4, Address),
             ])) { Family = LiveFamily.Entity },
             new(0x07, "CAM", 0x18, @base),
-            new(0x0B, "SIMP", 0x104, [.. entity, new("sasset", 0xE0, 4), new("sflags", 0xE4, 4), new("destructible", 0xF4, 4), new("smgr", 0xF8, 4)]) { Family = LiveFamily.Entity },
+            new(0x0B, "SIMP", 0x104, [.. entity, new("sasset", 0xE0, 4, Address), new("sflags", 0xE4, 4, Flags), new("destructible", 0xF4, 4, Address), new("smgr", 0xF8, 4, Address)]) { Family = LiveFamily.Entity },
             new(0x0D, "MVPT", 0x34, @base),
             new(0x0E, "TIMR", 0x20, @base),
             new(0x10, "PORT", 0x18, @base),
-            new(0x11, "GRUP", 0x24, [.. @base, new("items", 0x18, 4), new("last_index", 0x1C, 4), new("flg_group", 0x20, 4)]),
+            new(0x11, "GRUP", 0x24, [.. @base, new("items", 0x18, 4, Address), new("last_index", 0x1C, 4, Bytes), new("flg_group", 0x20, 4, Flags)]),
             new(0x12, "PEND", 0x1C0, @base),
-            new(0x16, "CNTR", 0x1C, [.. @base, new("count", 0x18, 2), new("state", 0x1A, 1)]),
+            new(0x16, "CNTR", 0x1C, [.. @base, new("count", 0x18, 2, S16), new("state", 0x1A, 1, U8)]),
             new(0x17, "HANG", 0x134, @base),
             new(0x18, "BUTN", 0x1F0, @base),
             new(0x1A, "SURF", 0x2C, @base),
@@ -210,7 +220,7 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             new(0x27, "PARS", 0x30, @base),
             new(0x28, "CSNM", 0x28, @base),
             new(0x29, "EGEN", 0x120, @base),
-            new(0x2A, "SCRP", 0x28, [.. @base, new("nextEvent", 0x18, 4), new("running", 0x1C, 4), new("clock", 0x20, 4), new("speed", 0x24, 4)]),
+            new(0x2A, "SCRP", 0x28, [.. @base, new("nextEvent", 0x18, 4, Address), new("running", 0x1C, 4, Bytes), new("clock", 0x20, 4, F32), new("speed", 0x24, 4, F32)]),
             new(0x2B, "NPC", 0, header),
             new(0x2F, "BOUL", 0x20C, @base),
             new(0x31, "Teleport", 0x14C, @base),
@@ -218,23 +228,23 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             new(0x33, "text_box", 0xE0,
             [
                 .. header,
-                new("flags", 0x14, 1),
-                new("padding", 0x15, 3),
-                new("asset", 0x18, 4),
-                new("tb.context", 0x74, 4),
-                new("next", 0xD4, 4),
-                new("prev", 0xD8, 4),
-                new("bgtex", 0xDC, 4),
+                new("flags", 0x14, 1, Flags),
+                new("padding", 0x15, 3, Bytes),
+                new("asset", 0x18, 4, Address),
+                new("tb.context", 0x74, 4, Address),
+                new("next", 0xD4, 4, Address),
+                new("prev", 0xD8, 4, Address),
+                new("bgtex", 0xDC, 4, Address),
             ]),
             new(0x34, "talk_box", 0x44, @base),
             new(0x35, "task_box", 0x2C,
             [
                 .. header,
-                new("active", 0x14, 4),
-                new("asset", 0x1C, 4),
-                new("state", 0x20, 4),
-                new("talkBox", 0x24, 4),
-                new("current", 0x28, 4),
+                new("active", 0x14, 4, Bytes),
+                new("asset", 0x1C, 4, Address),
+                new("state", 0x20, 4, U32),
+                new("talkBox", 0x24, 4, Address),
+                new("current", 0x28, 4, Address),
             ]),
             new(0x36, "BoulderGenerator", 0x5C, @base),
             new(0x38, "DSCO", 0x68, @base),
@@ -264,7 +274,7 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             new(0x6B, "Vent", 0x270, @base),
             new(0x6D, "RaceTimer", 0x40, @base),
             new(0x6E, "ScreenFade", 0x2C, @base),
-            new(0x71, "RingControl", 0x384, [.. @base, new("ringCount", 0x24, 4), new("activeRing", 0x28, 4), new("rings", 0x30, 200 * 4)]),
+            new(0x71, "RingControl", 0x384, [.. @base, new("ringCount", 0x24, 4, U32), new("activeRing", 0x28, 4, Bytes), new("rings", 0x30, 200 * 4, Bytes)]),
             new(0x72, "Ring", 0xB0, @base),
             new(0x74, "water_body", 0x34, @base),
             new(0x78, "spotlight", 0xE0, @base),
@@ -277,12 +287,12 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             ["boot", @"MN\mnuc"],
             new RecordLayout(0x60,
             [
-                new("id", 0x0, 4),
-                new("type", 0x4, 4),
-                new("data", 0x24, 4),
-                new("typeInfo", 0x34, 4),
-                new("package", 0x3C, 4),
-                new("name", 0x40, 0x20),
+                new("id", 0x0, 4, AssetId),
+                new("type", 0x4, 4, Bytes),
+                new("data", 0x24, 4, Address),
+                new("typeInfo", 0x34, 4, Address),
+                new("package", 0x3C, 4, Address),
+                new("name", 0x40, 0x20, Bytes),
             ]));
     }
 

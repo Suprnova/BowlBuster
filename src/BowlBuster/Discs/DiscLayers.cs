@@ -90,9 +90,9 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     private static LiveField? FieldOf(FieldEntry entry) => entry.Path.Split('.')[^1] switch
     {
         FieldMap.Unnamed => null,
-        Padding => new LiveField(entry.Path, entry.Offset, entry.Size),
+        Padding => new LiveField(entry.Path, entry.Offset, entry.Size, ValueKind.Bytes),
         _ when entry.Surface is FieldSurface.Unmodeled => null,
-        _ => new LiveField(entry.Path, entry.Offset, entry.Size),
+        _ => new LiveField(entry.Path, entry.Offset, entry.Size, ValueKinds.From(entry.Kind)),
     };
 
     /// <summary>

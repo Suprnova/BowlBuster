@@ -131,20 +131,20 @@ public sealed class DiscLayersTests : IDisposable
     private static readonly AssetRef Second = new(2, "second", nameof(AssetType.Counter));
 
     [Theory]
-    [InlineData(0u, "Physical.BaseId", 0u, 4u)]
-    [InlineData(3u, "Physical.BaseId", 0u, 4u)]
-    [InlineData(5u, "Physical.LinkCount", 5u, 1u)]
-    [InlineData(9u, "InitialValue", 8u, 2u)]
-    public void Name_InAnAsset_NamesItTheOffsetAndTheField(uint offset, string path, uint fieldOffset, uint size) =>
-        Assert.Equal(new LayerAssetName(Mnui, First, offset, new LiveField(path, fieldOffset, size)), layers.Name(Mnui, BlockSize, offset));
+    [InlineData(0u, "Physical.BaseId", 0u, 4u, ValueKind.AssetId)]
+    [InlineData(3u, "Physical.BaseId", 0u, 4u, ValueKind.AssetId)]
+    [InlineData(5u, "Physical.LinkCount", 5u, 1u, ValueKind.U8)]
+    [InlineData(9u, "InitialValue", 8u, 2u, ValueKind.S16)]
+    public void Name_InAnAsset_NamesItTheOffsetAndTheField(uint offset, string path, uint fieldOffset, uint size, ValueKind kind) =>
+        Assert.Equal(new LayerAssetName(Mnui, First, offset, new LiveField(path, fieldOffset, size, kind)), layers.Name(Mnui, BlockSize, offset));
 
     [Fact]
     public void Name_InACodecsPadding_NamesThePaddingForTheFieldBefore() =>
-        Assert.Equal(new LiveField("InitialValue.Padding", 10, 2), Assert.IsType<LayerAssetName>(layers.Name(Mnui, BlockSize, 11)).Field);
+        Assert.Equal(new LiveField("InitialValue.Padding", 10, 2, ValueKind.Bytes), Assert.IsType<LayerAssetName>(layers.Name(Mnui, BlockSize, 11)).Field);
 
     [Fact]
     public void Name_InTheSecondAsset_CountsFromItsStart() =>
-        Assert.Equal(new LayerAssetName(Mnui, Second, 4, new LiveField("Physical.BaseType", 4, 1)), layers.Name(Mnui, BlockSize, 20));
+        Assert.Equal(new LayerAssetName(Mnui, Second, 4, new LiveField("Physical.BaseType", 4, 1, ValueKind.U8)), layers.Name(Mnui, BlockSize, 20));
 
     [Fact]
     public void Name_InBytesTheCodecLeaves_NamesTheAssetWithNoField()
