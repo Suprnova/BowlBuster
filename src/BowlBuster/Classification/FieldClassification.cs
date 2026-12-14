@@ -1,0 +1,101 @@
+using BowlBuster.Catalog;
+using BowlBuster.Landings;
+
+namespace BowlBuster.Classification;
+
+/// <summary>
+/// What a landing does: a classification of every field it touches.
+/// </summary>
+/// <param name="Landing">The landing.</param>
+/// <param name="Fields">One classification per touched field, in address order.</param>
+public sealed record LandingClassification(Landing Landing, IReadOnlyList<FieldClassification> Fields);
+
+/// <summary>
+/// What a landing does to one field: by a rule's outcome, or by the engine's own verdict.
+/// </summary>
+/// <param name="Field">The field.</param>
+/// <param name="Target">What the field is to the classifier.</param>
+/// <param name="Written">Which value the landing writes, as the <c>written</c> condition gives it.</param>
+/// <param name="Write">How much of the field it writes, as the <c>write</c> condition gives it.</param>
+public sealed record FieldClassification(LandingField Field, FieldTarget Target, string Written, string Write)
+{
+    /// <summary>The field's bytes after the landing, or why they can't be known.</summary>
+    public required FieldBytes Value { get; init; }
+
+    /// <summary>The field's bytes before the landing, or why they can't be known.</summary>
+    public required FieldBytes Original { get; init; }
+
+    /// <summary>
+    /// The rule that classified the field, or that stopped on a condition it couldn't evaluate; <see langword="null"/>
+    /// for the engine's own verdict.
+    /// </summary>
+    public Rule? Rule { get; init; }
+
+    /// <summary>The outcome that applied, or <see langword="null"/> when none did.</summary>
+    public Outcome? Outcome { get; init; }
+
+    /// <summary>The engine's verdict, when no outcome applied; <see langword="null"/> when one did, or a rule stopped.</summary>
+    public EngineVerdict? Verdict { get; init; }
+
+    /// <summary>What the landing does, every effect of the outcome.</summary>
+    public IReadOnlyList<Effect> Effects { get; init; } = [];
+
+    /// <summary>A crash a harness run shows, or <see langword="null"/>.</summary>
+    public CrashWindow? Crash { get; init; }
+
+    /// <summary>What isn't known about the field, or <see langword="null"/>.</summary>
+    public UnknownResult? Unknown { get; init; }
+
+    /// <summary>What backs the outcome's claim, or <see langword="null"/> when it claims nothing.</summary>
+    public OutcomeStatus? Status { get; init; }
+
+    /// <summary>Whether the outcome's evidence traces every step.</summary>
+    public bool Traced { get; init; }
+
+    /// <summary>The values of the conditions the outcome tested, by name, in the order it tested them.</summary>
+    public IReadOnlyList<KeyValuePair<string, ConditionValue>> Conditions { get; init; } = [];
+
+    /// <summary>The hypotheses the field definitely matches.</summary>
+    public IReadOnlyList<Hypothesis> Hypotheses { get; init; } = [];
+}
+
+/// <summary>
+/// Something not known about a field, as a work item.
+/// </summary>
+/// <param name="Reason">The unknown reason, as the vocabulary declares it.</param>
+/// <param name="Key">What the unknown is grouped by across landings.</param>
+/// <param name="Suspect">When a suspected crash would happen, for <c>suspected-crash</c>; otherwise <see langword="null"/>.</param>
+public sealed record UnknownResult(string Reason, UnknownKey Key, CrashWindow? Suspect = null);
+
+/// <summary>
+/// What an unknown is grouped by, so every landing that hits the same work item lists it once.
+/// </summary>
+public abstract record UnknownKey;
+
+/// <summary>
+/// A field of a type: for <c>no-rule</c>, <c>unnamed-field</c>, <c>no-original-bytes</c> and <c>volatile-original</c>.
+/// </summary>
+/// <param name="Region">The region.</param>
+/// <param name="Type">The most specific type.</param>
+/// <param name="Field">The field, or its offset as <c>+0x24</c> where no layout names it.</param>
+public sealed record FieldKey(string Region, string Type, string Field) : UnknownKey;
+
+/// <summary>
+/// An allocation site: for <c>unknown-region</c>, and memory rebuilt every frame outside a named field.
+/// </summary>
+/// <param name="Caller">The return address of the block's allocation.</param>
+public sealed record CallerKey(uint Caller) : UnknownKey;
+
+/// <summary>
+/// An outcome of a rule: for every unknown an outcome names, such as <c>untraced-reader</c> or <c>suspected-crash</c>.
+/// </summary>
+/// <param name="Rule">The rule's ID.</param>
+/// <param name="Outcome">The outcome's ID.</param>
+public sealed record OutcomeKey(string Rule, string Outcome) : UnknownKey;
+
+/// <summary>
+/// A predicate on a platform: for <c>no-predicate</c>.
+/// </summary>
+/// <param name="Predicate">The predicate's name.</param>
+/// <param name="Platform">The platform it has no implementation on.</param>
+public sealed record PredicateKey(string Predicate, string Platform) : UnknownKey;

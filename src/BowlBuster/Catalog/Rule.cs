@@ -119,7 +119,14 @@ public sealed record Outcome(string Id)
 /// </summary>
 /// <param name="Kind">The effect's kind, as the vocabulary declares it.</param>
 /// <param name="At">When it takes effect, or <see langword="null"/> for the kind <c>none</c>.</param>
-public sealed record Effect(string Kind, EffectTime? At);
+public sealed record Effect(string Kind, EffectTime? At)
+{
+    /// <summary>The kind of the effect that nothing changes.</summary>
+    public const string NoneKind = "none";
+
+    /// <summary>The effect that nothing changes.</summary>
+    public static Effect None { get; } = new(NoneKind, null);
+}
 
 /// <summary>
 /// When an effect takes effect.

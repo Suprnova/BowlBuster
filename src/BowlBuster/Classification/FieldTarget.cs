@@ -70,10 +70,14 @@ public sealed record LookupTarget(LookupEntryName Entry) : FieldTarget;
 public sealed record VerdictTarget(EngineVerdict Verdict) : FieldTarget;
 
 /// <summary>
-/// Memory the engine classifies without a rule.
+/// What the engine says of a field without a rule. A <see cref="VerdictTarget"/> is one of <see cref="Padding"/>,
+/// <see cref="Freed"/>, <see cref="AboveHeap"/> and <see cref="Volatile"/>; the rest come from classifying.
 /// </summary>
 public enum EngineVerdict
 {
+    /// <summary>The field's value equals its original: the landing changes nothing.</summary>
+    Unchanged,
+
     /// <summary>A layer's padding or slack, or alignment padding between blocks: nothing reads it.</summary>
     Padding,
 
@@ -85,4 +89,41 @@ public enum EngineVerdict
 
     /// <summary>A block the game rebuilds every frame, so its original bytes can't be known.</summary>
     Volatile,
+
+    /// <summary>A block no namer names, or a block's header.</summary>
+    UnknownRegion,
+
+    /// <summary>A named object, at bytes its layout doesn't name.</summary>
+    UnnamedField,
+
+    /// <summary>A field a subtype claims, on an object whose discriminator has no original bytes.</summary>
+    UnreadDiscriminator,
+
+    /// <summary>No rule claims the field, or none matched and the last one inherited.</summary>
+    NoRule,
+}
+
+/// <summary>
+/// Extends <see cref="EngineVerdict"/>.
+/// </summary>
+public static class EngineVerdicts
+{
+    /// <summary>
+    /// The verdict as a result names it in place of an outcome.
+    /// </summary>
+    /// <param name="verdict">The verdict.</param>
+    /// <returns>Its name.</returns>
+    public static string OutcomeName(this EngineVerdict verdict) => verdict switch
+    {
+        EngineVerdict.Unchanged => "unchanged",
+        EngineVerdict.Padding => "padding",
+        EngineVerdict.Freed => "freed",
+        EngineVerdict.AboveHeap => "above-heap",
+        EngineVerdict.Volatile => "volatile",
+        EngineVerdict.UnknownRegion => "unknown-region",
+        EngineVerdict.UnnamedField => "unnamed-field",
+        EngineVerdict.UnreadDiscriminator => "unread-discriminator",
+        EngineVerdict.NoRule => "no-rule",
+        _ => throw new ArgumentOutOfRangeException(nameof(verdict)),
+    };
 }

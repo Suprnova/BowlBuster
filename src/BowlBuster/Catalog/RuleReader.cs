@@ -11,7 +11,7 @@ internal static partial class RuleReader
 {
     private const string Render = CatalogChecks.Render;
     private const string SuspectedCrash = "suspected-crash";
-    private const string NoEffect = "none";
+    private const string NoEffect = Effect.NoneKind;
 
     internal static readonly Dictionary<string, EffectTime> Times = Enum.GetValues<EffectTime>().ToDictionary(static time => Name(time));
     internal static readonly Dictionary<string, OutcomeStatus> Statuses = Enum.GetValues<OutcomeStatus>().ToDictionary(static status => Name(status));
