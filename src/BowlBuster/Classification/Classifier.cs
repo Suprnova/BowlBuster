@@ -20,6 +20,7 @@ namespace BowlBuster.Classification;
 /// </para>
 /// <para>
 /// A crash is rated only when a harness run shows it; a crash an outcome derives, however fully traced, is a suspect.
+/// A rule's result records the conditions its outcome tested, then the one it covers and those it shows.
 /// </para>
 /// </remarks>
 public sealed class Classifier
@@ -126,16 +127,26 @@ public sealed class Classifier
                         UnknownKey key = unavailable.Reason is Unavailable.NoPredicate
                             ? new PredicateKey(name, context.Platform)
                             : new FieldKey(owner.Region, owner.Type, target.Field);
-                        return result with { Rule = rule, Conditions = tested, Unknown = new UnknownResult(unavailable.Reason!.Value.ReasonName(), key) };
+                        return result with { Rule = rule, Conditions = Recorded(rule, tested), Unknown = new UnknownResult(unavailable.Reason!.Value.ReasonName(), key) };
                     }
 
-                    return Apply(result with { Rule = rule, Outcome = outcome, Conditions = tested }, rule, outcome);
+                    return Apply(result with { Rule = rule, Outcome = outcome, Conditions = Recorded(rule, tested) }, rule, outcome);
                 }
 
                 if (!rule.Inherits) break;
             }
 
             return result with { Verdict = EngineVerdict.NoRule, Unknown = new UnknownResult(NoRule, new FieldKey(owner.Region, owner.Type, target.Field)) };
+        }
+
+        private List<KeyValuePair<string, ConditionValue>> Recorded(Rule rule, List<KeyValuePair<string, ConditionValue>> tested)
+        {
+            string[] recorded = [.. rule.Covers is { } covered ? [covered] : Array.Empty<string>(), .. rule.Shows];
+
+            foreach (string name in recorded.Where(name => !tested.Exists(condition => condition.Key == name)))
+                tested.Add(new(name, Evaluate(name)));
+
+            return tested;
         }
 
         private static FieldClassification Apply(FieldClassification result, Rule rule, Outcome outcome)

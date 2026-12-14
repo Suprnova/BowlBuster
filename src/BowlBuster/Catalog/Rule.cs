@@ -21,6 +21,12 @@ public sealed record Rule(string Id, string Region, CatalogType Type, IReadOnlyL
     public string? Covers { get; init; }
 
     /// <summary>
+    /// The predicates every result of the rule records, whatever the outcome, and which its texts may show as
+    /// placeholders, in the order the rule lists them.
+    /// </summary>
+    public IReadOnlyList<string> Shows { get; init; } = [];
+
+    /// <summary>
     /// Whether a landing no outcome matches is handed to the next rule that claims the field, as <c>otherwise: inherit</c>.
     /// </summary>
     public bool Inherits { get; init; }

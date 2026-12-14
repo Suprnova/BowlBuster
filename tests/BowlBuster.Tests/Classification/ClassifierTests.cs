@@ -182,6 +182,41 @@ public class ClassifierTests
     }
 
     [Fact]
+    public void Classify_ARuleThatShowsPredicates_RecordsThemAfterTheTestedConditions()
+    {
+        string rule = RuleFile("PLAT", "platforms", $"{Outcome("whole", "when: { write: whole }, unknown: untraced-reader")}\n{Outcome("other")}", "shows: [stream.downstream, persistence.width]");
+        PredicateSet predicates = new([new Fixed("persistence.width", Platform.Platform, ConditionValue.Of("3"))]);
+
+        FieldClassification result = Classify(Catalog([rule]), predicates: predicates);
+
+        Assert.Equal(
+            [new(CatalogNames.Write, ConditionValue.Of("whole")), new("stream.downstream", ConditionValue.Missing(Unavailable.NoPredicate)), new("persistence.width", ConditionValue.Of("3"))],
+            result.Conditions);
+    }
+
+    [Fact]
+    public void Classify_ARuleThatCovers_RecordsTheCoveredConditionOnce()
+    {
+        string outcomes = $"{Outcome("listed", "when: { ring.controlled: true }, unknown: untraced-reader")}\n{Outcome("unlisted", "when: { ring.controlled: false }, unknown: untraced-reader")}";
+        string rule = RuleFile("PLAT", "platforms", outcomes, "covers: ring.controlled");
+        PredicateSet predicates = new([new Fixed("ring.controlled", Platform.Platform, ConditionValue.Of(false))]);
+
+        FieldClassification result = Classify(Catalog([rule]), predicates: predicates);
+
+        Assert.Equal(("unlisted", "ring.controlled"), (result.Outcome?.Id, Assert.Single(result.Conditions).Key));
+    }
+
+    [Fact]
+    public void Classify_ARuleStoppedByACondition_StillRecordsWhatItShows()
+    {
+        string rule = RuleFile("PLAT", "platforms", $"{Outcome("gained", $"when: {{ {FlagEnabled}: gained }}, unknown: untraced-reader")}\n{Outcome("other")}", "shows: [persistence.width]");
+
+        FieldClassification result = Classify(Catalog([rule]));
+
+        Assert.Equal([FlagEnabled, "persistence.width"], result.Conditions.Select(static condition => condition.Key));
+    }
+
+    [Fact]
     public void Classify_AnOutcomesUnknown_IsKeyedByRuleAndOutcome() =>
         Assert.Equal(new UnknownResult("untraced-reader", new OutcomeKey("platforms", "any")), Classify(Catalog([Applies("PLAT", "platforms")])).Unknown);
 

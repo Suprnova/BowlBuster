@@ -36,6 +36,13 @@
             "description": "A condition whose every value the outcomes map, which makes the rule total.",
             "type": "string"
           },
+          "shows": {
+            "description": "Predicates every result of the rule records, which its report and explanation may show as placeholders.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "otherwise": {
             "description": "inherit: a landing no outcome matches goes to the next rule that claims the field.",
             "enum": [

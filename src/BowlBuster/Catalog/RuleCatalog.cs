@@ -199,6 +199,7 @@ public sealed class RuleCatalog
         ["fields"] = Strings(rule.Fields),
         ["object"] = rule.ObjectName,
         ["covers"] = rule.Covers,
+        ["shows"] = new JsonArray([.. rule.Shows.Select(static name => (JsonNode)name)]),
         ["inherits"] = rule.Inherits,
         ["outcomes"] = new JsonArray([.. rule.Outcomes.Select(OutcomeNode)]),
     };

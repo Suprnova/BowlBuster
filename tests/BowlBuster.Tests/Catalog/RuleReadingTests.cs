@@ -151,6 +151,37 @@ public class RuleReadingTests
     }
 
     [Fact]
+    public void ReadFile_Shows_AreReadInOrder() =>
+        Assert.Equal(["stream.downstream", "persistence.width"], Read(WithOutcome("unknown: untraced-reader, report: r", "shows: [stream.downstream, persistence.width]")).Single().Shows);
+
+    [Fact]
+    public void ReadFile_NoShows_ShowsNothing() =>
+        Assert.Empty(Read(WithOutcome("unknown: untraced-reader, report: r")).Single().Shows);
+
+    [Theory]
+    [InlineData("shows: [persistence.width]", "when: { write: whole }, report: \"{persistence.width} bits\"")]
+    [InlineData("covers: ring.controlled", "when: { ring.controlled: [true, false] }, report: \"{ring.controlled}\"")]
+    [InlineData("", "when: { written: zero }, report: \"{written}\"")]
+    public void ReadFile_APlaceholderNamingAConditionTheResultRecords_IsAccepted(string rule, string text)
+    {
+        string yaml = WithOutcomes($"fields: [eventHandler]\n    {rule}", $"id: only, {text}, unknown: untraced-reader", "id: other, unknown: untraced-reader, report: r");
+
+        Assert.Single(Read(yaml));
+    }
+
+    [Fact]
+    public void ReadFile_APlaceholderNamingAPredicateTheRuleDoesntRecord_Throws() =>
+        Assert.Contains(ReadFailing(WithOutcome("unknown: untraced-reader, report: \"{persistence.width} bits\"")).Problems, static found => found.Contains("'{persistence.width}' isn't one", StringComparison.Ordinal));
+
+    [Fact]
+    public void ReadFile_APlaceholderAnotherOutcomeTests_Throws()
+    {
+        string yaml = WithOutcomes("fields: [eventHandler]", "id: zeroed, when: { written: zero }, unknown: untraced-reader, report: r", "id: other, unknown: untraced-reader, report: \"{written}\"");
+
+        Assert.Contains(ReadFailing(yaml).Problems, static found => found.Contains("'{written}' isn't one", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void ReadFile_InheritingRule_NeedsNoFinalOutcome() =>
         Assert.True(Read(WithOutcomes(
             "fields: [eventHandler]\n    otherwise: inherit",
@@ -200,6 +231,9 @@ public class RuleReadingTests
     [InlineData("unknown: untraced-reader, report: r", "object: ' '", "object is blank")]
     [InlineData("unknown: untraced-reader, report: r", "covers: scene", "can all be listed")]
     [InlineData("unknown: untraced-reader, report: r", "covers: lookup", "can all be listed")]
+    [InlineData("unknown: untraced-reader, report: r", "shows: [written]", "it shows 'written', which isn't a predicate")]
+    [InlineData("unknown: untraced-reader, report: r", "shows: [colour]", "it shows 'colour', which isn't a predicate")]
+    [InlineData("unknown: untraced-reader, report: r", "shows: [persistence.width, persistence.width]", "more than once")]
     public void ReadFile_RuleBreakingARule_Throws(string outcome, string rule, string problem) =>
         Assert.Contains(problem, Assert.Single(ReadFailing(WithOutcome(outcome, rule)).Problems), StringComparison.Ordinal);
 

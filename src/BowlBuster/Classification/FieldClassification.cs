@@ -52,7 +52,10 @@ public sealed record FieldClassification(LandingField Field, FieldTarget Target,
     /// <summary>Whether the outcome's evidence traces every step.</summary>
     public bool Traced { get; init; }
 
-    /// <summary>The values of the conditions the outcome tested, by name, in the order it tested them.</summary>
+    /// <summary>
+    /// The values of the conditions the outcome tested, in the order it tested them, then of the condition the rule
+    /// covers and the predicates it shows, by name.
+    /// </summary>
     public IReadOnlyList<KeyValuePair<string, ConditionValue>> Conditions { get; init; } = [];
 
     /// <summary>The hypotheses the field definitely matches.</summary>

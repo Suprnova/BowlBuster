@@ -163,6 +163,7 @@ public class RuleCatalogTests
     [InlineData("status: modelled", "status: derived, evidence: ['exe xbox 0x10: reads it']")]
     [InlineData("unknown: untraced-reader", "unknown: no-predicate")]
     [InlineData("fields: [count]", "fields: [count]\n    object: COUNTER_01")]
+    [InlineData("fields: [count]", "fields: [count]\n    shows: [persistence.width]")]
     public void Hash_ChangedClassification_Changes(string text, string with) =>
         Assert.NotEqual(Create(Counter).Hash, Create(Counter.Replace(text, with, StringComparison.Ordinal)).Hash);
 }

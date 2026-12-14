@@ -72,9 +72,12 @@ internal static partial class RuleReader
         if (document.Covers is not null && !(context.Names.Conditions.TryGetValue(document.Covers, out covered) && covered.All is not null))
             problems.Add($"{where}: it covers '{document.Covers}', which isn't a condition whose values can all be listed.");
 
+        string[] shows = ReadShows(document.Shows, where, problems);
+        string[] recorded = [.. document.Covers is { } cover ? [cover] : Array.Empty<string>(), .. shows];
+
         List<OutcomeDocument> outcomeDocuments = [.. (document.Outcomes ?? []).Select(static outcome => outcome ?? new())];
         if (outcomeDocuments.Count is 0) problems.Add($"{where}: it has no outcomes.");
-        Outcome?[] outcomes = [.. outcomeDocuments.Select(outcome => ReadOutcome(outcome, $"{where}, outcome '{outcome.Id}'", context))];
+        Outcome?[] outcomes = [.. outcomeDocuments.Select(outcome => ReadOutcome(outcome, $"{where}, outcome '{outcome.Id}'", recorded, context))];
 
         foreach (string id in outcomeDocuments.GroupBy(static outcome => outcome.Id).Where(static group => group.Count() > 1).Select(static group => group.Key ?? ""))
             problems.Add($"{where}: more than one outcome has the ID '{id}'.");
@@ -96,13 +99,26 @@ internal static partial class RuleReader
             {
                 ObjectName = document.Object,
                 Covers = document.Covers,
+                Shows = shows,
                 Inherits = document.Otherwise is not null,
                 Notes = document.Notes,
             }
             : null;
     }
 
-    private static Outcome? ReadOutcome(OutcomeDocument document, string where, Context context)
+    private static string[] ReadShows(List<string?>? written, string where, List<string> problems)
+    {
+        string?[] shows = [.. written ?? []];
+
+        foreach (string? name in shows.Where(static name => !Predicates.All.Any(predicate => predicate.Name == name)))
+            problems.Add($"{where}: it shows '{name}', which isn't a predicate.");
+        foreach (string? name in shows.GroupBy(static name => name).Where(static group => group.Count() > 1).Select(static group => group.Key))
+            problems.Add($"{where}: it shows '{name}' more than once.");
+
+        return [.. shows.OfType<string>()];
+    }
+
+    private static Outcome? ReadOutcome(OutcomeDocument document, string where, IReadOnlyList<string> recorded, Context context)
     {
         List<string> problems = context.Problems;
         int before = problems.Count;
@@ -130,7 +146,7 @@ internal static partial class RuleReader
             problems.Add($"{where}: it says nothing: give it effects, a crash or an unknown.");
 
         (OutcomeStatus? status, List<Evidence> evidence) = ReadEvidence(document, claims, where, context);
-        CheckText(document, where, context, problems);
+        CheckText(document, where, [.. when.Keys, .. recorded], context, problems);
 
         return problems.Count == before
             ? new Outcome(document.Id!)
@@ -222,7 +238,7 @@ internal static partial class RuleReader
         return (status, evidence);
     }
 
-    private static void CheckText(OutcomeDocument document, string where, Context context, List<string> problems)
+    private static void CheckText(OutcomeDocument document, string where, IEnumerable<string> conditions, Context context, List<string> problems)
     {
         if (string.IsNullOrWhiteSpace(document.Report)) problems.Add($"{where}: it needs a report.");
         else if (document.Report.Trim().Contains('\n', StringComparison.Ordinal)) problems.Add($"{where}: a report is one line.");
@@ -230,10 +246,10 @@ internal static partial class RuleReader
         if (document.Explanation is not null && Address().IsMatch(document.Explanation))
             problems.Add($"{where}: an explanation is for runners, so it holds no address.");
 
-        string[] placeholders = context.Region is Render ? RenderPlaceholders : context.Region is "live" or "asset" ? ObjectPlaceholders : FieldPlaceholders;
+        string[] placeholders = [.. context.Region is Render ? RenderPlaceholders : context.Region is "live" or "asset" ? ObjectPlaceholders : FieldPlaceholders, .. conditions.Distinct()];
         foreach ((string text, string name) in new[] { (document.Report, "report"), (document.Explanation, "explanation") }.Where(static pair => pair.Item1 is not null).Select(static pair => (pair.Item1!, pair.Item2)))
             foreach (string placeholder in Placeholder().Matches(text).Select(static match => match.Groups[1].Value).Where(placeholder => !placeholders.Contains(placeholder)).Distinct())
-                problems.Add($"{where}: the {name}'s '{{{placeholder}}}' isn't one the region fills: {string.Join(", ", placeholders.Select(static known => $"{{{known}}}"))}.");
+                problems.Add($"{where}: the {name}'s '{{{placeholder}}}' isn't one the region fills or a condition the outcome tests, covers or shows: {string.Join(", ", placeholders.Select(static known => $"{{{known}}}"))}.");
     }
 
     internal static string Name<T>(T value) where T : struct, Enum => JsonNamingPolicy.CamelCase.ConvertName(value.ToString());
@@ -274,6 +290,9 @@ internal static partial class RuleReader
 
         [Description("A condition whose every value the outcomes map, which makes the rule total.")]
         public string? Covers { get; set; }
+
+        [Description("Predicates every result of the rule records, which its report and explanation may show as placeholders.")]
+        public List<string?>? Shows { get; set; }
 
         [Description("inherit: a landing no outcome matches goes to the next rule that claims the field.")]
         public string? Otherwise { get; set; }
