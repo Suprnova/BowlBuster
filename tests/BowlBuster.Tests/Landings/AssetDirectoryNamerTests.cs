@@ -2,6 +2,7 @@ using BowlBuster.Landings;
 using BowlBuster.Platforms;
 using BowlBuster.Recordings;
 using BowlBuster.Tests.Recordings;
+using EvilHop.Assets;
 
 namespace BowlBuster.Tests.Landings;
 
@@ -11,9 +12,9 @@ public class AssetDirectoryNamerTests
     private const uint Address = 0x700000;
     private const uint RecordSize = 0x60;
 
-    private static readonly AssetRef[] Scene = [new(0x10, "a", "Counter"), new(0x20, "b", "Counter")];
-    private static readonly AssetRef[] Costume = [new(0x30, "c", "Model"), new(0x40, "d", "Model")];
-    private static readonly AssetRef[] Menu = [new(0x50, "e", "Text")];
+    private static readonly AssetRef[] Scene = [new(0x10, "a", typeof(CounterAsset)), new(0x20, "b", typeof(CounterAsset))];
+    private static readonly AssetRef[] Costume = [new(0x30, "c", typeof(ModelInfoAsset)), new(0x40, "d", typeof(ModelInfoAsset))];
+    private static readonly AssetRef[] Menu = [new(0x50, "e", typeof(TextAsset))];
 
     private static RegionName? Name(uint offset, IReadOnlyList<string> archives, ILoadCapture? capture = null, uint size = 2 * RecordSize, ILayerSource? disc = null, LayerId? layer = null)
     {

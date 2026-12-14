@@ -8,8 +8,8 @@ namespace BowlBuster.Landings;
 /// </summary>
 /// <param name="Id">The asset's ID.</param>
 /// <param name="Name">The asset's name as the archive stores it.</param>
-/// <param name="Type">The asset's type.</param>
-public readonly record struct AssetRef(uint Id, string Name, string Type);
+/// <param name="Class">The EvilHop class the asset is read as, such as <c>CounterAsset</c>.</param>
+public readonly record struct AssetRef(uint Id, string Name, Type Class);
 
 /// <summary>
 /// What a live block holds at an offset, as far as the block's kind can say.

@@ -127,8 +127,8 @@ public sealed class DiscLayersTests : IDisposable
 
     private static readonly LayerId Mnui = new("MN\\MNUI", 0);
     private static readonly LayerId Tail = new("MN\\TAIL", 0);
-    private static readonly AssetRef First = new(1, "first", nameof(AssetType.Counter));
-    private static readonly AssetRef Second = new(2, "second", nameof(AssetType.Counter));
+    private static readonly AssetRef First = new(1, "first", typeof(CounterAsset));
+    private static readonly AssetRef Second = new(2, "second", typeof(CounterAsset));
 
     [Theory]
     [InlineData(0u, "Physical.BaseId", 0u, 4u, ValueKind.AssetId)]

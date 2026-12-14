@@ -2,6 +2,7 @@ using BowlBuster.Landings;
 using BowlBuster.Platforms;
 using BowlBuster.Recordings;
 using BowlBuster.Tests.Recordings;
+using EvilHop.Assets;
 
 namespace BowlBuster.Tests.Landings;
 
@@ -15,8 +16,8 @@ public class LiveObjectNamerTests
     private const string Scene = "XX\\SCENE";
 
     private static readonly LiveType Counter = Platform.Live.Find(CounterType)!;
-    private static readonly AssetRef SceneAsset = new(0x100, "scene counter", "Counter");
-    private static readonly AssetRef BootAsset = new(0x300, "boot counter", "Counter");
+    private static readonly AssetRef SceneAsset = new(0x100, "scene counter", typeof(CounterAsset));
+    private static readonly AssetRef BootAsset = new(0x300, "boot counter", typeof(CounterAsset));
 
     /// <summary>Three counters: IDs <c>0x100</c>, 0 and <c>0x300</c>.</summary>
     private static ByteCapture Counters() => new ByteCapture(Address, 3 * 0x1C)

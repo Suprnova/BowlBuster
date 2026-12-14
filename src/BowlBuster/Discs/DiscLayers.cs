@@ -81,7 +81,7 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
             : null;
     }
 
-    private static AssetRef RefOf(Asset asset) => new(asset.Id.Value, asset.Name, asset.Type.ToString());
+    private static AssetRef RefOf(Asset asset) => new(asset.Id.Value, asset.Name, asset.GetType());
 
     /// <summary>
     /// The field an entry of a field map names: a member, or a codec's padding. A read EvilHop hasn't named, the bytes a

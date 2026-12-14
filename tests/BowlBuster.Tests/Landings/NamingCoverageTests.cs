@@ -2,6 +2,7 @@ using BowlBuster.Landings;
 using BowlBuster.Platforms;
 using BowlBuster.Recordings;
 using BowlBuster.Tests.Recordings;
+using EvilHop.Assets;
 using static BowlBuster.Tests.Recordings.ScriptedScenes;
 
 namespace BowlBuster.Tests.Landings;
@@ -9,7 +10,7 @@ namespace BowlBuster.Tests.Landings;
 public class NamingCoverageTests
 {
     private static readonly PlatformProfile Platform = PlatformProfile.XboxNtscU;
-    private static readonly RegionName Named = new LayerAssetName(new LayerId("ORIG", 0), new AssetRef(1, "asset", "Counter"), 0, null);
+    private static readonly RegionName Named = new LayerAssetName(new LayerId("ORIG", 0), new AssetRef(1, "asset", typeof(CounterAsset)), 0, null);
 
     private static IReadOnlyList<LoadNaming> Measure(ScriptedGame game, ILayerSource? layers) =>
         new NamingCoverage(Platform, new RegionNamer(Platform, layers), new FakeCaptures(game.CaptureTops)).Measure(game.Recording);
