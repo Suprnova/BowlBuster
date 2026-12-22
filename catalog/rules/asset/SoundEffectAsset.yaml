@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Sound effects. The game replaces the sound's ID with a pointer to it when the scene loads, and follows it every frame.
+
+region: asset
+type: SoundEffectAsset
+rules:
+  - id: asset.sound.pointer
+    fields: [SoundGroupId]
+    outcomes:
+      - id: followed
+        crash: { from: play, by: play }
+        report: "{object} crashes the game as soon as the level is played"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x1AC253: every frame loads the pointer of each of the scene's sound effects, and skips only -1"
+          - "exe xbox 0x1AC262: and reads through it"

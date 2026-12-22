@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The assets of every entity: an object with a place in the level. A reset sets the entity up from its asset again.
+
+region: asset
+type: EntityAsset
+rules:
+  - id: asset.entity.flags
+    fields: [EntityFlags, Physical.CollisionFlags]
+    outcomes:
+      - id: copied-at-reset
+        effects: [{ kind: entity-flags, at: reset }]
+        report: "{object}'s {field} becomes {value} at the next reset (was {original})"
+        status: derived
+        evidence: ["exe xbox 0x16B390: the entity reset copies the asset's +0x8 to live +0x1A and its +0xB to +0x1E"]
+
+  - id: asset.entity.transform
+    fields: [Position, Angle, Scale]
+    outcomes:
+      - id: applied-at-reset
+        effects: [{ kind: transform, at: reset }]
+        report: "{object}'s {field} becomes {value} at the next reset (was {original})"
+        status: derived
+        evidence: ["exe xbox 0x16B3B1: the entity reset builds the entity's matrix from the asset's angle, scale and position"]
+        notes: "A box trigger moves, but its size is fixed when the scene is built (0xA8DE0)."

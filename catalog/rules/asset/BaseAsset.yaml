@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The header and the links of every asset that becomes an object. The object keeps its own copy of the header, which a
+# reset brings up to date, and reads its links in place, so a landing on a link acts at once. An asset is loaded again on
+# every visit, so what is written to it lasts only the load it lands in.
+
+region: asset
+type: BaseAsset
+rules:
+  - id: asset.base.flags
+    fields: [Physical.BaseFlags]
+    shows: [persistence.width, stream.downstream]
+    outcomes:
+      - id: enabled
+        when: { persistence.width: 0, flag.enabled: gained }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched on at the next reset"
+        status: derived
+        evidence: ["exe xbox 0x13A310: the reset copies the asset's flags to the object"]
+      - id: disabled
+        when: { persistence.width: 0, flag.enabled: lost }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched off at the next reset"
+        status: derived
+        evidence: ["exe xbox 0x13A310: the reset copies the asset's flags to the object"]
+      - id: saves-nothing
+        when: { persistence.width: 0 }
+        unknown: untraced-reader
+        report: "{object}'s flags become {value} at the next reset: what the ones that change do isn't traced"
+      - id: gained-by-unknown
+        when: { flag.persistent: gained, persistence.width: unknown }
+        effects: [{ kind: stream-shift, at: reset }]
+        unknown: untraced-reader
+        report: "at the next reset, {object} and everything saved after it read the wrong values: by how many bits isn't traced"
+        status: derived
+        evidence: ["exe xbox 0x69BC0: the load reads the objects whose live flags have Persistent, by their types"]
+      - id: gained
+        when: { flag.persistent: gained }
+        effects: [{ kind: stream-shift, at: reset }]
+        report: "at the next reset, {object} and everything saved after it read the wrong values, {persistence.width} bits early"
+        explanation: >
+          The level saves its objects one after another with nothing to mark where each begins. A reset saves them before it
+          copies this object's new flags, so the save leaves the object out, but reading it back expects the object to be
+          there. It takes the next object's values for its own, and every later object is read out of step.
+        status: derived
+        evidence:
+          - "exe xbox 0x69730: the save writes the objects whose live flags have Persistent, before the reset copies the asset's"
+          - "exe xbox 0x13A310: the reset copies the asset's flags to the object"
+          - "exe xbox 0x69BC0: the load then reads the objects that have it, this one among them"
+        notes: >
+          Whether the object is enabled then comes from the misread values too. The next visit is out of step the other way,
+          and the one after is in step again.
+      - id: lost-by-unknown
+        when: { flag.persistent: lost, persistence.width: unknown }
+        effects: [{ kind: stream-shift, at: reset }]
+        unknown: untraced-reader
+        report: "at the next reset, everything saved after {object} reads the wrong values: by how many bits isn't traced"
+        status: derived
+        evidence: ["exe xbox 0x69BC0: the load reads the objects whose live flags have Persistent, by their types"]
+      - id: lost-and-disabled
+        when: { flag.persistent: lost, flag.enabled: lost }
+        effects: [{ kind: stream-shift, at: reset }, { kind: enabled-changed, at: reset }]
+        report: "at the next reset, {object} is switched off, and everything saved after it reads the wrong values, {persistence.width} bits late"
+        status: derived
+        evidence:
+          - "exe xbox 0x13A310: the reset copies the asset's flags to the object"
+          - "exe xbox 0x69BC0: the load skips the object, whose values the save wrote"
+      - id: lost
+        when: { flag.persistent: lost }
+        effects: [{ kind: stream-shift, at: reset }]
+        report: "at the next reset, everything saved after {object} reads the wrong values, {persistence.width} bits late"
+        status: derived
+        evidence:
+          - "exe xbox 0x13A310: the reset copies the asset's flags to the object"
+          - "exe xbox 0x69BC0: the load skips the object, whose values the save wrote"
+      - id: unsaved-disabled
+        when: { flag.enabled: lost }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched off at the next reset"
+        status: derived
+        evidence: ["exe xbox 0x13A310: the reset copies the asset's flags to the object"]
+        notes: "Only the zero word clears Enabled, and it clears Persistent too, so no saved value puts it back."
+      - id: other-flags
+        unknown: untraced-reader
+        report: "{object}'s flags become {value} at the next reset: what the ones that change do isn't traced"
+        notes: "A persistent object's Enabled then comes from its saved state, which this landing doesn't change."
+
+  - id: asset.base.type
+    fields: [Physical.BaseType]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} keeps the type it was built with"
+        status: derived
+        evidence: ["exe xbox 0x13A310: the reset copies the asset's flags to the object, and no other part of the header"]
+
+  - id: asset.base.link-count
+    fields: [Physical.LinkCount]
+    outcomes:
+      - id: other
+        unknown: untraced-reader
+        report: "{object} keeps the link count it was built with: what else reads its asset's isn't traced"
+
+  - id: asset.base.link-check
+    fields: ["Links[].CheckAssetId"]
+    outcomes:
+      - id: partial
+        when: { write: partial }
+        unknown: partial-write
+        report: "one of {object}'s links fires only for {value}, whose other bytes were there before"
+      - id: any
+        when: { written: zero }
+        effects: [{ kind: link-fires-for-any, at: now }]
+        report: "one of {object}'s links, which fired only for {original}, fires for anything"
+        status: derived
+        evidence: ["exe xbox 0x15E180: the event dispatch checks who sent an event only for a link whose check ID isn't 0"]
+      - id: another
+        when: { value-names-object: true }
+        effects: [{ kind: link-changed, at: now }]
+        report: "one of {object}'s links fires only for {value}"
+        status: derived
+        evidence: ["exe xbox 0x15E180: the event dispatch skips a link whose check ID isn't the sender's"]
+      - id: dead
+        effects: [{ kind: link-dead, at: now }]
+        report: "one of {object}'s links never fires again: it waits for an object that doesn't exist"
+        status: derived
+        evidence: ["exe xbox 0x15E180: the event dispatch skips a link whose check ID isn't the sender's"]
+
+  - id: asset.base.link-routing
+    fields: ["Links[].SourceEvent", "Links[].DestinationEvent", "Links[].DestinationAssetId", "Links[].Params[]"]
+    outcomes:
+      - id: changed
+        effects: [{ kind: link-changed, at: now }]
+        report: "one of {object}'s links changes: its {field} becomes {value}"
+        status: derived
+        evidence: ["exe xbox 0x15E222: the event dispatch reads the links in place, in the asset"]
+        notes: "An event sent to an ID nothing has is lost (0x5CC80)."
+
+  - id: asset.base.link-widget
+    fields: ["Links[].ParamWidgetAssetId"]
+    outcomes:
+      - id: other
+        unknown: untraced-reader
+        report: "one of {object}'s links passes {value} along with its event: what its receiver does with it isn't traced"

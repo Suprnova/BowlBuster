@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Simple objects. Most are static: the game never updates them, so few of their fields do anything.
+
+region: asset
+type: SimpleObjectAsset
+rules:
+  - id: asset.simp.flags
+    fields: [EntityFlags]
+    outcomes:
+      - id: moving-updated
+        when: { flag.moving: gained, entity.update: shared }
+        effects: [{ kind: entity-flags, at: reset }]
+        unknown: suspected-crash
+        suspect: { from: reset, by: reset }
+        report: "{object} starts moving at the next reset, which is suspected to crash the game at once"
+        status: derived
+        evidence:
+          - "exe xbox 0x16B390: the entity reset copies the asset's flags to the entity"
+          - "exe xbox 0x15A2DA: the movement step reads through the entity's physics pointer, which a simple object doesn't have"
+      - id: moving-static
+        when: { flag.moving: gained, entity.update: none }
+        effects: [{ kind: none }]
+        report: "{object} gains the moving flag, but nothing ever moves it"
+        status: derived
+        evidence: ["exe xbox 0x99610: the list of simple objects to update leaves the static ones out"]
+    otherwise: inherit

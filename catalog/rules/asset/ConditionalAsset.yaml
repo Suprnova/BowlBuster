@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Conditionals. Each check reads what it compares with, and how, from the asset.
+
+region: asset
+type: ConditionalAsset
+rules:
+  - id: asset.conditional.comparison
+    fields: [EvaluationAmount, Operation]
+    outcomes:
+      - id: changed
+        effects: [{ kind: condition-changed, at: event }]
+        report: "{object}'s {field} becomes {value}, so its next check may give a different answer (was {original})"
+        status: derived
+        evidence:
+          - "exe xbox 0x31157: the check compares with the asset's +0x8, unsigned"
+          - "exe xbox 0x31145: and picks the comparison by the asset's +0x10; above 5, the answer is always no"
+        notes: "With 4.1f as the amount, equal, greater and greater-or-equal become false for any count the game reaches."
+
+  - id: asset.conditional.variable
+    fields: [Variable]
+    outcomes:
+      - id: unread-by-checks
+        unknown: untraced-reader
+        report: "{object} still checks the same thing: what else reads its variable isn't traced"
+        notes: "The check reads the variable the object was built with (0x3113B). Event 671 reads the asset's (0x31086)."
+
+  - id: asset.conditional.target
+    fields: [TargetId]
+    outcomes:
+      - id: missing-object
+        when: { condition.reads-object: true, value-names-object: false }
+        crash: event
+        report: "{object} crashes the game the next time it is checked, because the object it asks about no longer exists"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x31133: the check looks the target up by ID, and hands on what it finds with no null check"
+          - "exe xbox 0x61EF4: what reads the object's value reads through it"
+      - id: another-object
+        when: { condition.reads-object: true }
+        effects: [{ kind: condition-changed, at: event }]
+        report: "{object} checks {value} in place of {original}"
+        status: derived
+        evidence: ["exe xbox 0x31133: the check looks the target up by ID"]
+      - id: unread
+        effects: [{ kind: none }]
+        report: "what {object} checks isn't about an object, so nothing reads its target"
+        status: derived
+        evidence: ["exe xbox 0x31114: the check reads the target only for four of the variables"]

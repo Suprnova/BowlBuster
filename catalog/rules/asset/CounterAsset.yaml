@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Counters. A counter takes its count from its asset when the scene is built and at every reset.
+
+region: asset
+type: CounterAsset
+rules:
+  - id: asset.counter.initial
+    fields: [InitialValue]
+    outcomes:
+      - id: saved
+        when: { asset.is-saved: true }
+        effects: [{ kind: none }]
+        report: "a reset gives {object} its saved count back, so its starting count is never used"
+        status: derived
+        evidence:
+          - "exe xbox 0x146BBB: the counter's reset copies the asset's count, which nothing else reads"
+          - "exe xbox 0x146B10: the scene's load then reads the saved count over it"
+      - id: changed
+        effects: [{ kind: counter-start, at: reset }]
+        report: "{object} starts from {value} after the next reset (was {original})"
+        status: derived
+        evidence: ["exe xbox 0x146BBB: the counter's reset copies the asset's count, which nothing else reads"]

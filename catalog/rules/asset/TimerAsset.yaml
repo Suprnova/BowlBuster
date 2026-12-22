@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Timers. A timer takes its duration from its asset when the scene is built and at every reset, not when it starts.
+
+region: asset
+type: TimerAsset
+rules:
+  - id: asset.timer.seconds
+    fields: [Seconds]
+    outcomes:
+      - id: saved
+        when: { asset.is-saved: true }
+        effects: [{ kind: none }]
+        report: "a reset gives {object} its saved time back, so its duration is never used"
+        status: derived
+        evidence:
+          - "exe xbox 0x1A096F: the timer's reset sets its remaining time from the asset's seconds"
+          - "exe xbox 0x1A85E0: the scene's load then reads the saved time over it"
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: timer-duration, at: reset }]
+        report: "after the next reset, {object} runs out as soon as it starts, unless it has a random part"
+        status: derived
+        evidence:
+          - "exe xbox 0x1A096F: the timer's reset sets its remaining time from the asset's seconds"
+          - "exe xbox 0x1A0A61: a running timer with no time left sends Expired"
+      - id: changed
+        effects: [{ kind: timer-duration, at: reset }]
+        report: "after the next reset, {object} runs for {value} seconds (was {original})"
+        status: derived
+        evidence: ["exe xbox 0x1A096F: the timer's reset sets its remaining time from the asset's seconds"]
