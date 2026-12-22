@@ -40,7 +40,7 @@ public class LandingTests
     private static ValidatedRecording Recorded(Scene scene, int load, HeapSnapshot start) =>
         RecordingLibraryTests.Validated(new ScriptedGame(start, scene.Name).Run(scene, load + 1).Recording);
 
-    private ChainResult Simulate(int firstLoad, params LoadKey[] loads) => simulator.Simulate(new ChainPlan(new LoadNumber(firstLoad), loads));
+    private ChainResult Simulate(int firstLoad, params LoadKey[] loads) => simulator.Simulate(new ChainPlan(new LoadNumber(firstLoad), [.. loads]));
 
     private Landing LandingOf(int position, int firstLoad, params LoadKey[] loads) =>
         Assert.IsType<Landing>(Simulate(firstLoad, loads).Loads[position].Landing);

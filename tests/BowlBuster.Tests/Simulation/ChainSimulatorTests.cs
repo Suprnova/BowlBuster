@@ -47,7 +47,7 @@ public class ChainSimulatorTests
     private static Scene CutAtTheDraw(Scene scene, string name) =>
         new(name, [.. scene.Steps.TakeWhile(static step => step is not CutoffHere), new CutoffHere()]);
 
-    private static ChainPlan Plan(int firstLoad, params LoadKey[] loads) => new(new LoadNumber(firstLoad), loads);
+    private static ChainPlan Plan(int firstLoad, params LoadKey?[] loads) => new(new LoadNumber(firstLoad), loads);
 
     private static uint? SphereAddress(SimulatedLoad load) => load.Sphere?.Address;
 
@@ -81,7 +81,7 @@ public class ChainSimulatorTests
         ChainResult result = chooser.Simulate(Plan(5, OriginKey));
 
         SimulatedLoad origin = Assert.Single(result.Loads);
-        Assert.Equal(new LoadNumber(4), origin.Source.Number);
+        Assert.Equal(new LoadNumber(4), origin.Source?.Number);
         Assert.Equal(0x73B9FCu, SphereAddress(origin));
     }
 
@@ -97,7 +97,7 @@ public class ChainSimulatorTests
         ChainResult result = later.Simulate(Plan(OriginRecordedAt, OriginKey, TargetKey));
 
         Assert.True(result.IsComplete);
-        Assert.Equal(new LoadNumber(9), result.Loads[1].Source.Number);
+        Assert.Equal(new LoadNumber(9), result.Loads[1].Source?.Number);
     }
 
     [Fact]
@@ -196,9 +196,42 @@ public class ChainSimulatorTests
         ChainResult whole = simulation.Simulate(Plan(OriginRecordedAt, OriginKey, TargetKey, SecondOriginKey));
         ChainResult cutShort = simulation.Simulate(Plan(OriginRecordedAt, OriginKey, new LoadKey("CUTS", Costumes.None), SecondOriginKey));
 
-        Assert.False(cutShort.Loads[1].Source.Load.Heap.ReachedExit);
+        Assert.False(cutShort.Loads[1].Source!.Load.Heap.ReachedExit);
         Assert.Equal(SphereAddress(whole.Loads[2]), SphereAddress(cutShort.Loads[2]));
     }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(6)]
+    public void Simulate_UnnamedFillers_LandTheTargetWhereNamedOnesDo(int count)
+    {
+        LoadKey?[] unnamed = [OriginKey, .. Enumerable.Repeat<LoadKey?>(null, count), TargetKey];
+        LoadKey?[] named = [OriginKey, .. Enumerable.Repeat<LoadKey?>(TargetKey, count), TargetKey];
+
+        Landing? withUnnamed = simulator.Simulate(Plan(OriginRecordedAt, unnamed)).Loads[^1].Landing;
+        Landing? withNamed = simulator.Simulate(Plan(OriginRecordedAt, named)).Loads[^1].Landing;
+
+        Assert.NotNull(withUnnamed);
+        Assert.Equal(withNamed?.PlayerEntity, withUnnamed.PlayerEntity);
+        Assert.Equal(withNamed?.Words, withUnnamed.Words);
+    }
+
+    [Fact]
+    public void Simulate_UnnamedFiller_HasNoSourceOrLandingAndKeepsTheSphere()
+    {
+        ChainResult result = simulator.Simulate(Plan(OriginRecordedAt, OriginKey, null, TargetKey));
+
+        SimulatedLoad filler = result.Loads[1];
+        Assert.True(result.IsComplete);
+        Assert.Equal((LoadStatus.Unnamed, new LoadNumber(3)), (filler.Status, filler.Load));
+        Assert.Null(filler.Source);
+        Assert.Null(filler.Landing);
+        Assert.Equal(result.Loads[0].Sphere, filler.Sphere);
+    }
+
+    [Fact]
+    public void Simulate_FirstLoadUnnamed_Throws() =>
+        Assert.Throws<ArgumentException>(() => simulator.Simulate(Plan(OriginRecordedAt, null, TargetKey)));
 
     [Fact]
     public void Simulate_LoadsFromTwoRecordings_LandAsOneRecordingDoes()
@@ -217,7 +250,7 @@ public class ChainSimulatorTests
         ChainResult apart = simulator.Simulate(plan);
 
         Assert.Equal(together.Loads.Select(SphereAddress), apart.Loads.Select(SphereAddress));
-        Assert.Equal(["ORIG", "TARG", "ORI2"], apart.Loads.Select(static load => load.Source.RecordingId));
+        Assert.Equal(["ORIG", "TARG", "ORI2"], apart.Loads.Select(static load => load.Source?.RecordingId));
     }
 
     [Fact]
@@ -229,7 +262,7 @@ public class ChainSimulatorTests
         ChainResult result = simulation.Simulate(Plan(OriginRecordedAt, OriginKey, TargetKey));
 
         Assert.Equal(new HeapExhaustion(1, 8), result.Exhausted);
-        Assert.Equal("ORIG", Assert.Single(result.Loads).Source.Load.Key.Scene);
+        Assert.Equal("ORIG", Assert.Single(result.Loads).Source?.Load.Key.Scene);
         Assert.False(result.IsComplete);
     }
 

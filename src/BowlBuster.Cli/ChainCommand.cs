@@ -21,7 +21,7 @@ internal static class ChainCommand
 {
     public static Command Build(TextWriter output, TextWriter error)
     {
-        Argument<string> chain = new("chain") { Description = "The chain as runners write it, in quotes: \"[load] > BB02 > B101 x3 > PT02\", or a shape such as \"BB02 > PT02 [target: 3rd or 4th]\"." };
+        Argument<string> chain = new("chain") { Description = "The chain as runners write it, in quotes: \"[load] > BB02 > B101 x3 > PT02\", or a shape such as \"BB02 > PT02 [target: 3rd or 4th]\". \"non-SB x34\" stands for fillers whose own landings don't matter." };
         Option<DirectoryInfo?> recordings = new("--recordings") { Description = $"The folder of recordings to simulate from; else {RecordingInputs.RecordingsVariable}." };
         Option<DirectoryInfo?> disc = RecordingInputs.DiscOption("to name assets from");
         Option<DirectoryInfo> catalog = CatalogCommand.CatalogOption();
@@ -56,12 +56,6 @@ internal static class ChainCommand
         catch (FormatException exception)
         {
             error.WriteLine($"Not a chain: {exception.Message}");
-            return CommandLineApp.Usage;
-        }
-
-        if (chain.Fillers.FirstOrDefault(static filler => filler.Level is null) is { } unnamed)
-        {
-            error.WriteLine($"'{unnamed}' names no level, and every load is simulated from its own recording: name each filler.");
             return CommandLineApp.Usage;
         }
 

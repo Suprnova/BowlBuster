@@ -26,21 +26,21 @@ internal sealed record ChainOutput(string Chain, int K, string Catalog, IReadOnl
     }
 
     internal sealed record LoadOutput(
-        int Position, int Load, string Scene, string? Spongebob, string? Patrick, SourceOutput Source, LoadStatus Status, uint? Sphere, LandingResult? Landing)
+        int Position, int Load, string? Scene, string? Spongebob, string? Patrick, SourceOutput? Source, LoadStatus Status, uint? Sphere, LandingResult? Landing)
     {
         public static LoadOutput Of(SimulatedLoad load, Classifier classifier)
         {
-            LoadKey key = load.Source.Load.Key;
+            LoadKey? key = load.Source?.Load.Key;
             return new(
                 load.Position,
                 load.Load.Value,
-                key.Scene,
-                key.Costumes.Spongebob,
-                key.Costumes.Patrick,
-                new SourceOutput(load.Source.RecordingId, load.Source.Segment, load.Source.Number.Value),
+                key?.Scene,
+                key?.Costumes.Spongebob,
+                key?.Costumes.Patrick,
+                load.Source is { } source ? new SourceOutput(source.RecordingId, source.Segment, source.Number.Value) : null,
                 load.Status,
                 load.Sphere?.Address,
-                load.Landing is { } landing ? LandingResult.Of(classifier.Classify(landing, key.Scene)) : null);
+                load.Landing is { } landing ? LandingResult.Of(classifier.Classify(landing, key!.Value.Scene)) : null);
         }
     }
 

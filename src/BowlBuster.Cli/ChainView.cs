@@ -3,6 +3,7 @@ using BowlBuster.Chains;
 using BowlBuster.Classification;
 using BowlBuster.Loads;
 using BowlBuster.Platforms;
+using BowlBuster.Recordings;
 using BowlBuster.Simulation;
 
 namespace BowlBuster.Cli;
@@ -25,21 +26,41 @@ internal sealed class ChainView(PlatformProfile profile, RuleCatalog rules, Clas
         {
             output.WriteLine();
             output.WriteLine($"Target on the {PhaseSet.Ordinal(phase.TargetPhase)} load");
-            foreach (SimulatedLoad load in phase.Result.Loads) Write(load);
+            for (int position = 0; position < phase.Result.Loads.Count; position++)
+            {
+                if (phase.Result.Loads[position].Source is { } source)
+                {
+                    Write(phase.Result.Loads[position], source);
+                    continue;
+                }
+
+                SimulatedLoad[] unnamed = [.. phase.Result.Loads.Skip(position).TakeWhile(static load => load.Source is null)];
+                WriteUnnamed(unnamed);
+                position += unnamed.Length - 1;
+            }
         }
     }
 
-    private void Write(SimulatedLoad load)
+    private void WriteUnnamed(SimulatedLoad[] fillers)
     {
+        (SimulatedLoad first, SimulatedLoad last) = (fillers[0], fillers[^1]);
         output.WriteLine();
-        output.WriteLine(string.Join(" · ", Heading(load)));
-        if (detail is Detail.Full) output.WriteLine($"replayed from {load.Source.RecordingId}, segment {load.Source.Segment}, {load.Source.Number}");
-        if (load.Landing is { } landing) landings.Write(classifier.Classify(landing, load.Source.Load.Key.Scene), output);
+        output.WriteLine($"{new FillerStep(null, fillers.Length)} · {Span("position", first.Position, last.Position)} · {Span("load", first.Load.Value, last.Load.Value)} · not checked: name the levels to see their landings");
     }
 
-    private IEnumerable<string> Heading(SimulatedLoad load)
+    private static string Span(string name, int first, int last) => first == last ? $"{name} {first}" : $"{name}s {first} to {last}";
+
+    private void Write(SimulatedLoad load, LoadSource source)
     {
-        (string scene, Costumes costumes) = load.Source.Load.Key;
+        output.WriteLine();
+        output.WriteLine(string.Join(" · ", Heading(load, source.Load.Key)));
+        if (detail is Detail.Full) output.WriteLine($"replayed from {source.RecordingId}, segment {source.Segment}, {source.Number}");
+        if (load.Landing is { } landing) landings.Write(classifier.Classify(landing, source.Load.Key.Scene), output);
+    }
+
+    private IEnumerable<string> Heading(SimulatedLoad load, LoadKey key)
+    {
+        (string scene, Costumes costumes) = key;
         string level = rules.Vocabulary.ResolveLevel(scene);
 
         return

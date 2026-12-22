@@ -16,7 +16,7 @@ public class ChainPlanTests
         ChainPlan plan = ChainPlan.From(Chain.Parse("[load] > burn x1 > ORIG > FILL x2 > TARG"), Same);
 
         Assert.Equal(new LoadNumber(3), plan.FirstLoad);
-        Assert.Equal(["ORIG", "FILL", "FILL", "TARG"], plan.Loads.Select(static key => key.Scene));
+        Assert.Equal(["ORIG", "FILL", "FILL", "TARG"], plan.Loads.Select(static key => key?.Scene));
     }
 
     [Fact]
@@ -26,7 +26,7 @@ public class ChainPlanTests
 
         Assert.Equal(
             [new Costumes("Mermaid Man", null), Costumes.None, new Costumes(null, "Disco Patrick")],
-            plan.Loads.Select(static key => key.Costumes));
+            plan.Loads.Select(static key => key?.Costumes));
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public class ChainPlanTests
     {
         ChainPlan plan = ChainPlan.From(Chain.Parse("[load] > Origin Level > Filler Level > Target Level"), static level => level[..1]);
 
-        Assert.Equal(["O", "F", "T"], plan.Loads.Select(static key => key.Scene));
+        Assert.Equal(["O", "F", "T"], plan.Loads.Select(static key => key?.Scene));
     }
 
     [Fact]
@@ -50,10 +50,10 @@ public class ChainPlanTests
         Assert.Throws<ArgumentException>(() => ChainPlan.From(Chain.Parse("ORIG > TARG"), Same));
 
     [Fact]
-    public void From_UnnamedFiller_Throws()
+    public void From_UnnamedFiller_PlansALoadWithNoLevelForEach()
     {
-        ArgumentException exception = Assert.Throws<ArgumentException>(() => ChainPlan.From(Chain.Parse("[load] > ORIG > non-SB x3 > TARG"), Same));
+        ChainPlan plan = ChainPlan.From(Chain.Parse("[load] > ORIG > non-SB x3 > TARG"), Same);
 
-        Assert.Contains("non-SB x3", exception.Message, StringComparison.Ordinal);
+        Assert.Equal(["ORIG", null, null, null, "TARG"], plan.Loads.Select(static load => load?.Scene));
     }
 }

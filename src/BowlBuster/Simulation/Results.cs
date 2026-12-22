@@ -31,11 +31,11 @@ public sealed record PhaseResult(Phase TargetPhase, LoadNumber? OriginLoad, Chai
 /// </summary>
 /// <param name="Position">The load's index in the chain.</param>
 /// <param name="Load">The load's number.</param>
-/// <param name="Source">The recorded load that was replayed for it.</param>
+/// <param name="Source">The recorded load that was replayed for it, or <see langword="null"/> for an unnamed filler.</param>
 /// <param name="Status">What the stale write did at this load.</param>
 /// <param name="Sphere">The sphere pointer in force once the load has run, if any load has set one.</param>
 /// <param name="Landing">Where the load's stale write fell, when <paramref name="Status"/> is <see cref="LoadStatus.Landed"/>.</param>
-public sealed record SimulatedLoad(int Position, LoadNumber Load, LoadSource Source, LoadStatus Status, SphereAssignment? Sphere, Landing? Landing);
+public sealed record SimulatedLoad(int Position, LoadNumber Load, LoadSource? Source, LoadStatus Status, SphereAssignment? Sphere, Landing? Landing);
 
 /// <summary>
 /// What the stale write did at a load.
@@ -61,6 +61,11 @@ public enum LoadStatus
     /// The load wrote through a pointer an earlier load set.
     /// </summary>
     Landed,
+
+    /// <summary>
+    /// The load is a filler with no level named, so what it wrote isn't known.
+    /// </summary>
+    Unnamed,
 }
 
 /// <summary>

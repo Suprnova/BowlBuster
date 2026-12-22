@@ -15,6 +15,7 @@ namespace BowlBuster.Simulation;
 /// A load running later than its recording is reached by extra leaks, one per load, since a leak is all a load leaves
 /// behind. Whether a load sets the sphere comes from its recording alone: the requests either hold the allocation or
 /// they don't. A chain's named origin isn't checked against this, so a filler that sets the sphere simply takes over.
+/// An unnamed filler is simulated as its leak alone, which places every later load where any filler would.
 /// </remarks>
 /// <param name="profile">The platform's constants.</param>
 /// <param name="library">The recordings to draw on.</param>
@@ -28,31 +29,32 @@ public sealed class ChainSimulator(
 {
     private readonly OriginalBytesReader originals = new(profile, layers);
     private readonly RegionNamer namer = new(profile, layers);
+    private readonly AllocRequest leakedEntity = new(profile.PlayerEntitySize, 0, 0, profile.Sites.PlayerEntity);
 
     /// <summary>
     /// Simulates a chain.
     /// </summary>
     /// <param name="plan">The loads to simulate.</param>
     /// <returns>A result per load, or the recordings the plan lacks.</returns>
-    /// <exception cref="ArgumentException"><paramref name="plan"/> has no loads.</exception>
+    /// <exception cref="ArgumentException"><paramref name="plan"/> has no loads, or its first names no level.</exception>
     /// <exception cref="InvalidOperationException">A recorded load started at another heap depth from the load before it. Every validated load starts at the leak's depth.</exception>
     public ChainResult Simulate(ChainPlan plan)
     {
         ArgumentNullException.ThrowIfNull(plan);
-        if (plan.Loads.Count is 0) throw new ArgumentException("A plan has at least one load.", nameof(plan));
+        if (plan.Loads is [] or [null, ..]) throw new ArgumentException("A plan starts with a load that names its level.", nameof(plan));
 
-        LoadSource?[] sources = [.. plan.Loads.Select((key, position) => Select(key, LoadAt(plan, position), position))];
+        LoadSource?[] sources = [.. plan.Loads.Select((key, position) => key is { } load ? Select(load, LoadAt(plan, position), position) : null)];
         CaptureRequest[] missing =
         [
             .. plan.Loads
                 .Select((key, position) => (Key: key, Position: position))
-                .Where(load => sources[load.Position] is null)
-                .Select(load => new CaptureRequest(load.Key, LoadAt(plan, load.Position))),
+                .Where(load => load.Key is not null && sources[load.Position] is null)
+                .Select(load => new CaptureRequest(load.Key!.Value, LoadAt(plan, load.Position))),
         ];
 
         return missing.Length > 0
             ? new ChainResult([], missing, null)
-            : Replay(plan, [.. sources.OfType<LoadSource>()]);
+            : Replay(plan, sources[0]!, sources);
     }
 
     /// <summary>
@@ -61,14 +63,14 @@ public sealed class ChainSimulator(
     /// <param name="shape">The shape, with the phases its target may be on, or all four when it names none.</param>
     /// <param name="sceneOf">Maps a level as the shape writes it to its scene.</param>
     /// <returns>A result per phase, in phase order.</returns>
-    /// <exception cref="ArgumentException"><paramref name="shape"/> starts at <c>[load]</c>, which fixes its phase, or a filler names no level.</exception>
+    /// <exception cref="ArgumentException"><paramref name="shape"/> starts at <c>[load]</c>, which fixes its phase.</exception>
     public IReadOnlyList<PhaseResult> SimulatePhases(Chain shape, Func<string, string> sceneOf)
     {
         ArgumentNullException.ThrowIfNull(shape);
         if (shape.IsFull) throw new ArgumentException("A chain that starts at [load] has one phase.", nameof(shape));
 
         ChainPlan plan = ChainPlan.From(shape, sceneOf, new LoadNumber(1));
-        LoadKey origin = plan.Loads[0];
+        LoadKey origin = plan.Loads[0]!.Value;
         IReadOnlyList<LoadSource> origins = library.Find(origin);
 
         return [.. (shape.TargetPhases ?? PhaseSet.All).Phases.Select(phase => origins.Count is 0
@@ -92,22 +94,31 @@ public sealed class ChainSimulator(
             ?? (position > 0 && candidates.Count > 0 ? candidates[0] : null);
     }
 
-    private ChainResult Replay(ChainPlan plan, LoadSource[] sources)
+    private ChainResult Replay(ChainPlan plan, LoadSource first, LoadSource?[] sources)
     {
-        GameHeap heap = sources[0].Load.Heap.Start.ToHeap(profile.Heap0);
-        for (int leak = sources[0].Number.Value; leak < plan.FirstLoad.Value; leak++)
+        GameHeap heap = first.Load.Heap.Start.ToHeap(profile.Heap0);
+        for (int leak = first.Number.Value; leak < plan.FirstLoad.Value; leak++)
         {
             heap.Allocate(profile.PlayerEntitySize, 0);
         }
 
-        LoadContext[] contexts = [.. sources.Select(source => LoadContext.Of(source.Load.Heap, CaptureOf(source)))];
+        LoadContext[] contexts = [.. sources.Select(source => source is null ? new LoadContext(null, []) : LoadContext.Of(source.Load.Heap, CaptureOf(source)))];
         BlockTracker tracker = new(profile.Heap0);
         List<SimulatedLoad> loads = [];
         SphereAssignment? sphere = null;
 
         for (int position = 0; position < sources.Length; position++)
         {
-            HeapLog log = sources[position].Load.Heap;
+            if (sources[position] is not { } source)
+            {
+                tracker.BeginLoad();
+                if (tracker.Apply(new HeapReplayer(profile, heap), 0, leakedEntity) is 0) return new ChainResult(loads, [], new HeapExhaustion(position, 0));
+
+                loads.Add(new SimulatedLoad(position, LoadAt(plan, position), null, LoadStatus.Unnamed, sphere, null));
+                continue;
+            }
+
+            HeapLog log = source.Load.Heap;
             int depth = heap.Depth;
 
             if (depth != log.Start.Depth)
@@ -138,7 +149,7 @@ public sealed class ChainSimulator(
                 : log.Cutoff is null ? LoadStatus.NoCutoff
                 : LoadStatus.Landed;
 
-            loads.Add(new SimulatedLoad(position, LoadAt(plan, position), sources[position], status, sphere, landing));
+            loads.Add(new SimulatedLoad(position, LoadAt(plan, position), source, status, sphere, landing));
         }
 
         return new ChainResult(loads, [], null);

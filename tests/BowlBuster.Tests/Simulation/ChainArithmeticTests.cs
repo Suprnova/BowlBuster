@@ -100,7 +100,7 @@ public class ChainArithmeticTests
     }
 
     private Landing LandingOf(int originLoad, params LoadKey[] loads) =>
-        Assert.IsType<Landing>(simulator.Simulate(new ChainPlan(new LoadNumber(originLoad), loads)).Loads[^1].Landing);
+        Assert.IsType<Landing>(simulator.Simulate(new ChainPlan(new LoadNumber(originLoad), [.. loads])).Loads[^1].Landing);
 
     private long[] FourPhases(int k, LoadKey target) =>
         [.. Enumerable.Range(OriginRecordedAt, 4).Select(load => SphereInTargetLayer(LandingOf(load, ChainOf(k, target))))];
@@ -336,7 +336,7 @@ public class ChainArithmeticTests
     public void SecondPlatform_LandingIsTheSameOnEveryPhase()
     {
         ChainSimulator simulator = SecondPlatform.Simulator();
-        LoadKey[] chain = [OriginKey, TargetKey];
+        LoadKey?[] chain = [OriginKey, TargetKey];
 
         uint[] offsets =
         [

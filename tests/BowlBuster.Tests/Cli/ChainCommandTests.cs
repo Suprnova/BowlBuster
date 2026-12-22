@@ -56,6 +56,28 @@ public sealed class ChainCommandTests : IDisposable
         Assert.Contains("replayed from synthetic-1, segment 0, load 4", output.ToString(), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(1, "position 1 · load 4", "position 2 · load 5")]
+    [InlineData(3, "positions 1 to 3 · loads 4 to 6", "position 4 · load 7")]
+    public void Chain_UnnamedFillers_PrintsThemAsOneLine(int count, string fillers, string target)
+    {
+        int exitCode = Run($"[load] > burn x1 > ORIG > non-SB x{count} > TARG");
+
+        Assert.Equal(CommandLineApp.Success, exitCode);
+        Assert.Matches($@"\nnon-SB x{count} · {fillers} · not checked: [^\n]+\n\r?\nTARG · {target} · S = 0x", output.ToString());
+    }
+
+    [Fact]
+    public void Chain_UnnamedFillersAsJson_HaveNoSceneOrSource()
+    {
+        Run("[load] > burn x1 > ORIG > non-SB x1 > TARG", "--json");
+
+        JsonNode filler = JsonNode.Parse(output.ToString())!["phases"]![0]!["loads"]![1]!;
+        Assert.Equal("unnamed", filler["status"]!.GetValue<string>());
+        Assert.Null(filler["scene"]);
+        Assert.Null(filler["source"]);
+    }
+
     [Fact]
     public void Chain_AsJson_PrintsOneLineWithEveryLoad()
     {
@@ -80,7 +102,7 @@ public sealed class ChainCommandTests : IDisposable
 
     [Theory]
     [InlineData("ORIG")]
-    [InlineData("ORIG > non-SB x2 > TARG")]
+    [InlineData("[load] > non-SB x2 > TARG")]
     public void Chain_ThatCantBeSimulated_ExitsUsage(string chain)
     {
         Assert.Equal(CommandLineApp.Usage, Run(chain));

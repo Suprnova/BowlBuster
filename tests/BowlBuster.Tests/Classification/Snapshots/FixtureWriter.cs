@@ -255,7 +255,7 @@ public class FixtureWriter(ITestOutputHelper output)
             outside.Clear();
 
             Landing landing = FixtureLanding.Build(Profile, log.Layers!, new(0, sphere), load.Landing!.Heap, memory.Live, loads, address => outside[address] = Between(address));
-            return (landing, LandingResult.Of(classifier.Classify(landing, load.Source.Load.Key.Scene)));
+            return (landing, LandingResult.Of(classifier.Classify(landing, load.Source!.Load.Key.Scene)));
         }
 
         /// <summary>The fixture of the landing that was classified last.</summary>
@@ -274,7 +274,7 @@ public class FixtureWriter(ITestOutputHelper output)
                     .ToDictionary(static name => name.Record, static name => FixtureAsset.Of(name.Asset))))];
 
             return new(
-                load.Source.Load.Key.Scene, landing.Sphere, landing.Heap, [.. Involved(landing, values).Select(FixtureBlock.Of)],
+                load.Source!.Load.Key.Scene, landing.Sphere, landing.Heap, [.. Involved(landing, values).Select(FixtureBlock.Of)],
                 [.. outside.OrderBy(static at => at.Key).Select(static at => new FixtureOutside(at.Key, at.Value.Kind, at.Value.Offset, at.Value.Block is { } block ? FixtureBlock.Of(block) : null))],
                 [.. loads.Select(static context => context.Archives)], values, [.. log.Assets.Values.Select(FixtureAsset.Of).OrderBy(static asset => asset.Id)], directories,
                 [.. answers.Distinct()]);

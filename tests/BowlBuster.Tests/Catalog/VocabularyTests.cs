@@ -62,7 +62,7 @@ public class VocabularyTests
 
         ChainPlan plan = ChainPlan.From(chain, vocabulary.SceneOf);
 
-        Assert.Equal(["TR01", "BL03", "TR01"], plan.Loads.Select(static key => key.Scene));
+        Assert.Equal(["TR01", "BL03", "TR01"], plan.Loads.Select(static key => key?.Scene));
     }
 
     [Theory]
