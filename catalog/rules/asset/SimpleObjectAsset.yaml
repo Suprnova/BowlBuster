@@ -39,3 +39,28 @@ rules:
           - "exe xbox 0x8DBAA: a simple object's reset runs the entity reset"
           - "exe xbox 0x16B530: which copies the asset's red, green and blue to each of the entity's models"
         notes: "Alpha isn't copied: the reset takes it from the model's material (0x16B551)."
+
+  - id: asset.simp.built
+    fields: [Physical.Subtype, Physical.PFlags, Physical.SurfaceId]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} took this when the level was built, and a reset doesn't read it again"
+        status: derived
+        evidence:
+          - "exe xbox 0x17C6DB: building the entity copies the asset's subtype to live +0x1C, and its physics flags to +0x1D"
+          - "exe xbox 0x17C913: setting it up looks up the surface and hands it to each of its models"
+          - "exe xbox 0x16B370: the entity reset reads none of them"
+
+  - id: asset.simp.animation
+    fields: [Physical.AnimListId]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        unknown: untraced-reader
+        report: "a reset no longer restarts {object}'s animation: what that looks like isn't traced"
+      - id: unused
+        effects: [{ kind: none }]
+        report: "{object} found its animation when the level was built, and a reset only checks that the ID isn't 0"
+        status: derived
+        evidence: ["exe xbox 0x7B20E: the reset compares the asset's animation ID with 0, and goes on with the live object's table"]

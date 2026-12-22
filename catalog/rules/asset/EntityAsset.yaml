@@ -25,3 +25,15 @@ rules:
         status: derived
         evidence: ["exe xbox 0x16B3B1: the entity reset builds the entity's matrix from the asset's angle, scale and position"]
         notes: "A box trigger moves, but its size is fixed when the scene is built (0xA8DE0)."
+
+  - id: asset.entity.see-through-speed
+    fields: [Physical.SeeThroughSpeed]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from an entity"
+        status: derived
+        evidence:
+          - "exe xbox 0x17C690: building an entity doesn't read it"
+          - "exe xbox 0x17C900: nor does setting it up"
+          - "exe xbox 0x16B370: nor does its reset, and every other read at this offset is of another kind of asset"
