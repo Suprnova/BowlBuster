@@ -36,13 +36,18 @@ def split_gdb(arguments: list[str]) -> tuple[str | None, list[str]]:
     return arguments[index + 1], arguments[:index] + arguments[index + 2 :]
 
 
+def quoted(argument: str) -> str:
+    """An argument as gdb's own splitting reads it back whole, with Windows' separators as forward slashes."""
+    escaped = argument.replace("\\", "/").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
 def gdb_command(gdb: str, bowl_args: list[str]) -> list[str]:
     """The command line that starts ``gdb`` with the harness imported and ``bowl_args`` run as a ``bowl`` command.
 
     gdb stays at its prompt after the command, but quits after one that needs no person (:data:`UNATTENDED`).
     """
     path_setup = f"python import sys; sys.path.insert(0, {SOURCE_ROOT.as_posix()!r})"
-    quoted = " ".join(f'"{arg.replace(chr(92), "/")}"' for arg in bowl_args)
     quits = ["-ex", "python bowlharness.backends.gdbhost.quit_when_done()"] if bowl_args[0] in UNATTENDED else []
     batch = ["-batch"] if bowl_args[:1] == ["smoke"] else []
     quiet = ["-iex", "set pagination off", "-iex", "set confirm off"]
@@ -57,7 +62,7 @@ def gdb_command(gdb: str, bowl_args: list[str]) -> list[str]:
         "python import bowlharness.backends.gdbhost",
         *quits,
         "-ex",
-        f"bowl {quoted}",
+        f"bowl {' '.join(map(quoted, bowl_args))}",
     ]
 
 

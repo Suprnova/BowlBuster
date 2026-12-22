@@ -44,6 +44,12 @@ def test_windows_paths_reach_gdb_with_forward_slashes() -> None:
     assert command[-1] == 'bowl "record" "--out" "C:/Users/me/out"'
 
 
+def test_a_quote_in_an_argument_doesnt_end_it() -> None:
+    command = gdb_command("gdb", ["record", "--name", 'run1" --xemu "other'])
+
+    assert command[-1] == r'bowl "record" "--name" "run1\" --xemu \"other"'
+
+
 def test_the_named_gdb_wins_over_the_one_on_the_path(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("BOWL_GDB", "named-gdb")
     monkeypatch.setattr("shutil.which", lambda _: "path-gdb")
