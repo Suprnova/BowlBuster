@@ -4,12 +4,14 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+import pytest
 from contract import schema_errors
 from scripted import PAD_STATE, ScriptedGame
 from support import FAST, drive, level, polls
 from test_injection import ASSET, ID, TABLE, memory
 from test_landing import trip
 
+from bowlharness.backends.mock import MockTarget
 from bowlharness.driving.request import Request, parse_request
 
 PROFILE = replace(FAST, objects=replace(FAST.objects, lookup_count=16))
@@ -85,6 +87,19 @@ def test_an_asset_is_written_at_players_done_and_a_lookup_at_the_first_draw(tmp_
     ]
     assert stops(session) == [PROFILE.points.players_done.entry[0]] * 4 + [PROFILE.points.drawn.entry[0]]
     assert [row["class"] for row in manifest["write_ledger"]] == ["inject"] * 5
+
+
+def test_targets_resolved_at_one_stop_share_their_reads(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lookups = [{"target": LOOKUP_TARGET, "words": [word]} for word in (0x38, 0x58)]
+    table_size = PROFILE.objects.lookup_count * PROFILE.objects.lookup_stride
+    reads: list[tuple[int, int]] = []
+    read = MockTarget.read
+    monkeypatch.setattr(MockTarget, "read", lambda *call: (reads.append(call[1:]), read(*call))[1])
+
+    session, _ = drive(inject_game(), tmp_path, request(lookups))
+
+    assert reads.count((TABLE, table_size)) == 1
+    assert [address for address, _ in harness_writes(session)] == [ENTRY, ENTRY + 0x20]
 
 
 def test_the_ledger_names_each_write_and_keeps_the_old_bytes(tmp_path: Path) -> None:

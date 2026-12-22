@@ -3,6 +3,7 @@
 import struct
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import cache
 
 from bowlharness.contract.documents import read_document
 from bowlharness.contract.generated import common_schema
@@ -146,7 +147,8 @@ class Injector:
         load = self._current()
         assert load is not None
         due = [injected for injected in load.injections if injected.timing == timing]
-        anchors = [resolve(injected.injection.target, self._target.read, self._profile) for injected in due]
+        read = cache(self._target.read)
+        anchors = [resolve(injected.injection.target, read, self._profile) for injected in due]
         for found in anchors:
             if not isinstance(found, Resolved):
                 self._end(NOT_INJECTED, found.reason)
