@@ -59,21 +59,19 @@ public sealed class NamingCoverage(PlatformProfile profile, RegionNamer namer, I
         for (int op = 0; op < load.Heap.Cutoff!.Value.RequestCount; op++)
             tracker.Apply(replayer, op, load.Heap.Requests[op]);
 
-        LoadContext context = LoadContext.Of(load.Heap, capture);
-        return new LoadNaming(segment, load, [.. tracker.Live.Select(block => Measure(block, context, tracker.Live))]);
+        NamingContext context = namer.ContextOf(LoadContext.Of(load.Heap, capture), tracker.Live);
+        return new LoadNaming(segment, load, [.. tracker.Live.Select(block => Measure(block, context))]);
     }
 
-    private BlockNaming Measure(PlacedBlock block, LoadContext load, IReadOnlyList<PlacedBlock> live)
+    private BlockNaming Measure(PlacedBlock block, NamingContext context)
     {
-        RegionName NameAt(uint offset) => namer.Name(new LandingRegion(RegionKind.Block, block, offset), load, live)!;
-
         Dictionary<NamingDepth, uint> bytes = [];
         for (uint offset = 0; offset < block.Size; offset += sizeof(uint))
         {
-            NamingDepth depth = NameAt(offset).Depth;
+            NamingDepth depth = namer.Name(block, offset, context).Depth;
             bytes[depth] = bytes.GetValueOrDefault(depth) + Math.Min(sizeof(uint), block.Size - offset);
         }
 
-        return new BlockNaming(block, NameAt(0), bytes);
+        return new BlockNaming(block, namer.Name(block, 0, context), bytes);
     }
 }

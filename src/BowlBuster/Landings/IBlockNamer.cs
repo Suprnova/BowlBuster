@@ -16,7 +16,7 @@ internal interface IBlockNamer
 }
 
 /// <summary>
-/// What a block namer may read.
+/// What a block namer may read, and what it has already found there.
 /// </summary>
 /// <param name="Layers">The archive layers on disc, or <see langword="null"/> when there are none to read.</param>
 /// <param name="Load">The load that allocated the block, or <see langword="null"/> when nothing is known of it.</param>
@@ -24,11 +24,34 @@ internal interface IBlockNamer
 /// <param name="BootArchives">The archives the game loaded at boot, where an ID the load's own archives lack is looked up.</param>
 internal sealed record NamingContext(ILayerSource? Layers, LoadContext? Load, IReadOnlyList<PlacedBlock> Live, IReadOnlyList<string> BootArchives)
 {
+    private readonly Dictionary<uint, AssetRef?> assets = [];
+    private readonly Dictionary<(IBlockNamer Namer, uint? Block), object?> found = [];
+
     /// <summary>
     /// Finds an object's asset by its ID: in the load's archives, then in the boot archives.
     /// </summary>
-    public AssetRef? FindAsset(uint id) => Layers is null ? null
-        : Layers.FindAsset(Load?.Archives ?? [], id) ?? Layers.FindAsset(BootArchives, id);
+    public AssetRef? FindAsset(uint id)
+    {
+        if (Layers is null) return null;
+        if (assets.TryGetValue(id, out AssetRef? known)) return known;
+
+        return assets[id] = Layers.FindAsset(Load?.Archives ?? [], id) ?? Layers.FindAsset(BootArchives, id);
+    }
+
+    /// <summary>
+    /// Finds something a namer needs for more than one word, the first time it asks.
+    /// </summary>
+    /// <param name="namer">The namer that asks. It asks for one thing.</param>
+    /// <param name="block">The block it holds for, or <see langword="null"/> when it holds for every block.</param>
+    /// <param name="find">Finds it.</param>
+    public T Once<T>(IBlockNamer namer, PlacedBlock? block, Func<T> find)
+    {
+        if (found.TryGetValue((namer, block?.Address), out object? known)) return (T)known!;
+
+        T value = find();
+        found[(namer, block?.Address)] = value;
+        return value;
+    }
 
     /// <summary>
     /// Finds the live block of a load that holds an address of the recording's run.

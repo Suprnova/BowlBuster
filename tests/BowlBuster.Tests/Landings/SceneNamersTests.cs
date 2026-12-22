@@ -78,6 +78,24 @@ public class SceneNamersTests
     }
 
     [Fact]
+    public void Name_SeveralListsInOneContext_NameTheFirstGroupThatHoldsEach()
+    {
+        const uint items = Address + 0x1000;
+        PlacedBlock groups = Block(Address, 3 * GroupSize, ArraySite);
+        PlacedBlock[] lists = [Block(items, 8, Scene.GroupItemsSite), Block(items + 0x10, 8, Scene.GroupItemsSite), Block(items + 0x20, 8, Scene.GroupItemsSite)];
+        ByteCapture capture = new ByteCapture(Address, 0x1030)
+            .Byte(Address + 8, GroupType).Word(Address + 0x18, items + 0x10)
+            .Byte(Address + GroupSize + 8, GroupType).Word(Address + GroupSize + 0x18, items)
+            .Byte(Address + (2 * GroupSize) + 8, GroupType).Word(Address + (2 * GroupSize) + 0x18, items);
+        RegionNamer namer = new(Platform, null);
+        NamingContext context = namer.ContextOf(new LoadContext(capture, []), [groups, .. lists]);
+
+        int?[] owners = [.. lists.Select(list => ((LiveObjectName?)Assert.IsType<PointerEntryName>(namer.Name(list, 0, context)).Owner)?.Element)];
+
+        Assert.Equal([1, 0, null], owners);
+    }
+
+    [Fact]
     public void Name_InTheParticlePool_NamesTheChunk() =>
         Assert.Equal(new ParticlePoolName(3, 0x10), Name(Block(Address, 0x28000, Scene.ParticlePoolSite), (3 * 0x1400) + 0x10));
 

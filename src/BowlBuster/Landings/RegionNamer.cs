@@ -54,11 +54,13 @@ public sealed class RegionNamer
     /// <param name="live">The live blocks in address order, as <see cref="BlockTracker.Live"/> holds them, which pointers in the block resolve against.</param>
     /// <returns>The name, or <see langword="null"/> outside a live block.</returns>
     public RegionName? Name(LandingRegion region, LoadContext? load, IReadOnlyList<PlacedBlock> live) =>
-        region is { Kind: RegionKind.Block, Block: { } block } ? Name(block, region.Offset, new NamingContext(layers, load, live, bootArchives)) : null;
+        region is { Kind: RegionKind.Block, Block: { } block } ? Name(block, region.Offset, ContextOf(load, live)) : null;
 
     internal bool HasAssets => layers is not null;
 
-    internal AssetRef? FindAsset(uint id, LoadContext load) => new NamingContext(layers, load, [], bootArchives).FindAsset(id);
+    internal AssetRef? FindAsset(uint id, LoadContext load) => ContextOf(load, []).FindAsset(id);
+
+    internal NamingContext ContextOf(LoadContext? load, IReadOnlyList<PlacedBlock> live) => new(layers, load, live, bootArchives);
 
     internal RegionName Name(PlacedBlock block, uint offset, NamingContext context) =>
         namers.TryGetValue(block.Request.Caller, out IBlockNamer? namer) && namer.Name(block, offset, context) is { } name

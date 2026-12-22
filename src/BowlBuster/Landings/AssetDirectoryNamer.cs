@@ -16,6 +16,15 @@ internal sealed class AssetDirectoryNamer(RecordLayout record) : IBlockNamer
 {
     public RegionName? Name(PlacedBlock block, uint offset, NamingContext context)
     {
+        if (context.Once(this, block, () => DirectoryOf(block, context)) is not { } directory) return null;
+
+        uint index = offset / record.Size;
+        uint inRecord = offset % record.Size;
+        return new AssetDirectoryName(directory.Archive, (int)index, directory.Assets[(int)index], inRecord, record.FieldAt(inRecord));
+    }
+
+    private (string Archive, IReadOnlyList<AssetRef> Assets)? DirectoryOf(PlacedBlock block, NamingContext context)
+    {
         if (context is not { Layers: { } disc, Load: { } load } || block.Size % record.Size is not 0) return null;
 
         uint count = block.Size / record.Size;
@@ -28,10 +37,7 @@ internal sealed class AssetDirectoryNamer(RecordLayout record) : IBlockNamer
         ];
         if (candidates.Length > 1 && load.Capture?.WordAt(block.Request.Address) is { } firstId)
             candidates = [.. candidates.Where(candidate => candidate.Assets[0].Id == firstId)];
-        if (candidates is not [var (archive, assets)]) return null;
 
-        uint index = offset / record.Size;
-        uint inRecord = offset % record.Size;
-        return new AssetDirectoryName(archive, (int)index, assets[(int)index], inRecord, record.FieldAt(inRecord));
+        return candidates is [var only] ? only : null;
     }
 }

@@ -1,4 +1,5 @@
 using BowlBuster.Platforms;
+using BowlBuster.Recordings;
 
 namespace BowlBuster.Landings;
 
@@ -38,21 +39,26 @@ internal sealed class GroupItemsNamer(RegionNamer namer, LiveLayouts live, Scene
             ? new PointerEntryName(SceneStructures.GroupItems, (int)(offset / sizeof(uint)), PointerArrayNamer.Target(namer, block, offset, context), Owner(block, context))
             : null;
 
-    private RegionName? Owner(PlacedBlock items, NamingContext context)
-    {
-        if (context.Load?.Capture is not { } capture) return null;
+    private RegionName? Owner(PlacedBlock items, NamingContext context) =>
+        context.Load?.Capture is { } capture
+        && context.Once(this, null, () => Groups(context.Live, capture)).TryGetValue((items.Position, items.Request.Address), out var group)
+            ? namer.Name(group.Block, group.Offset, context)
+            : null;
 
+    /// <summary>The field that points at each list of items, by the load's position and the list's recorded address.</summary>
+    private Dictionary<(int Position, uint Items), (PlacedBlock Block, uint Offset)> Groups(IReadOnlyList<PlacedBlock> blocks, ILoadCapture capture)
+    {
         LiveType group = live.Find(scene.GroupType)!;
-        return context.Live
-            .Where(block => block.Position == items.Position
-                && live.Sites.Any(site => site.Caller == block.Request.Caller)
+        return blocks
+            .Where(block => live.Sites.Any(site => site.Caller == block.Request.Caller)
                 && capture.ByteAt(block.Request.Address + TypeOffset) == scene.GroupType)
             .SelectMany(block => Enumerable
                 .Range(0, (int)(block.Size / group.Size))
                 .Select(element => (Block: block, Offset: ((uint)element * group.Size) + scene.GroupItemsOffset)))
-            .Where(field => capture.WordAt(field.Block.Request.Address + field.Offset) == items.Request.Address)
-            .Select(field => namer.Name(field.Block, field.Offset, context))
-            .FirstOrDefault();
+            .Select(field => (Field: field, Items: capture.WordAt(field.Block.Request.Address + field.Offset)))
+            .Where(static group => group.Items is not null)
+            .DistinctBy(static group => (group.Field.Block.Position, group.Items))
+            .ToDictionary(static group => (group.Field.Block.Position, group.Items!.Value), static group => group.Field);
     }
 }
 
