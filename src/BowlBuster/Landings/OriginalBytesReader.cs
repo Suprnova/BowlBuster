@@ -70,8 +70,8 @@ public sealed class OriginalBytesReader(PlatformProfile profile, ILayerSource? l
     }
 
     /// <summary>
-    /// Computes the bytes of a block's header record, which holds the block's address, its size with every grow, and the
-    /// alignment asked for.
+    /// Computes the bytes of a block's header record, which holds the block's address, its size with every grow, and its
+    /// alignment.
     /// </summary>
     /// <param name="block">The block.</param>
     /// <param name="offset">The offset in the header.</param>
@@ -84,7 +84,7 @@ public sealed class OriginalBytesReader(PlatformProfile profile, ILayerSource? l
         Span<byte> header = stackalloc byte[3 * sizeof(uint)];
         BinaryPrimitives.WriteUInt32LittleEndian(header, block.Address);
         BinaryPrimitives.WriteUInt32LittleEndian(header[4..], block.Size);
-        BinaryPrimitives.WriteUInt32LittleEndian(header[8..], block.Request.Alignment);
+        BinaryPrimitives.WriteUInt32LittleEndian(header[8..], Math.Max(block.Request.Alignment, profile.Heap0.DefaultAlignment));
         header.Slice((int)offset, destination.Length).CopyTo(destination);
         return ByteSource.Allocator;
     }

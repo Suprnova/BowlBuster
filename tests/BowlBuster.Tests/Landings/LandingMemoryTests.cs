@@ -78,6 +78,19 @@ public class LandingMemoryTests
     }
 
     [Theory]
+    [InlineData(0u, 16)]
+    [InlineData(0x40u, 0x40)]
+    public void Read_AHeadersAlignment_IsRaisedToTheHeapsDefault(uint asked, byte expected)
+    {
+        PlacedBlock block = new(0, 0, Simulated - 0xC, Simulated, 0x100, new AllocRequest(0x100, asked, Recorded, UnnamedCaller));
+        byte[] bytes = new byte[1];
+
+        Memory(null, null, block).Read(block.Header + 8, bytes);
+
+        Assert.Equal([expected], bytes);
+    }
+
+    [Theory]
     [InlineData(0x1F3u)]
     [InlineData(0x1FEu)]
     [InlineData(0x300u)]
