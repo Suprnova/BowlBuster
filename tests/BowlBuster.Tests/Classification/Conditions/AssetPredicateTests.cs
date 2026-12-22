@@ -43,6 +43,7 @@ public class AssetPredicateTests
     private static readonly LiveField BaseFlags = new("Physical.BaseFlags", 0x6, 2, ValueKind.Flags);
     private static readonly LiveField EntityFlagsField = new("EntityFlags", Body, 1, ValueKind.Flags);
     private static readonly LiveField Target = new("TargetId", 0x14, 4, ValueKind.AssetId);
+    private static readonly LiveField AttachId = new("AttachId", 0xC, 4, ValueKind.AssetId);
 
     private readonly Dictionary<uint, byte> recorded = [];
 
@@ -219,6 +220,24 @@ public class AssetPredicateTests
         Scene((OtherId, Triggers, Enabled));
 
         Assert.Equal(Unavailable.NoOriginalBytes, Evaluate("trigger.is-box", Target, (Target.Offset, 0)).Reason);
+    }
+
+    [Theory]
+    [InlineData(0x5u, "true")]
+    [InlineData(0x3u, "false")]
+    public void SoundIsAttached_FlagsTheLandingLeaves_GoesByTheirBit(uint flags, string expected)
+    {
+        Word(AssetRecorded + 0x1C, flags);
+
+        Assert.Equal(expected, Evaluate("sound.is-attached", AttachId, (AttachId.Offset, Float)).Value);
+    }
+
+    [Fact]
+    public void SoundIsAttached_FlagsTheLandingWrites_GoesByWhatItWrites()
+    {
+        Word(AssetRecorded + 0x1C, 0x4);
+
+        Assert.Equal("false", Evaluate("sound.is-attached", AttachId, (AttachId.Offset, Float), (0x1C, Float)).Value);
     }
 
     [Theory]

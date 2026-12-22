@@ -18,3 +18,25 @@ rules:
         evidence:
           - "exe xbox 0x1AC253: every frame loads the pointer of each of the scene's sound effects, and skips only -1"
           - "exe xbox 0x1AC262: and reads through it"
+
+  - id: asset.sound.attached
+    fields: [AttachId]
+    outcomes:
+      - id: unused
+        when: { sound.is-attached: false }
+        effects: [{ kind: none }]
+        report: "{object} plays from its own place, so the game never looks at this"
+        status: derived
+        evidence: ["exe xbox 0x1AACBE: starting the sound looks an object up only when bit 0x4 of the asset's flags is set"]
+      - id: another-object
+        when: { value-names-object: true }
+        unknown: untraced-reader
+        report: "{object} plays from where {value} is"
+        notes: "Starting the sound reads the position through the object's model (0x1AACD3), which not every object has."
+      - id: silent
+        effects: [{ kind: sound-stopped, at: event }]
+        report: "{object} no longer plays when something starts it"
+        status: derived
+        evidence:
+          - "exe xbox 0x1AACC7: starting the sound looks its object up by the asset's ID"
+          - "exe xbox 0x1AACD1: and gives up when it finds none"
