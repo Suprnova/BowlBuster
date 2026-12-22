@@ -11,9 +11,10 @@ namespace BowlBuster.Landings;
 /// A capture is addressed as its own run saw it, so a block is read at its recorded address plus the offset, and one
 /// capture serves a load at every shift. Bytes the capture doesn't hold come from the archive layer on disc.
 /// <para>
-/// Only a live block has original bytes. A gap's size depends on the phase, and its bytes are stale memory or a header
-/// written for other addresses, while memory above the heap isn't in a capture at all. A word that runs past its block's
-/// end has no original bytes either, since the rest of it isn't the block's.
+/// Only a live block and its header record have original bytes. The header is what the allocator wrote for the simulated
+/// block, so it is computed rather than read from a run whose block lay elsewhere. A gap's size depends on the phase, and
+/// its bytes are stale memory, while memory above the heap isn't in a capture at all. A word that runs past its block's
+/// end, or its header's, has no original bytes either.
 /// </para>
 /// <para>
 /// The bone matrices of a model are rebuilt every frame, so a capture from the first frame doesn't hold what a later
@@ -33,11 +34,18 @@ public sealed class OriginalBytesReader(PlatformProfile profile, ILayerSource? l
     /// <returns>The bytes, or <see langword="null"/> when nothing holds them, and whether the game rebuilds them every frame.</returns>
     public (OriginalBytes? Original, bool IsVolatile) Read(LandingRegion region, FootprintWord word, ILoadCapture? capture)
     {
-        if (region is not { Kind: RegionKind.Block, Block: { } block }) return (null, false);
-
-        if (IsVolatile(block, region.Offset)) return (null, true);
+        if (region is not { Kind: RegionKind.Block or RegionKind.Header, Block: { } block }) return (null, false);
 
         Span<byte> bytes = stackalloc byte[sizeof(uint)];
+
+        if (region.Kind is RegionKind.Header)
+        {
+            return ReadHeader(block, region.Offset, bytes[..word.Size]) is { } computed
+                ? (new OriginalBytes(BinaryPrimitives.ReadUInt32LittleEndian(bytes), computed, null), false)
+                : (null, false);
+        }
+
+        if (IsVolatile(block, region.Offset)) return (null, true);
 
         return Read(block, region.Offset, bytes[..word.Size], capture) is { } source
             ? (new OriginalBytes(BinaryPrimitives.ReadUInt32LittleEndian(bytes), source, block.Request.Address + region.Offset), false)
@@ -59,6 +67,26 @@ public sealed class OriginalBytesReader(PlatformProfile profile, ILayerSource? l
         if (capture?.TryRead(block.Request.Address + offset, destination) is true) return ByteSource.Capture;
 
         return block.Request.Layer is { } layer && layers?.TryRead(layer, block.Size, offset, destination) is true ? ByteSource.Disk : null;
+    }
+
+    /// <summary>
+    /// Computes the bytes of a block's header record, which holds the block's address, its size with every grow, and the
+    /// alignment asked for.
+    /// </summary>
+    /// <param name="block">The block.</param>
+    /// <param name="offset">The offset in the header.</param>
+    /// <param name="destination">Where to put the bytes; its length is how many to read.</param>
+    /// <returns><see cref="ByteSource.Allocator"/>, or <see langword="null"/> when the bytes run past the header's end.</returns>
+    public ByteSource? ReadHeader(PlacedBlock block, uint offset, Span<byte> destination)
+    {
+        if ((ulong)offset + (uint)destination.Length > profile.Heap0.HeaderAllowance) return null;
+
+        Span<byte> header = stackalloc byte[3 * sizeof(uint)];
+        BinaryPrimitives.WriteUInt32LittleEndian(header, block.Address);
+        BinaryPrimitives.WriteUInt32LittleEndian(header[4..], block.Size);
+        BinaryPrimitives.WriteUInt32LittleEndian(header[8..], block.Request.Alignment);
+        header.Slice((int)offset, destination.Length).CopyTo(destination);
+        return ByteSource.Allocator;
     }
 
     /// <summary>

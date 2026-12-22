@@ -231,6 +231,17 @@ public class OriginalBytesTests
     }
 
     [Fact]
+    public void Read_InAHeader_ComesFromTheAllocatorWithNoRecordedAddress()
+    {
+        PlacedBlock block = Block(0x700000, 0x180, Platform.Sites.PlayerEntity);
+
+        (OriginalBytes? original, bool isVolatile) = reader.Read(new LandingRegion(RegionKind.Header, block, 4), FourBytes, capture);
+
+        Assert.Equal((new OriginalBytes(0x180, ByteSource.Allocator, null), false), (original, isVolatile));
+        Assert.Equal(0, capture.Reads);
+    }
+
+    [Fact]
     public void Original_BlockFromAnEarlierLoad_ReadsThatLoadsCapture()
     {
         const string holderCapture = "holder-cutoff";

@@ -199,6 +199,7 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
     {
         { Source: ByteSource.Capture } => "from the capture",
         { Source: ByteSource.Disk } => "from the disc",
+        { Source: ByteSource.Allocator } => "computed from the allocation",
         { Reason: Unavailable.VolatileOriginal } => "unknown: the game rebuilds it every frame",
         _ => "unknown: nothing holds it",
     };

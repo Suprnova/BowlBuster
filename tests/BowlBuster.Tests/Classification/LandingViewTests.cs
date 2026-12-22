@@ -166,6 +166,7 @@ public class LandingViewTests
     [Theory]
     [InlineData(ByteSource.Capture, null, "from the capture")]
     [InlineData(ByteSource.Disk, null, "from the disc")]
+    [InlineData(ByteSource.Allocator, null, "computed from the allocation")]
     [InlineData(null, Unavailable.NoOriginalBytes, "unknown: nothing holds it")]
     [InlineData(null, Unavailable.VolatileOriginal, "unknown: the game rebuilds it every frame")]
     public void Write_AFieldInFull_SaysWhereItsOriginalCameFrom(ByteSource? source, Unavailable? reason, string expected)

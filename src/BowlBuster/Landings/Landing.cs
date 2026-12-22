@@ -108,12 +108,15 @@ public readonly record struct FieldWrite(FootprintWord Word, uint WordOffset, ui
 
 /// <summary>
 /// The bytes a field held before the write. They are as the recording's run held them, so a pointer among them is in that
-/// run's frame, not the simulation's.
+/// run's frame, not the simulation's, unless they come from the <see cref="ByteSource.Allocator"/>.
 /// </summary>
 /// <param name="Value">The field's value, little-endian.</param>
 /// <param name="Source">Where the bytes came from.</param>
-/// <param name="RecordedAddress">The field's address in the recording's run, which is the reference to the bytes.</param>
-public readonly record struct OriginalBytes(uint Value, ByteSource Source, uint RecordedAddress);
+/// <param name="RecordedAddress">
+/// The field's address in the recording's run, which is the reference to the bytes, or <see langword="null"/> for bytes
+/// no recording holds, from the <see cref="ByteSource.Allocator"/>.
+/// </param>
+public readonly record struct OriginalBytes(uint Value, ByteSource Source, uint? RecordedAddress);
 
 /// <summary>
 /// Where a field's original bytes came from.
@@ -129,4 +132,9 @@ public enum ByteSource
     /// The archive layer's image on disc, which lacks anything the game fixes up at load time.
     /// </summary>
     Disk,
+
+    /// <summary>
+    /// The allocation: a block's header record, which holds what the allocator wrote for the simulated block.
+    /// </summary>
+    Allocator,
 }

@@ -30,18 +30,9 @@ public sealed class LandingMemory
     /// <returns>The block, or <see langword="null"/> when no live block holds it.</returns>
     public PlacedBlock? BlockAt(uint address)
     {
-        int low = 0;
-        int high = live.Count - 1;
+        int index = LastAtOrBelow(address);
 
-        while (low <= high)
-        {
-            int middle = low + ((high - low) / 2);
-
-            if (live[middle].Address <= address) low = middle + 1;
-            else high = middle - 1;
-        }
-
-        return high >= 0 && address < live[high].End ? live[high] : null;
+        return index >= 0 && address < live[index].End ? live[index] : null;
     }
 
     /// <summary>
@@ -57,14 +48,15 @@ public sealed class LandingMemory
         .FirstOrDefault();
 
     /// <summary>
-    /// Reads original bytes. The bytes must lie in one live block, in bytes the game doesn't rebuild every frame.
+    /// Reads original bytes. The bytes must lie in one live block, in bytes the game doesn't rebuild every frame, or in one
+    /// block's header record.
     /// </summary>
     /// <param name="address">The first byte's address.</param>
     /// <param name="destination">Where to put the bytes; its length is how many to read.</param>
     /// <returns>Where the bytes came from, or <see langword="null"/> when they can't be read.</returns>
     public ByteSource? Read(uint address, Span<byte> destination)
     {
-        if (BlockAt(address) is not { } block) return null;
+        if (BlockAt(address) is not { } block) return ReadHeader(address, destination);
 
         uint offset = address - block.Address;
 
@@ -102,4 +94,27 @@ public sealed class LandingMemory
     public RegionName? Name(uint address) => BlockAt(address) is { } block
         ? namer.Name(new LandingRegion(RegionKind.Block, block, address - block.Address), loads[block.Position], live)
         : null;
+
+    private ByteSource? ReadHeader(uint address, Span<byte> destination)
+    {
+        int next = LastAtOrBelow(address) + 1;
+
+        return next < live.Count && address >= live[next].Header ? reader.ReadHeader(live[next], address - live[next].Header, destination) : null;
+    }
+
+    private int LastAtOrBelow(uint address)
+    {
+        int low = 0;
+        int high = live.Count - 1;
+
+        while (low <= high)
+        {
+            int middle = low + ((high - low) / 2);
+
+            if (live[middle].Address <= address) low = middle + 1;
+            else high = middle - 1;
+        }
+
+        return high;
+    }
 }
