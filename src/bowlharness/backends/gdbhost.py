@@ -7,8 +7,9 @@ registers the ``bowl`` command group; ``python -m bowlharness`` does that.
 import subprocess
 import threading
 import time
-from collections.abc import Callable, Sequence
-from contextlib import suppress
+import traceback
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager, suppress
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -40,7 +41,7 @@ from bowlharness.session.commands import (
 )
 from bowlharness.session.driven import DrivenSession, pin_placer
 from bowlharness.session.session import ENDED, PAUSED, Session
-from bowlharness.store.queue import ProgressStream, Queue
+from bowlharness.store.queue import EMULATOR_LOST, ProgressStream, Queue
 from bowlharness.store.store import Claim, Store
 from bowlharness.target import Capability, Handle, Handler, Registers, Stop, TargetError
 
@@ -262,6 +263,21 @@ _session: Session | None = None
 _session_out: Path | None = None
 _queue: Queue | None = None
 _queue_end: Callable[[], None] | None = None
+_quits = False
+_exit_code = 0
+
+
+def quit_when_done() -> None:
+    """Has gdb quit once the command it was started for is over: with 1 if it was refused, failed or lost its emulator.
+
+    A paused session isn't over, so a person who pauses one still gets gdb's prompt.
+    """
+    global _quits
+    _quits = True
+
+
+def _running() -> bool:
+    return _queue is not None or (_session is not None and not _session.ended)
 
 
 def _connect(port: int, process: subprocess.Popen[bytes] | None) -> None:
@@ -278,6 +294,7 @@ def _connect(port: int, process: subprocess.Popen[bytes] | None) -> None:
 
 
 def _tell(state: str) -> None:
+    global _exit_code
     if state == PAUSED:
         print(
             "paused: bowl capture <label> | bowl read <address> <length> | bowl press <button> [<polls>] | "
@@ -289,6 +306,7 @@ def _tell(state: str) -> None:
             print(f"route {_session.result}")
         if isinstance(_session, DrivenSession) and (written := _session.written):
             print(f"result: {written.outcome}" + (f" ({written.cause})" if written.cause else ""))
+            _exit_code = int((written.cause or "").startswith(EMULATOR_LOST))
 
 
 DRIVE_INSTANCE = "drive"
@@ -336,6 +354,18 @@ class _Xemu:
         return running_xemu()
 
 
+@contextmanager
+def _closed_on_failure(emulator: _Xemu) -> Iterator[None]:
+    """Closes the emulator, if the harness started it, when what it was started for fails."""
+    global _session, _queue, _queue_end
+    try:
+        yield
+    except BaseException:
+        _session = _queue = _queue_end = None
+        emulator.stop()
+        raise
+
+
 def _start_emulator(
     verb: str, xemu: Path | None, config: Path | None, port: int, attach: bool, log: Path
 ) -> tuple[dict[str, Any], _Xemu]:
@@ -344,8 +374,9 @@ def _start_emulator(
     if not attach and (failures := preconditions(load_config(config), running_xemu())):
         raise gdb.GdbError(f"cannot {verb}: " + "; ".join(failures))
     emulator = _Xemu(None if attach else xemu, port, log)
-    emulator.start(config)
-    return emulator.describe(config), emulator
+    with _closed_on_failure(emulator):
+        emulator.start(config)
+        return emulator.describe(config), emulator
 
 
 def _launch(
@@ -359,9 +390,10 @@ def _launch(
     environment, emulator = _start_emulator(
         verb, arguments.xemu, arguments.config, arguments.port, arguments.attach, log
     )
-    _session_out = arguments.out
-    _session = open_session(environment, emulator.stop if emulator.restartable else None)
-    _tell(_session.run())
+    with _closed_on_failure(emulator):
+        _session_out = arguments.out
+        _session = open_session(environment, emulator.stop if emulator.restartable else None)
+        _tell(_session.run())
 
 
 def _require_no_session() -> None:
@@ -504,53 +536,58 @@ def _queue_command(args: Sequence[str]) -> None:
     environment, control = _start_emulator(
         "queue", arguments.xemu, arguments.config, arguments.port, arguments.attach, log
     )
-    progress = ProgressStream(store.progress, arguments.instance, arguments.stall)
-    emulator = Emulator(
-        control,
-        arguments.config or default_config(),
-        arguments.instance,
-        library,
-        environment,
-        lambda reason: progress.write("emulator", restart=reason),
-    )
-
-    def open_session(
-        request: Request, digest: str, claim: Claim, folder: Path, on_event: Callable[[str, dict[str, object]], None]
-    ) -> DrivenSession:
-        if isinstance(request.test, LandingTest):
-            if placer is None or arguments.recordings is None:
-                raise ValueError("a landing request needs --place and --recordings")
-            check_recipe(request.test, arguments.recordings, XBOX_NTSC_U.name)
-        return DrivenSession(
-            GdbTarget(XBOX_NTSC_U.registers, XBOX_NTSC_U.static_range),
-            XBOX_NTSC_U,
-            folder,
-            request,
-            digest,
-            run_stem=claim.run,
-            environment=emulator.environment,
-            liveness=arguments.liveness,
-            placer=placer,
-            recordings=arguments.recordings,
-            attempt=claim.attempt,
-            instance=claim.instance,
-            on_event=on_event,
+    with _closed_on_failure(control):
+        progress = ProgressStream(store.progress, arguments.instance, arguments.stall)
+        emulator = Emulator(
+            control,
+            arguments.config or default_config(),
+            arguments.instance,
+            library,
+            environment,
+            lambda reason: progress.write("emulator", restart=reason),
         )
 
-    _queue = Queue(store, progress, XBOX_NTSC_U, open_session, emulator.boot)
-    _queue_end = control.stop if control.restartable else None
-    for run in _queue.recover():
-        print(f"recovered {run}: its session was lost")
-    queue = _queue
+        def open_session(
+            request: Request,
+            digest: str,
+            claim: Claim,
+            folder: Path,
+            on_event: Callable[[str, dict[str, object]], None],
+        ) -> DrivenSession:
+            if isinstance(request.test, LandingTest):
+                if placer is None or arguments.recordings is None:
+                    raise ValueError("a landing request needs --place and --recordings")
+                check_recipe(request.test, arguments.recordings, XBOX_NTSC_U.name)
+            return DrivenSession(
+                GdbTarget(XBOX_NTSC_U.registers, XBOX_NTSC_U.static_range),
+                XBOX_NTSC_U,
+                folder,
+                request,
+                digest,
+                run_stem=claim.run,
+                environment=emulator.environment,
+                liveness=arguments.liveness,
+                placer=placer,
+                recordings=arguments.recordings,
+                attempt=claim.attempt,
+                instance=claim.instance,
+                on_event=on_event,
+            )
 
-    def watch_for_stalls() -> None:
-        while _queue is queue:
-            time.sleep(60)
-            progress.check_stall(queue.current)
+        _queue = Queue(store, progress, XBOX_NTSC_U, open_session, emulator.boot)
+        _queue_end = control.stop if control.restartable else None
+        for run in _queue.recover():
+            print(f"recovered {run}: its session was lost")
+        queue = _queue
 
-    threading.Thread(target=watch_for_stalls, daemon=True).start()
-    print(f"queue {arguments.instance} on {store.root}")
-    _run_queue()
+        def watch_for_stalls() -> None:
+            while _queue is queue:
+                time.sleep(60)
+                progress.check_stall(queue.current)
+
+        threading.Thread(target=watch_for_stalls, daemon=True).start()
+        print(f"queue {arguments.instance} on {store.root}")
+        _run_queue()
 
 
 def _run_queue() -> None:
@@ -573,10 +610,11 @@ def _finish_queued(session: Session) -> None:
 
 
 def _end_queue() -> None:
-    global _queue, _queue_end
+    global _queue, _queue_end, _exit_code
     if _queue is None:
         return
     print(f"queue ended: {_queue.done} run(s)")
+    _exit_code = int(_queue.lost)
     if _queue_end is not None:
         _queue_end()
     _queue, _queue_end = None, None
@@ -605,7 +643,15 @@ class _Bowl(gdb.Command):
         name, *args = gdb.string_to_argv(argument) or [""]
         if (command := _COMMANDS.get(name)) is None:
             raise gdb.GdbError(f"usage: bowl {'|'.join(_COMMANDS)}")
-        command(args)
+        try:
+            command(args)
+        except BaseException as error:
+            if not _quits or _running():
+                raise
+            print(error) if isinstance(error, gdb.GdbError) else traceback.print_exc()
+            gdb.execute("quit 1")
+        if _quits and not _running():
+            gdb.execute(f"quit {_exit_code}")
 
 
 _Bowl()

@@ -74,7 +74,9 @@ Follows a record request instead of waiting for a person to play: it takes the s
 `--port`, `--attach` and `--liveness` options as `record`, and the request owns what is observed. Hands off the
 controller: a button pressed on it is logged as a person's press and marks the run attended. The run ends when the
 route is done or a step fails, and closes the xemu the harness started. When the session ends it writes the run's
-result, `result.json`, in `--out` beside the recordings, and prints its outcome.
+result, `result.json`, in `--out` beside the recordings, and prints its outcome. Then the command exits: with 0 once the
+result is written, whatever its outcome, and with 1 if the request was refused, the harness failed or the emulator was
+lost. A run paused with Ctrl-C stays at gdb's prompt until it is resumed or stopped.
 
 A landing request also needs `--place <bowlbuster.exe>`, a copy of `bowlbuster` published outside the repository
 (`dotnet publish src/BowlBuster.Cli -c Release -o <new folder>`), and `--recordings <folder>`, the folder its recipes
@@ -97,7 +99,7 @@ guest rebooted (for a request that starts from a save, xemu is closed and starte
 image, and again on the instance's own storage for the run after it), and the request run into `<folder>/runs/<request>-a<attempt>/`, with its result there. Progress goes to
 `<folder>/progress.jsonl`. It takes `--place` and `--recordings` for landings and `--saves` for starts from a save, as `drive` does, and stops when nothing
 is pending, the emulator is lost, or a person runs `bowl stop`. Started again, it reports the runs a lost session left
-as `interrupted` and claims them again as new attempts.
+as `interrupted` and claims them again as new attempts. Its exit codes are `drive`'s.
 
 ## The save library
 

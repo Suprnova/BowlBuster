@@ -9,6 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+UNATTENDED = ("drive", "queue")
+"""The bowl commands that end by themselves, so gdb quits once they have."""
+
 SOURCE_ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -34,9 +37,13 @@ def split_gdb(arguments: list[str]) -> tuple[str | None, list[str]]:
 
 
 def gdb_command(gdb: str, bowl_args: list[str]) -> list[str]:
-    """The command line that starts ``gdb`` with the harness imported and ``bowl_args`` run as a ``bowl`` command."""
+    """The command line that starts ``gdb`` with the harness imported and ``bowl_args`` run as a ``bowl`` command.
+
+    gdb stays at its prompt after the command, but quits after one that needs no person (:data:`UNATTENDED`).
+    """
     path_setup = f"python import sys; sys.path.insert(0, {SOURCE_ROOT.as_posix()!r})"
     quoted = " ".join(f'"{arg.replace(chr(92), "/")}"' for arg in bowl_args)
+    quits = ["-ex", "python bowlharness.backends.gdbhost.quit_when_done()"] if bowl_args[0] in UNATTENDED else []
     batch = ["-batch"] if bowl_args[:1] == ["smoke"] else []
     quiet = ["-iex", "set pagination off", "-iex", "set confirm off"]
     return [
@@ -48,6 +55,7 @@ def gdb_command(gdb: str, bowl_args: list[str]) -> list[str]:
         path_setup,
         "-ex",
         "python import bowlharness.backends.gdbhost",
+        *quits,
         "-ex",
         f"bowl {quoted}",
     ]

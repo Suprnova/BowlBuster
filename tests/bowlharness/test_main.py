@@ -30,6 +30,14 @@ def test_smoke_runs_in_batch_mode() -> None:
     assert "-batch" in command
 
 
+@pytest.mark.parametrize(("command", "quits"), [("drive", True), ("queue", True), ("record", False), ("smoke", False)])
+def test_gdb_quits_after_the_commands_that_need_no_person(command: str, quits: bool) -> None:
+    arguments = gdb_command("gdb", [command])
+
+    assert ("python bowlharness.backends.gdbhost.quit_when_done()" in arguments) == quits
+    assert arguments[-1] == f'bowl "{command}"'
+
+
 def test_windows_paths_reach_gdb_with_forward_slashes() -> None:
     command = gdb_command("gdb", ["record", "--out", r"C:\Users\me\out"])
 

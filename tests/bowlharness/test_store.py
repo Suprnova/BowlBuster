@@ -170,7 +170,7 @@ def test_an_emulator_that_cannot_restart_stops_the_queue_and_leaves_the_request_
 
     lines = progress(store)
     assert [(line["event"], line["request"]) for line in lines] == [("lost", "r1")]
-    assert queue.stopped and list(store.claims.iterdir()) == [] and len(store.pending()[0]) == 2
+    assert queue.stopped and queue.lost and list(store.claims.iterdir()) == [] and len(store.pending()[0]) == 2
 
 
 def test_the_progress_stream_has_a_line_per_run_in_order(tmp_path: Path) -> None:

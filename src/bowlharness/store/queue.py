@@ -103,6 +103,7 @@ class Queue:
         self._current: str | None = None
         self.done = 0
         self.stopped = False
+        self.lost = False
 
     @property
     def current(self) -> str | None:
@@ -175,9 +176,9 @@ class Queue:
                 left=len(self._store.pending()[0]),
             )
         self._store.release(claim)
-        cause = written.cause if written is not None else None
-        if written is None or cause == STOPPED or (cause or "").startswith(EMULATOR_LOST):
-            self.stopped = True
+        cause = (written.cause or "") if written is not None else EMULATOR_LOST
+        self.lost |= cause.startswith(EMULATOR_LOST)
+        self.stopped |= self.lost or cause == STOPPED
         return not self.stopped
 
     def stop(self) -> None:
@@ -202,7 +203,7 @@ class Queue:
         except EmulatorFault as error:
             self._store.release(claim)
             self._progress.write(LOST, request=request.request_id, reason=str(error))
-            self.stopped = True
+            self.stopped = self.lost = True
             return None
         self._current = claim.run
         self._progress.touch()
