@@ -44,6 +44,7 @@ public class AssetPredicateTests
     private static readonly LiveField EntityFlagsField = new("EntityFlags", Body, 1, ValueKind.Flags);
     private static readonly LiveField Target = new("TargetId", 0x14, 4, ValueKind.AssetId);
     private static readonly LiveField AttachId = new("AttachId", 0xC, 4, ValueKind.AssetId);
+    private static readonly LiveField ModelId = new("Physical.ModelId", 0x48, 4, ValueKind.AssetId);
 
     private readonly Dictionary<uint, byte> recorded = [];
 
@@ -239,6 +240,24 @@ public class AssetPredicateTests
 
         Assert.Equal("false", Evaluate("sound.is-attached", AttachId, (AttachId.Offset, Float), (0x1C, Float)).Value);
     }
+
+    [Theory]
+    [InlineData(0xC48EEA37u, "carried")]
+    [InlineData(0x3CBCBCD8u, "carried")]
+    [InlineData(0x6E063A2Fu, "none")]
+    [InlineData(0u, "none")]
+    [InlineData(0x8D398D0Cu, "boxed")]
+    [InlineData(0x0E9FFA48u, "gathered")]
+    public void ModelSpecialCase_GoesByTheModelTheAssetNamed(uint model, string expected)
+    {
+        Word(AssetRecorded + ModelId.Offset, model);
+
+        Assert.Equal(expected, Evaluate("model.special-case", ModelId, (ModelId.Offset, Float)).Value);
+    }
+
+    [Fact]
+    public void ModelSpecialCase_BytesNothingHolds_HasNoOriginalBytes() =>
+        Assert.Equal(Unavailable.NoOriginalBytes, Evaluate("model.special-case", ModelId, (ModelId.Offset, Float)).Reason);
 
     [Theory]
     [InlineData(LiveRecorded, 0u, "shared")]

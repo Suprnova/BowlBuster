@@ -85,6 +85,7 @@ public sealed class PredicateSet
         new ConditionReadsObject(PlatformProfile.XboxNtscU),
         new TriggerIsBox(PlatformProfile.XboxNtscU),
         new SoundIsAttached(PlatformProfile.XboxNtscU),
+        new ModelSpecialCase(PlatformProfile.XboxNtscU),
         new CastsShadow(PlatformProfile.XboxNtscU),
         new MechMotion(PlatformProfile.XboxNtscU),
         new DriveUpdate(PlatformProfile.XboxNtscU),

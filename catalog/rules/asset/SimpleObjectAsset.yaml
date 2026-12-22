@@ -64,3 +64,40 @@ rules:
         report: "{object} found its animation when the level was built, and a reset only checks that the ID isn't 0"
         status: derived
         evidence: ["exe xbox 0x7B20E: the reset compares the asset's animation ID with 0, and goes on with the live object's table"]
+
+  - id: asset.simp.model
+    fields: [Physical.ModelId]
+    outcomes:
+      - id: not-carried
+        when: { model.special-case: carried }
+        effects: [{ kind: carry-lost, at: now }]
+        report: "the player can no longer pick {object} up"
+        status: derived
+        evidence:
+          - "exe xbox 0x93FEF: picking up a simple object first looks for its asset's model in the table of models that can be carried"
+          - "exe xbox 0x60D94: and goes on only when the model's row is one of those that can"
+      - id: not-boxed
+        when: { model.special-case: boxed }
+        unknown: untraced-reader
+        report: "from the next reset, {object} loses some of the set-up that only checkpoints get: what that changes isn't traced"
+        notes: >
+          The simple object's reset gives the one model whose hash is at 0x2C4310 a box around its position (0x7B0FB) and
+          sets bit 0x8 of live +0x1B, which 0x95B6F tests. The entity reset has already cleared that byte (0x16B396).
+      - id: not-gathered
+        when: { model.special-case: gathered }
+        unknown: untraced-reader
+        report: "from the next reset, the boss no longer finds {object} among its buckets: what it does without it isn't traced"
+        notes: "The boss's reset collects up to 20 simple objects with this model (0x1190A0), and does less when it finds fewer than 4 (0x119130)."
+      - id: zeroed
+        when: { written: zero }
+        unknown: untraced-reader
+        report: "a reset no longer restarts {object}'s animation: what that looks like isn't traced"
+        notes: "The simple object's reset leaves the animation alone when the asset's model ID is 0 (0x7B26E)."
+      - id: unused
+        effects: [{ kind: none }]
+        report: "{object} found its model when the level was built, and the game looks at this again only for a few other models"
+        status: derived
+        evidence:
+          - "exe xbox 0x7B0FB: the simple object's reset compares the asset's model with that of one kind of object"
+          - "exe xbox 0x1594E1: the entity reset compares it with 15 others, and no archive on the disc has any of those"
+          - "exe xbox 0x60D73: picking the object up looks for it among the models that can be carried"

@@ -50,5 +50,6 @@ public static class Predicates
         new("condition.reads-object", FlagValues.Instance),
         new("trigger.is-box", FlagValues.Instance),
         new("sound.is-attached", FlagValues.Instance),
+        new("model.special-case", new NamedValues(["carried", "boxed", "gathered", "none"])),
     ];
 }
