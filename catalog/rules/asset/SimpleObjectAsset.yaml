@@ -27,3 +27,15 @@ rules:
         status: derived
         evidence: ["exe xbox 0x99610: the list of simple objects to update leaves the static ones out"]
     otherwise: inherit
+
+  - id: asset.simp.color
+    fields: [ColorMultiplier]
+    outcomes:
+      - id: applied-at-reset
+        effects: [{ kind: drawn-differently, at: reset }]
+        report: "{object} is drawn in a different colour from the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x8DBAA: a simple object's reset runs the entity reset"
+          - "exe xbox 0x16B530: which copies the asset's red, green and blue to each of the entity's models"
+        notes: "Alpha isn't copied: the reset takes it from the model's material (0x16B551)."

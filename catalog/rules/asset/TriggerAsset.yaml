@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Triggers.
+
+region: asset
+type: TriggerAsset
+rules:
+  - id: asset.trigger.color
+    fields: [ColorMultiplier]
+    outcomes:
+      - id: unused
+        effects: [{ kind: none }]
+        report: "{object} has no model to colour"
+        status: derived
+        evidence: ["exe xbox 0x16B51D: the entity reset copies the colour only to the entity's models, and a trigger has none"]

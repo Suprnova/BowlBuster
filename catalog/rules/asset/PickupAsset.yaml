@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Pickups. A pickup takes its flags from its asset only when the scene is built.
+
+region: asset
+type: PickupAsset
+rules:
+  - id: asset.pickup.color
+    fields: [ColorMultiplier]
+    outcomes:
+      - id: applied-at-reset
+        effects: [{ kind: drawn-differently, at: reset }]
+        report: "{object} is drawn in a different colour from the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x7F0E6: a pickup's reset runs the entity reset"
+          - "exe xbox 0x16B530: which copies the asset's red, green and blue to each of the entity's models"
+        notes: "Alpha isn't copied: the reset takes it from the model's material (0x16B551)."
+
+  - id: asset.pickup.flags
+    fields: [Flags]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} took its flags when the level was built, and a reset doesn't read them again"
+        status: derived
+        evidence:
+          - "exe xbox 0xB1A6D: building the pickup copies the asset's flags to live +0x2AC"
+          - "exe xbox 0x7F0E0: the pickup's reset leaves them as they are"
