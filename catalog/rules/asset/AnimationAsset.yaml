@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Skeletal animations. The game works out a pose from the asset itself, on every frame the animation plays.
+
+region: asset
+type: AnimationAsset
+rules:
+  - id: asset.animation.pose
+    fields:
+      - "Keys[].TimeIndex"
+      - "Keys[].Quat.X"
+      - "Keys[].Quat.Y"
+      - "Keys[].Quat.Z"
+      - "Keys[].Quat.W"
+      - "Keys[].Tran.X"
+      - "Keys[].Tran.Y"
+      - "Keys[].Tran.Z"
+      - "Offsets[]"
+      - "Times[]"
+      - Scale
+    outcomes:
+      - id: read
+        effects: [{ kind: pose-changed, at: now }]
+        report: "whatever plays {object} is posed wrongly for part of it"
+        explanation: >
+          Each keyframe holds one bone's rotation and position, and the offsets and times pick the keyframes for each
+          moment. A changed one bends its bone, or takes a pose from other data. The animation is normal again on the
+          next load.
+        status: derived
+        evidence:
+          - "exe xbox 0x1B91C0: the pose is read from the asset through the offsets, the keys and the times"
+          - "exe xbox 0x1B920D: a blend between two keys that isn't a finite number is taken as 0"
+          - "exe xbox 0x148BA0: the only code that writes to the keys runs once, when the animation table is loaded"
+        notes: >
+          An index of 0x3333 or 0x4083 reaches at most 264 KB past the keys, which is inside heap 0. An animation with a
+          single time uses its keys in order, and neither its offsets nor its time indexes (0x1B8EA9).
