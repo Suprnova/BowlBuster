@@ -75,6 +75,12 @@ public sealed record LiveType(byte Id, string Name, uint Size, IReadOnlyList<Liv
     public LiveFamily Family { get; init; } = LiveFamily.Base;
 
     /// <summary>
+    /// How many bits of its scene's saved state a persistent object of the type takes: 0 for a type the save skips, or
+    /// <see langword="null"/> when the width isn't known.
+    /// </summary>
+    public uint? SavedBits { get; init; } = 0;
+
+    /// <summary>
     /// The names a rule may claim the type's fields under, most general first: its family's chain, then its own name,
     /// as <c>Base</c>, <c>Entity</c>, <c>PLAT</c>.
     /// </summary>
@@ -134,7 +140,8 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
     /// The Xbox layouts: the static type table at <c>0x2B6AA0</c>, the dynamic kinds ending at <c>0x29784C</c>,
     /// the fields the executable confirms, and the array sites: the scene's own five, the MovePoints', the surfaces' and
     /// the dispatchers', the player entity (a <c>PLYR</c> of <c>0x2B8</c> bytes), and the NPCs, which <c>operator new</c>
-    /// allocates among other classes.
+    /// allocates among other classes. The widths of the saved states are read from the handlers <c>zSceneLoad</c>
+    /// dispatches to (<c>0x69E18</c>, indexed by <c>0x69E8C</c>).
     /// </summary>
     public static LiveLayouts Xbox { get; } = BuildXbox();
 
@@ -193,8 +200,15 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             [
                 .. entity,
                 new("platform.type", 0x1C, 1, ValueKind.Enum) { Values = typeof(PlatformType) },
+                new("motion.asset", 0xF0, 4, Address),
                 new("motion.kind", 0xF4, 1, U8),
                 new("mech.rotptr", 0x1AC, 4, Address),
+                new("drv.otm", 0x1E4, 4, F32),
+                new("drv.otmr", 0x1E8, 4, F32),
+                new("drv.os", 0x1EC, 4, F32),
+                new("drv.tm", 0x1F0, 4, F32),
+                new("drv.tmr", 0x1F4, 4, F32),
+                new("drv.s", 0x1F8, 4, F32),
                 new("drv.odriver", 0x1FC, 4, Address),
                 new("drv.driver", 0x200, 4, Address),
                 new("destructible", 0x2A4, 4, Address),
@@ -283,7 +297,19 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             new(0x86, "Function Generator", 0x30, @base),
         ];
 
-        return new LiveLayouts(types, [new(0x68E71), new(0x68F3B), new(0x68D28), new(0x69081, 0x03), new(0x6913B), new(0x4577C), new(0x1A05D5), new(0x72670, 0x03, 0x2B8), new(0x33273), new(0x18A15A, Only: [0x2B])],
+        Dictionary<byte, uint?> savedBits = new (uint? Bits, byte[] Types)[]
+        {
+            (1, [0x05, 0x07, 0x0D, 0x10, 0x11, 0x1A, 0x1E, 0x1F, 0x24, 0x25, 0x2A, 0x3E, 0x45]),
+            (2, [0x01, 0x06, 0x0B, 0x12, 0x17]),
+            (8, [0x35]),
+            (11, [0x04]),
+            (25, [0x16]),
+            (32, [0x6D]),
+            (41, [0x0E]),
+            (null, [0x18, 0x1D, 0x29, 0x31]),
+        }.SelectMany(static width => width.Types.Select(type => (type, width.Bits))).ToDictionary();
+
+        return new LiveLayouts([.. types.Select(type => type with { SavedBits = savedBits.GetValueOrDefault(type.Id, 0u) })], [new(0x68E71), new(0x68F3B), new(0x68D28), new(0x69081, 0x03), new(0x6913B), new(0x4577C), new(0x1A05D5), new(0x72670, 0x03, 0x2B8), new(0x33273), new(0x18A15A, Only: [0x2B])],
             ["boot", @"MN\mnuc"],
             new RecordLayout(0x60,
             [

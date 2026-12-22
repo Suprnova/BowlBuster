@@ -90,6 +90,21 @@ public class LandingTests
         Assert.Equal(offset, word.Region.Offset);
     }
 
+    [Theory]
+    [InlineData(0x37u, null)]
+    [InlineData(0x38u, (byte)0)]
+    [InlineData(0x3Cu, null)]
+    [InlineData(0x58u, (byte)0x33)]
+    [InlineData(0x5Eu, (byte)0x83)]
+    [InlineData(0x63u, (byte)0x40)]
+    [InlineData(0x64u, null)]
+    public void WrittenAt_AnAddress_IsTheByteTheLandingPutsThere(uint offset, byte? expected)
+    {
+        Landing landing = LandingOf(1, OriginRecordedAt, OriginKey, TargetKey);
+
+        Assert.Equal(expected, landing.WrittenAt(landing.Sphere.Address + offset));
+    }
+
     [Fact]
     public void Landing_FourthLoad_FallsSixtyFourBytesEarlier()
     {

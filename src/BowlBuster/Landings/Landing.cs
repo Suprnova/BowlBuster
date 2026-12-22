@@ -24,6 +24,16 @@ public sealed record Landing(
         .Where(word => word.Word.Offset == offset)
         .Select(static word => (LandingWord?)word)
         .FirstOrDefault();
+
+    /// <summary>
+    /// Finds the byte the landing writes at an address.
+    /// </summary>
+    /// <param name="address">The address.</param>
+    /// <returns>The byte, or <see langword="null"/> when the landing doesn't write there.</returns>
+    public byte? WrittenAt(uint address) => Words
+        .Where(word => word.Word.Written is not null && address >= word.Address && address - word.Address < word.Word.Size)
+        .Select(word => (byte?)(word.Word.Written >> (int)(8 * (address - word.Address))))
+        .FirstOrDefault();
 }
 
 /// <summary>
