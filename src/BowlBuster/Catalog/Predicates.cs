@@ -17,7 +17,7 @@ public static class Predicates
     /// </summary>
     public static IReadOnlyList<PredicateDeclaration> All { get; } =
     [
-        new("render.bucket-add", new NamedValues(["returns", "culled-unmapped", "culled-mapped", "unculled", "above-heap", "no-original-bytes", "volatile"])),
+        new("render.bucket-add", new NamedValues(["returns", "culled-unmapped", "culled-mapped", "unculled-unmapped", "unculled-mapped", "above-heap", "no-original-bytes", "volatile"])),
         new("object.gets-exit-events", FlagValues.Instance),
         new("object.updated-every-frame", FlagValues.Instance),
         new("simp.update-list", new NamedValues(["listed", "unlisted", "unknown"])),
