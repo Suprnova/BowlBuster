@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Talk boxes, which run a conversation. A talk box finds its boxes and prompts when the scene is built, and reads the rest
+# of its asset when a conversation starts.
+
+region: asset
+type: TalkBoxDynamicAsset
+rules:
+  - id: asset.talkbox.built
+    fields: [DialogBoxId, PromptBoxId, QuitBoxId, SkipPromptId, NoSkipPromptId, QuitPromptId, NoQuitPromptId, YesNoPromptId]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} found this when the level was built, and nothing looks it up again"
+        status: derived
+        evidence:
+          - "exe xbox 0x285BD: building the talk box looks up its boxes and its prompts' text, and keeps pointers to them"
+          - "exe xbox 0x27430: the talk box's reset reads none of them"
+
+  - id: asset.talkbox.pause
+    fields: [Physical.Pause]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from a talk box"
+        status: derived
+        evidence:
+          - "exe xbox 0x28590: building the talk box doesn't read it, and nor does its reset (0x27430)"
+          - "exe xbox 0x28220: nor does starting a conversation"
+
+  - id: asset.talkbox.traps-player
+    fields: [TrapsPlayer]
+    outcomes:
+      - id: freed
+        when: { written: zero }
+        effects: [{ kind: conversation-changed, at: event }]
+        report: "the player can move while {object} is talking"
+        status: derived
+        evidence: ["exe xbox 0x2827E: starting a conversation takes control from the player only when this isn't 0"]
+      - id: trapped
+        when: { field.was-set: false }
+        effects: [{ kind: conversation-changed, at: event }]
+        report: "the player can no longer move while {object} is talking"
+        status: derived
+        evidence:
+          - "exe xbox 0x2827E: starting a conversation takes control from the player only when this isn't 0"
+          - "exe xbox 0x280EE: and ending one gives it back whatever this holds"
+      - id: still-trapped
+        effects: [{ kind: none }]
+        report: "the player still can't move while {object} is talking: any value but 0 means that"
+        status: derived
+        evidence: ["exe xbox 0x2827E: starting a conversation only checks whether this is 0"]
+
+  - id: asset.talkbox.allow-quit
+    fields: [AllowQuit]
+    outcomes:
+      - id: refused
+        when: { written: zero }
+        effects: [{ kind: conversation-changed, at: event }]
+        report: "the player can no longer quit {object}'s conversation early"
+        status: derived
+        evidence: ["exe xbox 0x28266: starting a conversation lets the player quit it only when this isn't 0"]
+      - id: allowed
+        when: { field.was-set: false }
+        effects: [{ kind: conversation-changed, at: event }]
+        report: "the player can quit {object}'s conversation early"
+        status: derived
+        evidence: ["exe xbox 0x28266: starting a conversation lets the player quit it only when this isn't 0"]
+      - id: still-allowed
+        effects: [{ kind: none }]
+        report: "the player can still quit {object}'s conversation early: any value but 0 means that"
+        status: derived
+        evidence: ["exe xbox 0x28266: starting a conversation only checks whether this is 0"]
+
+  - id: asset.talkbox.trigger-pads
+    fields: [TriggerPads]
+    outcomes:
+      - id: buttons-ignored
+        when: { field.was-set: true }
+        effects: [{ kind: conversation-changed, at: reset }]
+        report: "from the next reset, buttons pressed while {object} is talking no longer set anything off"
+        status: derived
+        evidence:
+          - "exe xbox 0x2745A: the talk box's reset copies this to the live object"
+          - "exe xbox 0x281D8: and it passes the player's buttons on for only three values, 1, 2 and 3"
+      - id: still-ignored
+        effects: [{ kind: none }]
+        report: "buttons pressed while {object} is talking set nothing off, as before"
+        status: derived
+        evidence: ["exe xbox 0x281D8: the talk box passes the player's buttons on for only three values, 1, 2 and 3"]
