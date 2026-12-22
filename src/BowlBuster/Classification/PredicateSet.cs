@@ -87,6 +87,11 @@ public sealed class PredicateSet
         new FoundByName(PlatformProfile.XboxNtscU),
         new RingControlled(PlatformProfile.XboxNtscU),
         new ObjectEvents(PlatformProfile.XboxNtscU),
+        new EntryWasSet(PlatformProfile.XboxNtscU),
+        new WalkSkipsObject(PlatformProfile.XboxNtscU),
+        new ModelIsFree(PlatformProfile.XboxNtscU),
+        new ModelVisibility(PlatformProfile.XboxNtscU),
+        new HasSkeleton(PlatformProfile.XboxNtscU),
     ]);
 
     /// <summary>

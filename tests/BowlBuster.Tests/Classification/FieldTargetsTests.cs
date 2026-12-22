@@ -186,6 +186,7 @@ public class FieldTargetsTests
         RuleTarget target = Assert.IsType<RuleTarget>(Target(Named(new PointerEntryName("items", 3, null))));
 
         Assert.Equal(("pointer-array", "items", "entry", (int?)3), (target.Owner.Region, target.Owner.Type, target.Field, target.Owner.Element));
+        Assert.Equal([CatalogNames.AnyArray, "items"], target.Owner.Chain);
     }
 
     [Fact]

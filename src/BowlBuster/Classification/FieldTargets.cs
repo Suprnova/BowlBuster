@@ -50,7 +50,7 @@ internal static partial class FieldTargets
         LiveObjectName { Field.Name: var named } live => Of(live, field.Address - live.OffsetInObject, named, memory, catalog),
         LayerAssetName asset => Claim(new FieldOwner("asset", Chain(asset.Asset.Class), asset.Asset.Name, null, asset.Asset.Id), asset.Field is { } named ? Indexless(named.Name) : null, asset.OffsetInAsset),
         AssetDirectoryName directory => Claim(Single("asset-dir", directory.Asset.Name, directory.Record, directory.Asset.Id), directory.Field?.Name, directory.OffsetInRecord),
-        PointerEntryName pointers => new RuleTarget(new FieldOwner("pointer-array", [pointers.Array], null, pointers.Entry, null), CatalogNames.Entry),
+        PointerEntryName pointers => new RuleTarget(new FieldOwner("pointer-array", [CatalogNames.AnyArray, pointers.Array], null, pointers.Entry, null), CatalogNames.Entry),
         SceneName scene => Claim(Single("scene"), scene.Field?.Name, scene.OffsetInScene),
         WalkRecordName walk => Claim(Single("walk", element: walk.Record), walk.Field?.Name, walk.Offset),
         ModelInstanceName model => Claim(Single("model", element: model.Instance), model.Field?.Name, model.OffsetInInstance),

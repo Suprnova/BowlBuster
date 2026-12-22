@@ -1,3 +1,4 @@
+using BowlBuster.Landings;
 using BowlBuster.Platforms;
 
 namespace BowlBuster.Classification.Conditions;
@@ -23,7 +24,10 @@ internal abstract class LiveObjectPredicate(PlatformProfile profile, string name
     /// <inheritdoc/>
     public ConditionValue Evaluate(ConditionContext context)
     {
-        LiveObject live = new(context as FieldContext ?? throw new ArgumentException($"'{name}' is a field's condition, and the render path has no field.", nameof(context)));
+        if (context is not FieldContext { Field.Name: LiveObjectName held } field)
+            throw new ArgumentException($"'{name}' is a condition on a live object, and the context has none.", nameof(context));
+
+        LiveObject live = new(field, held);
         ConditionValue value = ValueOf(live);
 
         return live.Missing is { } reason ? ConditionValue.Missing(reason) : value;

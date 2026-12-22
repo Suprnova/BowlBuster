@@ -40,6 +40,9 @@ public sealed class CatalogNames
     /// <summary>The field of a pointer array's entry.</summary>
     public const string Entry = "entry";
 
+    /// <summary>The type every pointer array is, whatever its own name.</summary>
+    public const string AnyArray = "array";
+
     /// <summary>The condition that says which value the landing writes to the field.</summary>
     public const string Written = "written";
 
@@ -83,7 +86,7 @@ public sealed class CatalogNames
             Single("render", []),
             Live(profile.Live),
             Single("asset-dir", profile.Live.DirectoryRecord.Fields),
-            Region("pointer-array", scene.PointerArrays.Select(static array => array.Name).Append(SceneStructures.GroupItems).Select(static array => (array, (IEnumerable<string>)[Entry]))),
+            PointerArrays([.. scene.PointerArrays.Select(static array => array.Name), SceneStructures.GroupItems]),
             Single("scene", scene.Scene.Fields),
             Single("walk", scene.WalkRecord.Fields),
             Single("model", profile.Pools.InstanceFields),
@@ -198,6 +201,16 @@ public sealed class CatalogNames
     private static IEnumerable<LiveFamily> Ancestry(LiveFamily? family)
     {
         for (; family is not null; family = family.Parent) yield return family;
+    }
+
+    private static CatalogRegion PointerArrays(IEnumerable<string> arrays)
+    {
+        HashSet<string> fields = [Entry];
+
+        return new CatalogRegion("pointer-array", arrays
+            .Select(array => new CatalogType(array, [AnyArray, array], fields))
+            .Prepend(new CatalogType(AnyArray, [AnyArray], fields))
+            .ToDictionary(static type => type.Name));
     }
 
     private static CatalogRegion Single(string name, IReadOnlyList<LiveField> fields) => Region(name, [(name, FieldNames(fields))]);

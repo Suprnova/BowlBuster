@@ -52,8 +52,10 @@ public sealed record PlatformProfile(
             [
                 new("next", 0x0, 4, Address),
                 new("pool", 0x8, 4, Address),
+                new("anim", 0xC, 4, Address),
                 new("data", 0x10, 4, Address),
                 new("pipeFlags", 0x14, 4, Flags),
+                new("colour", 0x20, 0xC, Vector3),
                 new("alpha", 0x2C, 4, F32),
                 new("fadeNear", 0x30, 4, F32),
                 new("fadeFar", 0x34, 4, F32),

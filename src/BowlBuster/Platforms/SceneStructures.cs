@@ -107,7 +107,7 @@ public sealed record SceneStructures(
         0x191B52,
         0x1400,
         [
-            new(0x73E61, "particles", new RecordLayout(0x30, [new("position", 0x0, 0xC, Vector3), new("velocity", 0x10, 0xC, Vector3), new("lifetime", 0x1C, 4, F32)])),
+            new(0x73E61, "particles", new RecordLayout(0x30, [new("position", 0x0, 0xC, Vector3), new("size", 0xC, 4, F32), new("velocity", 0x10, 0xC, Vector3), new("lifetime", 0x1C, 4, F32), new("frame", 0x20, 4, F32)])),
             new(0x170D44, "queue pool", new RecordLayout(0x2C, [])),
             new(0x99997, "smgrs", new RecordLayout(0x40,
             [

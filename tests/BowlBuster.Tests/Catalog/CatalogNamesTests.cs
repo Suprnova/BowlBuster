@@ -75,6 +75,7 @@ public class CatalogNamesTests
 
     [Theory]
     [InlineData("bases")]
+    [InlineData(CatalogNames.AnyArray)]
     [InlineData(SceneStructures.GroupItems)]
     public void Fields_PointerArray_IsItsEntry(string array) =>
         Assert.Equal([CatalogNames.Entry], names.Regions["pointer-array"].Types[array].Fields);
