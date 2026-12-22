@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Groups. A group finds its members once, when the scene is built, but reads its item count and flags from its asset at
+# every event.
+
+region: asset
+type: GroupAsset
+rules:
+  - id: asset.group.count
+    fields: [Physical.ItemCount, GroupFlags]
+    outcomes:
+      - id: emptied
+        when: { written: zero }
+        effects: [{ kind: group-member-lost, at: now }]
+        report: "{object} no longer passes events on to any of its members"
+        status: derived
+        evidence: ["exe xbox 0x16EBCE: the handler reads the item count from the asset at every event, and stops at once when it is 0"]
+      - id: float
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash at the next event that reaches {object} while it is enabled"
+        explanation: >
+          The two fields share a word, so the group ends up with 13,107 items and picks one at random. Nearly every pick
+          is past the end of its real items, where the game takes whatever it finds for an object.
+        notes: >
+          The handler reads the flags from the asset, and bit 0 has it pick an item at random (0x16EAD8) out of the
+          asset's item count (0x16EAE7), from an array sized for the count the scene was built with (0x176461). A pick
+          that finds a null does nothing (0x16EBF5).
+
+  - id: asset.group.items
+    fields: ["Items[]"]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} found its members when the level was built, and never looks them up again"
+        status: derived
+        evidence: ["exe xbox 0x16EA25: a group that has looked its members up skips the lookup, the only code that reads their IDs"]
