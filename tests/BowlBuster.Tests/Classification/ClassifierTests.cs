@@ -126,6 +126,14 @@ public class ClassifierTests
     }
 
     [Fact]
+    public void Classify_AFieldTheCaptureHolds_SaysWhereItsOriginalCameFrom()
+    {
+        FieldClassification result = Classify(Catalog([]));
+
+        Assert.Equal((ByteSource.Capture, (ByteSource?)null), (result.Original.Source, result.Value.Source));
+    }
+
+    [Fact]
     public void Classify_NoOriginalBytes_SkipsTheShortCutAndKeepsTheTypeWhereNoSubtypeClaims()
     {
         FieldClassification result = Classify(Catalog([Applies("PLAT", "platforms")]), []);

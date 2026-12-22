@@ -62,7 +62,7 @@ public sealed record FieldContext(Landing Landing, LandingField Field, FieldTarg
             if (Landing.Memory.IsVolatile(Field.Address + at)) return FieldBytes.Missing(Unavailable.VolatileOriginal);
 
         byte[] bytes = new byte[Field.Size];
-        return Landing.Memory.Read(Field.Address, bytes) is null ? FieldBytes.Missing(Unavailable.NoOriginalBytes) : new FieldBytes(bytes, null);
+        return Landing.Memory.Read(Field.Address, bytes) is { } source ? new FieldBytes(bytes, null) { Source = source } : FieldBytes.Missing(Unavailable.NoOriginalBytes);
     }
 
     private FieldBytes Apply()
@@ -84,6 +84,12 @@ public sealed record FieldContext(Landing Landing, LandingField Field, FieldTarg
 /// <param name="Reason">Why they can't be known, or <see langword="null"/> when they are.</param>
 public sealed record FieldBytes(IReadOnlyList<byte>? Bytes, Unavailable? Reason)
 {
+    /// <summary>
+    /// Where original bytes came from, or <see langword="null"/> when they can't be known or are the bytes after a
+    /// landing.
+    /// </summary>
+    public ByteSource? Source { get; init; }
+
     /// <summary>
     /// Bytes that can't be known.
     /// </summary>
