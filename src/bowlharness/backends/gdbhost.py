@@ -50,25 +50,10 @@ def _register(name: str) -> int:
     return int(gdb.parse_and_eval(f"${name}")) & 0xFFFFFFFF
 
 
-CACHE_LINE = 0x100
 _BYTE = gdb.lookup_type("unsigned char")
-_cached_lines: set[int] = set()
 
 gdb.execute("set max-value-size unlimited")
-gdb.execute(f"set dcache line-size {CACHE_LINE}")
 gdb.execute("set mem inaccessible-by-default off")
-
-
-def _cache_reads(address: int, length: int) -> None:
-    """Has gdb read the memory around a watched range once each time the guest stops.
-
-    gdb reads every watched range again before each step and each continue, so ranges that share a line share a read. It
-    drops what it cached when the guest resumes.
-    """
-    for line in range(address & -CACHE_LINE, address + length, CACHE_LINE):
-        if line not in _cached_lines:
-            gdb.execute(f"mem {line:#x} {line + CACHE_LINE:#x} rw cache", to_string=True)
-            _cached_lines.add(line)
 
 
 _last_stop: list[str] = []
@@ -115,11 +100,16 @@ class GdbTarget:
 
     Args:
         register_names: The registers :meth:`registers` reads.
+        cached: The start and end of the memory gdb reads once each time the guest stops, however often it is asked for.
+            It should hold the watched ranges, which gdb reads again before each step and each continue.
     """
 
     capabilities = frozenset(Capability) - {Capability.SAVED_STATES}
 
-    def __init__(self, register_names: Sequence[str] = ()) -> None:
+    def __init__(self, register_names: Sequence[str] = (), cached: tuple[int, int] | None = None) -> None:
+        gdb.execute("delete mem", to_string=True)
+        if cached:
+            gdb.execute(f"mem {cached[0]:#x} {cached[1]:#x} rw cache", to_string=True)
         self._register_names = register_names
         self._points: dict[Handle, _Point] = {}
         self._next_handle = 0
@@ -133,7 +123,6 @@ class GdbTarget:
         return self._add(_Point(f"*{address:#x}", gdb.BP_BREAKPOINT, handler, self, pc=address, watched=None))
 
     def set_watchpoint(self, address: int, length: int, handler: Handler) -> Handle:
-        _cache_reads(address, length)
         spec = f"*(unsigned char (*)[{length}]) {address:#x}"
         return self._add(_Point(spec, gdb.BP_WATCHPOINT, handler, self, pc=None, watched=address))
 
@@ -390,7 +379,7 @@ def _record(args: Sequence[str]) -> None:
     def open_session(environment: dict[str, Any], on_end: Callable[[], None] | None) -> Session:
         print(f"recording to {arguments.out}")
         return Session(
-            GdbTarget(XBOX_NTSC_U.registers),
+            GdbTarget(XBOX_NTSC_U.registers, XBOX_NTSC_U.static_range),
             XBOX_NTSC_U,
             arguments.out,
             arguments.options,
@@ -427,7 +416,7 @@ def _drive(args: Sequence[str]) -> None:
     def open_session(environment: dict[str, Any], on_end: Callable[[], None] | None) -> Session:
         print(f"driving {request.request_id} to {arguments.out}")
         return DrivenSession(
-            GdbTarget(XBOX_NTSC_U.registers),
+            GdbTarget(XBOX_NTSC_U.registers, XBOX_NTSC_U.static_range),
             XBOX_NTSC_U,
             arguments.out,
             request,
@@ -533,7 +522,7 @@ def _queue_command(args: Sequence[str]) -> None:
                 raise ValueError("a landing request needs --place and --recordings")
             check_recipe(request.test, arguments.recordings, XBOX_NTSC_U.name)
         return DrivenSession(
-            GdbTarget(XBOX_NTSC_U.registers),
+            GdbTarget(XBOX_NTSC_U.registers, XBOX_NTSC_U.static_range),
             XBOX_NTSC_U,
             folder,
             request,
