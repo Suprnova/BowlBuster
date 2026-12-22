@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ghost-warp-slot-check
+match:
+  region: live
+  type: COND
+  fields: [eventHandler, baseFlags]
+  when: { written: zero, menu.role: warp-visible-cond }
+idea: >
+  Moving to this slot no longer checks whether its task can be warped to, so it keeps what the slot before it
+  allowed.
+basis:
+  - "the menu's links: the Conditional sets the counter that a confirm tests"
+result: open
+notes: >
+  Runners' term: a ghost warp.

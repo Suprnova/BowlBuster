@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ghost-warp-locked-slot
+match:
+  region: live
+  type: GRUP
+  fields: [lookup.unfindable]
+  when: { menu.role: icon-group }
+idea: >
+  Showing a locked task in this slot no longer turns its warp off, so every world whose task there is locked keeps
+  the last warp the slot had.
+basis:
+  - "the menu's links: the group's Visible sets the slot's warp counter to 0"
+result: open
+notes: >
+  Runners' term: a ghost warp.

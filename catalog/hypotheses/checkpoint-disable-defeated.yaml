@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: checkpoint-disable-defeated
+match:
+  region: live
+  type: GRUP
+  object: CHECKPOINT_TRIG_GRP
+  fields: [lookup.unfindable]
+  when: { scene: [TR01, SC02, DE02] }
+idea: >
+  The Ring challenge can't find the group to turn the checkpoints off, so Macho Time starts from the last checkpoint
+  Ring passed.
+basis:
+  - "exe xbox 0x5CC80: the lookup by ID that scripts and links use returns null"
+result: open
+notes: >
+  The write has to be in place before Ring starts, so the landing load is the one Time is played in.

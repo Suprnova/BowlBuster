@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: platform-freeze
+match:
+  region: live
+  type: PLAT
+  fields: [motion.kind]
+  when: { written: 4.1f }
+idea: >
+  The platform stops moving.
+basis:
+  - "play by hand: GOOFY_PLAT_01 in GG02 stands still after this write"
+result: open
+notes: >
+  In GG02 that leaves Main with no opponent, so the race can't be lost to Goofy.

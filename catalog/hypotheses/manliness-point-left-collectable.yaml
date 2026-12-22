@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: manliness-point-left-collectable
+match:
+  region: live
+  type: PKUP
+  fields: [lookup.unfindable]
+  when: { reset.finds-by-name: true }
+idea: >
+  A reset can't find the point to hide it, so it can be collected where it stands, perhaps after every reset,
+  without beating its enemy.
+basis:
+  - "exe xbox 0x67AD0: the reset skips a point it can't find"
+result: open
+notes: >
+  One run that drops a point's lookup and resets the scene settles it.

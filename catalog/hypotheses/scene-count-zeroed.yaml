@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: scene-count-zeroed
+match:
+  region: scene
+  fields: [typeCounts, allocatedBaseCount]
+  when: { written: zero }
+idea: >
+  The scene no longer goes through its objects of one type, such as its timers or platforms.
+basis:
+  - "the scene record's counts by type, from +0x7C"
+result: open
+notes: >
+  Zeroed timers could stop the pause menu's warp timer, and with it every warp.

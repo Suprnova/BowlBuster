@@ -82,6 +82,7 @@ public sealed record SceneStructures(
             new("bases", 0x70, 4, Address),
             new("updateCount", 0x74, 4, U32),
             new("updates", 0x78, 4, Address),
+            new("typeCounts", 0x7C, 31 * 4, U32),
             new("allocatedBaseCount", 0x118, 4, U32),
             new("typeArrays", 0x2B0, 31 * 4, Address),
             new("allocatedBases", 0x34C, 4, Address),

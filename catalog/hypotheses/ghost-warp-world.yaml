@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ghost-warp-world
+match:
+  region: live
+  type: GRUP
+  fields: [eventHandler, baseFlags]
+  when: { written: zero, menu.role: eval-group }
+idea: >
+  The world this group reads the tasks of keeps the warps of the world scrolled from, so its first task can be
+  warped to while locked.
+basis:
+  - "play by hand: BB02 then B201, with EVAL TASK COND GROUP 18 disabled"
+result: open
+notes: >
+  Runners' term: a ghost warp. A zero on the handler or flags also puts 4.1f on the next world's group, so focusing
+  that world crashes.

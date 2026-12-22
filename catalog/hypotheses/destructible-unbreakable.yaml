@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: destructible-unbreakable
+match:
+  region: live
+  type: Entity
+  fields: [destructible]
+  when: { written: zero }
+idea: >
+  The object can no longer be damaged or broken.
+basis:
+  - "exe xbox 0x65CBF: a platform's event handler skips a null destructible record"
+result: open
+notes: >
+  The record holds the object's hit points, what can hit it and its broken models.

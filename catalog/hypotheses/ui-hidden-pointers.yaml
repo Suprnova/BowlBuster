@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ui-hidden-pointers
+match:
+  region: live
+  type: ui:image
+  fields: [selectedMotion, unselectedMotion]
+idea: >
+  Nothing happens while the picture is hidden.
+basis:
+  - "an injected write that survived play, a reset and a warp"
+result: open

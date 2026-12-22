@@ -188,7 +188,7 @@ public sealed record LiveLayouts(IReadOnlyList<LiveType> Types, IReadOnlyList<Li
             new("simpShadow", 0xCC, 4, Address),
             new("atbl", 0xDC, 4, Address),
         ];
-        LiveField[] ui = [.. @base, new("custom", 0x54, 4, Address), new("motion", 0x60, 4, Address), new("motionTime", 0x64, 4, Bytes)];
+        LiveField[] ui = [.. @base, new("selectedMotion", 0x4C, 4, Address), new("unselectedMotion", 0x50, 4, Address), new("custom", 0x54, 4, Address), new("motion", 0x60, 4, Address), new("motionTime", 0x64, 4, Bytes)];
 
         LiveType[] types =
         [

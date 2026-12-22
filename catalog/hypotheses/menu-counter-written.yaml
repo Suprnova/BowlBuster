@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: menu-counter-written
+match:
+  region: live
+  type: CNTR
+  fields: [count]
+  when: { menu.role: task-counter }
+idea: >
+  The task's slot in the pause menu shows no icon with 4.1f, and a world whose first task is 0 is skipped. The save
+  carries the count into every later scene until a level sets it again.
+basis:
+  - "exe xbox 0x44690: a save writes every task counter, and a load reads them back"
+  - "play by hand: first-task counters at 0, 1 and 0x3333"
+result: open

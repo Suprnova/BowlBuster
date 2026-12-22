@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ghost-warp-world-lookup
+match:
+  region: live
+  type: GRUP
+  fields: [lookup.unfindable]
+  when: { menu.role: eval-group }
+idea: >
+  The world this group reads the tasks of keeps the warps of the world scrolled from, so its first task can be
+  warped to while locked.
+basis:
+  - "exe xbox 0x5CC80: the lookup by ID that links use returns null, so the group never gets the event"
+result: open
+notes: "Runners' term: a ghost warp."

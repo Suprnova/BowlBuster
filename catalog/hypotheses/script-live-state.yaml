@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: script-live-state
+match:
+  region: live
+  type: SCRP
+  fields: [nextEvent, running, clock, speed]
+idea: >
+  The script freezes, stops, slows down or skips events, by which of its fields is written. A broken pointer to its
+  next event crashes the game if the script is running.
+basis:
+  - "exe xbox 0x5D300: a running script reads its next event through the live pointer"
+result: open

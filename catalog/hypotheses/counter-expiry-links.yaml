@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: counter-expiry-links
+match:
+  region: live
+  type: CNTR
+  fields: [count]
+  when: { written: zero }
+idea: >
+  At the counter's next step down its Expired links fire early: laps finish at the first lap trigger, a gate opens,
+  or a win trigger turns on.
+basis:
+  - "exe xbox 0x146BE4: a Decrement that leaves the count at 0 or below sends Expired"
+  - "play by hand: MINDY_2_TIMERACE_COUNTER in GG02"
+result: open

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ghost-warp-hidden-slots
+match:
+  region: live
+  type: GRUP
+  fields: [lookup.unfindable]
+  when: { menu.role: pad-counters-all }
+idea: >
+  Choosing another world no longer clears which slots can be selected, so a slot the last world had stays reachable
+  where this world shows none.
+basis:
+  - "play by hand: Neptune's empty second slot warps to B402 after a world whose second task is available"
+result: open
+notes: >
+  Runners' term: a ghost warp.

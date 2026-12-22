@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: ui-custom-lost
+match:
+  region: live
+  type: UI
+  fields: [custom]
+  when: { written: zero }
+idea: >
+  The element's special logic stops: a slideshow stays on one picture, the dialog player stops, or an Extras piece
+  or the upgrade tutorial stops responding.
+basis:
+  - "exe xbox 0x12E678: the frame's pass over the elements skips a null pointer"
+result: open
