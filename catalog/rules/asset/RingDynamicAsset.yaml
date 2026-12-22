@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The rings of a ring challenge. The ring controller sets every ring up again from its asset at each reset.
+
+region: asset
+type: RingDynamicAsset
+rules:
+  - id: asset.ring.transform
+    fields: [Physical.Location, Physical.Direction, Physical.Scale]
+    outcomes:
+      - id: applied-at-reset
+        effects: [{ kind: transform, at: reset }]
+        report: "from the next reset, {object} is in a different place, turned another way or a different size"
+        status: derived
+        evidence:
+          - "exe xbox 0x687F6: the ring controller's reset sets every ring up again"
+          - "exe xbox 0x67ED9: which builds the ring's frame from the asset's location, direction and scale"
+        notes: "A ring with an object in DrivenById takes that object's frame instead (0x68113)."
+
+  - id: asset.ring.driver
+    fields: [Physical.DrivenById]
+    outcomes:
+      - id: another-object
+        when: { value-names-object: true }
+        effects: [{ kind: transform, at: reset }]
+        report: "from the next reset, {object} is placed where {value} is"
+        status: derived
+        evidence: ["exe xbox 0x68113: setting a ring up looks up an object by the asset's ID, and takes that object's frame for the ring's"]
+      - id: detached
+        when: { field.was-set: true }
+        effects: [{ kind: transform, at: reset }]
+        report: "from the next reset, {object} goes where its own location says, not where {original} is"
+        status: derived
+        evidence:
+          - "exe xbox 0x68113: setting a ring up looks up an object by the asset's ID, and takes that object's frame for the ring's"
+          - "exe xbox 0x68127: and keeps the ring's own frame when it finds none"
+      - id: none
+        effects: [{ kind: none }]
+        report: "{object} is placed by its own location, as before"
+        status: derived
+        evidence: ["exe xbox 0x68127: setting a ring up keeps the ring's own frame when it finds no object"]
+
+  - id: asset.ring.warning
+    fields: [Physical.WarningTime]
+    outcomes:
+      - id: retimed
+        unknown: untraced-reader
+        report: "from the next reset, {object} starts to warn that time is running out at a different moment: what the warning does isn't traced"
+        notes: >
+          Setting the ring up copies this to live +0x90 (0x67FBE), where a negative time gives way to the controller's own
+          (0x688AD). The warning starts when that much time is left (0x682C7).
