@@ -1,4 +1,5 @@
 using BowlBuster.Catalog;
+using BowlBuster.Classification.Conditions;
 using BowlBuster.Landings;
 using BowlBuster.Platforms;
 using System.Buffers.Binary;
@@ -11,7 +12,7 @@ namespace BowlBuster.Classification;
 /// </summary>
 internal sealed class ReportText(PlatformProfile profile, Landing landing, Detail detail)
 {
-    private readonly uint flagsOffset = profile.Pools.InstanceFields.Single(static field => field.Name is "flags").Offset;
+    private readonly StaleInstance stale = new(landing, profile);
 
     public PlaceText Places { get; } = new(profile);
 
@@ -66,9 +67,20 @@ internal sealed class ReportText(PlatformProfile profile, Landing landing, Detai
         ("value", FieldClassification field) => Values.Value(field),
         ("original", FieldClassification field) => Values.Original(field),
         ("block", FieldClassification field) => Places.Of(field),
-        ("block", RenderClassification) => landing.Memory.Name(landing.Sphere.Address + flagsOffset) is { } held ? Places.Of(held) : null,
+        ("block", RenderClassification) => landing.Memory.Name(stale.AddressOf("flags")) is { } held ? Places.Of(held) : null,
+        ("target", RenderClassification) => RenderTarget(),
         _ => ruling.Conditions.FirstOrDefault(condition => condition.Key == name).Value.Value,
     };
+
+    private string? RenderTarget()
+    {
+        if (stale.ReadPointer("data", out uint data) is not null) return null;
+
+        uint target = unchecked(data + BucketAdd.WorldSphere);
+        return landing.Memory.Name(target) is { } name ? Places.Of(name)
+            : profile.Image.IsData(target) ? "the executable's data"
+            : "memory outside this load's live blocks";
+    }
 
     private string Subject(FieldClassification field) =>
         FieldIdentity.Of(field) is { Region: "live" or "asset" } identity ? PlaceText.Object(identity) : Places.Of(field);

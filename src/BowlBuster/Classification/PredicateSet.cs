@@ -1,4 +1,6 @@
 using BowlBuster.Catalog;
+using BowlBuster.Classification.Conditions;
+using BowlBuster.Platforms;
 
 namespace BowlBuster.Classification;
 
@@ -65,7 +67,7 @@ public sealed class PredicateSet
     /// <summary>
     /// The predicates as the library implements them.
     /// </summary>
-    public static PredicateSet Library { get; } = new([]);
+    public static PredicateSet Library { get; } = new([new BucketAdd(PlatformProfile.XboxNtscU)]);
 
     /// <summary>
     /// Evaluates a condition.

@@ -2,6 +2,8 @@ using BowlBuster.Catalog;
 using BowlBuster.Classification;
 using BowlBuster.Landings;
 using BowlBuster.Platforms;
+using BowlBuster.Recordings;
+using BowlBuster.Tests.Recordings;
 
 namespace BowlBuster.Tests.Classification;
 
@@ -57,13 +59,27 @@ public class ReportTextTests
     }
 
     [Theory]
-    [InlineData(TextFixture.OtherAddress, "It lies in a block allocated from 0x123456, of unknown")]
+    [InlineData(TextFixture.OtherAddress, "It lies in a block allocated from 0x123456, of memory outside this load's live blocks")]
     [InlineData(0xA00000u, "It lies in unknown, of unknown")]
     public void Report_TheRenderPath_NamesTheBlockItsFlagsLieIn(uint sphere, string expected)
     {
         ReportText text = new(TextFixture.Profile, TextFixture.Landing(sphere), Detail.Brief);
 
         Assert.Equal(expected, text.Report(ByRule(new RenderClassification(), "it lies in {block}, of {target}")));
+    }
+
+    [Theory]
+    [InlineData(TextFixture.OtherRecorded, "a block allocated from 0x123456")]
+    [InlineData(0x2AF604u, "the executable's data")]
+    [InlineData(0x40833333u, "memory outside this load's live blocks")]
+    public void Report_TheRendersTarget_IsWhereItsSphereGoes(uint data, string expected)
+    {
+        PlacedBlock block = new(0, 0, TextFixture.OtherAddress - 0xC, TextFixture.OtherAddress, 0x1000, new AllocRequest(0x1000, 16, TextFixture.OtherRecorded, TextFixture.OtherCaller));
+        Dictionary<uint, byte> recorded = BitConverter.GetBytes(data).Index().ToDictionary(static pair => TextFixture.OtherRecorded + 0x10 + (uint)pair.Index, static pair => pair.Item);
+        LandingMemory memory = new(new OriginalBytesReader(TextFixture.Profile, null), new RegionNamer(TextFixture.Profile, null), [block], [new LoadContext(new PresetCapture(recorded), [])]);
+        ReportText text = new(TextFixture.Profile, TextFixture.Landing(TextFixture.OtherAddress) with { Memory = memory }, Detail.Brief);
+
+        Assert.Equal($"It writes into {expected}", text.Report(ByRule(new RenderClassification(), "it writes into {target}")));
     }
 
     [Fact]

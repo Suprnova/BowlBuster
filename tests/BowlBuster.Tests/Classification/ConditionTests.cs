@@ -163,8 +163,8 @@ public class ConditionTests
         Assert.Throws<ArgumentException>(() => Set(new Fixed(Truth.Name, Xbox, ConditionValue.Of(true)), new Fixed(Truth.Name, Xbox, ConditionValue.Of(false))));
 
     [Fact]
-    public void Library_EveryDeclaredPredicate_IsNoPredicateForNow() =>
-        Assert.All(Predicates.All, predicate => Assert.Equal(Unavailable.NoPredicate, PredicateSet.Library.Evaluate(predicate.Name, Context(Field(0, 4))).Reason));
+    public void Library_OnAPlatformWithNoImplementations_IsNoPredicate() =>
+        Assert.All(Predicates.All, predicate => Assert.Equal(Unavailable.NoPredicate, PredicateSet.Library.Evaluate(predicate.Name, Context(Field(0, 4)) with { Platform = Elsewhere }).Reason));
 
     [Fact]
     public void IsAnyOf_AnUnavailableValue_IsUndecided() =>

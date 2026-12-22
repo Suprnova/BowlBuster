@@ -48,22 +48,13 @@ public sealed record FieldContext(Landing Landing, LandingField Field, FieldTarg
     /// <summary>
     /// The field's bytes before the landing, from its load's capture or the disc.
     /// </summary>
-    public FieldBytes Original => field ??= ReadOriginal();
+    public FieldBytes Original => field ??= FieldBytes.Read(Landing.Memory, Field.Address, Field.Size);
 
     /// <summary>
     /// The field's bytes after the landing: the written bytes, and the original bytes where nothing was written. A whole
     /// write's are always known; a partial one's need the original bytes.
     /// </summary>
     public FieldBytes Value => field ??= Apply();
-
-    private FieldBytes ReadOriginal()
-    {
-        for (uint at = 0; at < Field.Size; at++)
-            if (Landing.Memory.IsVolatile(Field.Address + at)) return FieldBytes.Missing(Unavailable.VolatileOriginal);
-
-        byte[] bytes = new byte[Field.Size];
-        return Landing.Memory.Read(Field.Address, bytes) is { } source ? new FieldBytes(bytes, null) { Source = source } : FieldBytes.Missing(Unavailable.NoOriginalBytes);
-    }
 
     private FieldBytes Apply()
     {
@@ -96,4 +87,13 @@ public sealed record FieldBytes(IReadOnlyList<byte>? Bytes, Unavailable? Reason)
     /// <param name="reason">Why.</param>
     /// <returns>The bytes.</returns>
     public static FieldBytes Missing(Unavailable reason) => new(null, reason);
+
+    internal static FieldBytes Read(LandingMemory memory, uint address, uint size)
+    {
+        for (uint at = 0; at < size; at++)
+            if (memory.IsVolatile(address + at)) return Missing(Unavailable.VolatileOriginal);
+
+        byte[] bytes = new byte[size];
+        return memory.Read(address, bytes) is { } source ? new FieldBytes(bytes, null) { Source = source } : Missing(Unavailable.NoOriginalBytes);
+    }
 }

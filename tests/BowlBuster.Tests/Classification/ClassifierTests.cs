@@ -354,7 +354,7 @@ public class ClassifierTests
 
     [Fact]
     public void Classify_TheRenderPathsPredicateNotImplemented_IsNoPredicate() =>
-        Assert.Equal(new UnknownResult("no-predicate", new PredicateKey(BucketAdd, Platform.Platform)), Render(Catalog([RenderRule])).Unknown);
+        Assert.Equal(new UnknownResult("no-predicate", new PredicateKey(BucketAdd, Platform.Platform)), Render(Catalog([RenderRule]), new PredicateSet([])).Unknown);
 
     [Fact]
     public void Classify_TheRenderPathWithNoRule_IsNoRuleForTheRegion() =>
