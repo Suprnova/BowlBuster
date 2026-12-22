@@ -7,6 +7,7 @@ import platform
 import re
 import subprocess
 import tomllib
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -92,25 +93,40 @@ def parse_banner(text: str) -> dict[str, str]:
     return found
 
 
+def _file_state(path: Path) -> tuple[Path, int, int]:
+    """What tells one version of a file from the next without reading it: its path, size and time of change."""
+    stat = path.stat()
+    return path, stat.st_size, stat.st_mtime_ns
+
+
+@cache
+def _sha256_of(path: Path, _size: int, _modified: int) -> str:
+    return file_sha256(path)
+
+
+@cache
+def _banner_of(exe: Path, _size: int, _modified: int) -> dict[str, str]:
+    return parse_banner(subprocess.run([str(exe), "-version"], capture_output=True, text=True, timeout=30).stderr)
+
+
 def describe(exe: Path | None, config_path: Path, gdb_version: str) -> dict[str, Any]:
     """What a manifest records of the emulator, its configuration, the disc and the host.
 
     Without the emulator's executable, which a recording that attaches to a running one may not have, its version
-    and hash are left out.
+    and hash are left out. The emulator and the disc are read once for each version of their files, since a queue
+    describes both at every restart.
     """
     config = load_config(config_path)
     files = config.get("sys", {}).get("files", {})
-    banner = subprocess.run([str(exe), "-version"], capture_output=True, text=True, timeout=30).stderr if exe else ""
     disc, storage = Path(files.get("dvd_path", "")), Path(files.get("hdd_path", ""))
     return {
         "emulator": {
             "name": "xemu",
-            **parse_banner(banner),
-            **({"executable_sha256": file_sha256(exe)} if exe else {}),
+            **({**_banner_of(*_file_state(exe)), "executable_sha256": _sha256_of(*_file_state(exe))} if exe else {}),
             "config_sha256": file_sha256(config_path),
             "controller": config.get("input", {}).get("bindings", {}).get("port1"),
         },
-        "disc": {"image": disc.name, "image_sha256": file_sha256(disc)} if disc.is_file() else {},
+        "disc": {"image": disc.name, "image_sha256": _sha256_of(*_file_state(disc))} if disc.is_file() else {},
         "storage": {"image": storage.name, "bytes": storage.stat().st_size} if storage.is_file() else {},
         "gdb": gdb_version,
         "host": platform.platform(),

@@ -1,6 +1,11 @@
+import subprocess
 from pathlib import Path
+from typing import Any
 
-from bowlharness.backends.xemu import launch_command, load_config, parse_banner, preconditions
+import pytest
+
+from bowlharness.backends import xemu
+from bowlharness.backends.xemu import describe, launch_command, load_config, parse_banner, preconditions
 
 BOUND = {"input": {"bindings": {"port1": "0300fa67"}}}
 
@@ -49,3 +54,57 @@ def test_a_running_xemu_fails_naming_the_storage_image() -> None:
     config = {**BOUND, "sys": {"files": {"hdd_path": "D:/Games/xemu/inst3/xbox_hdd.qcow2"}}}
 
     assert preconditions(config, ["4242"])[0].endswith("holds the storage image xbox_hdd.qcow2")
+
+
+@pytest.fixture
+def reads(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """The files hashed, by name, and ``-version`` for each time the emulator is asked for its version."""
+    done: list[str] = []
+    file_sha256 = xemu.file_sha256
+
+    def hashed(path: Path) -> str:
+        done.append(path.name)
+        return file_sha256(path)
+
+    def run(command: list[str], **_: Any) -> subprocess.CompletedProcess[str]:
+        done.append(command[1])
+        return subprocess.CompletedProcess(command, 0, "", "xemu_version: 0.8.139\n")
+
+    monkeypatch.setattr(xemu, "file_sha256", hashed)
+    monkeypatch.setattr(xemu.subprocess, "run", run)
+    return done
+
+
+def setup_files(folder: Path) -> tuple[Path, Path, Path]:
+    """An emulator, a disc and a configuration that names the disc."""
+    exe, disc, config = folder / "xemu.exe", folder / "disc.iso", folder / "xemu.toml"
+    exe.write_bytes(b"emulator")
+    disc.write_bytes(b"disc")
+    config.write_text(f"[sys.files]\ndvd_path = '{disc}'\nhdd_path = 'own.qcow2'\n", encoding="utf-8")
+    return exe, disc, config
+
+
+def test_describing_another_configuration_reads_the_emulator_and_the_disc_once(
+    tmp_path: Path, reads: list[str]
+) -> None:
+    exe, _, config = setup_files(tmp_path)
+    first = describe(exe, config, "gdb")
+    config.write_text(config.read_text(encoding="utf-8").replace("own", "save"), encoding="utf-8")
+
+    second = describe(exe, config, "gdb")
+
+    assert sorted(reads) == ["-version", "disc.iso", "xemu.exe", "xemu.toml", "xemu.toml"]
+    assert second["disc"] == first["disc"]
+    assert second["emulator"]["version"] == "0.8.139"
+    assert second["emulator"]["config_sha256"] != first["emulator"]["config_sha256"]
+
+
+def test_a_changed_disc_is_hashed_again(tmp_path: Path, reads: list[str]) -> None:
+    exe, disc, config = setup_files(tmp_path)
+    first = describe(exe, config, "gdb")
+    disc.write_bytes(b"another disc")
+
+    second = describe(exe, config, "gdb")
+
+    assert reads.count("disc.iso") == 2
+    assert second["disc"]["image_sha256"] != first["disc"]["image_sha256"]
