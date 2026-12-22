@@ -126,6 +126,31 @@ public class LiveObjectPredicateTests
         Assert.Equal(expected, Value("entity.casts-shadow", Context(Platforms, [(0x18, flags << 16)])));
 
     [Theory]
+    [InlineData(0x100u, "true")]
+    [InlineData(0xFE00u, "false")]
+    public void EntityMoves_IsTheFirstPhysicsFlag(uint flags, string expected) =>
+        Assert.Equal(expected, Value("entity.moves", Context(Platforms, [(0x1C, flags)])));
+
+    [Theory]
+    [InlineData(0u, "false")]
+    [InlineData(Pointer, "true")]
+    public void HasDriver_IsWhetherThePointerIsSet(uint driver, string expected) =>
+        Assert.Equal(expected, Value("entity.has-driver", Context(Platforms, [(0xC0, driver)])));
+
+    [Theory]
+    [InlineData(0u, "false")]
+    [InlineData(Pointer, "true")]
+    public void HasModel_IsWhetherThePointerIsSet(uint model, string expected) =>
+        Assert.Equal(expected, Value("entity.has-model", Context(Platforms, [(0x2C, model)])));
+
+    [Theory]
+    [InlineData(1u, "false")]
+    [InlineData(2u, "false")]
+    [InlineData(4u, "true")]
+    public void BoundIsBox_IsTheOrientedBoxAlone(uint type, string expected) =>
+        Assert.Equal(expected, Value("bound.is-box", Context(Platforms, [(0x8C, type)])));
+
+    [Theory]
     [InlineData(0u, "slides")]
     [InlineData(1u, "rotates")]
     [InlineData(2u, "rotates")]

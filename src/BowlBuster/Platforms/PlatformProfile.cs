@@ -29,6 +29,11 @@ public sealed record PlatformProfile(
     ExecutableImage Image,
     MemoryMap Memory)
 {
+    /// <summary>
+    /// The objects every reset finds by name, one name per number from 1.
+    /// </summary>
+    public required NumberedNames ResetNames { get; init; }
+
     private const uint ScaleWord = 0x40833333;
 
     /// <summary>
@@ -108,5 +113,8 @@ public sealed record PlatformProfile(
             new(0x80000000, 0x84000000, MemoryAccess.Varies),
             new(0xC0000000, 0xE0000000, MemoryAccess.Varies),
             new(0xF0000000, 0xFFC00000, MemoryAccess.Writable),
-        ]));
+        ]))
+    {
+        ResetNames = new("ENEMY_MANLINESS_POINT{0:D2}", 100),
+    };
 }

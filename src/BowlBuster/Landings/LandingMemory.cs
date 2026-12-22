@@ -1,3 +1,5 @@
+using BowlBuster.Recordings;
+
 namespace BowlBuster.Landings;
 
 /// <summary>
@@ -98,6 +100,19 @@ public sealed class LandingMemory
     /// <param name="address">The address.</param>
     /// <returns><see langword="true"/> when a live block holds it and rebuilds it every frame.</returns>
     public bool IsVolatile(uint address) => BlockAt(address) is { } block && reader.IsVolatile(block, address - block.Address);
+
+    /// <summary>
+    /// The capture of a load, which holds its blocks where its recorded run had them.
+    /// </summary>
+    internal ILoadCapture? CaptureOf(int position) => loads[position].Capture;
+
+    /// <summary>
+    /// Finds the latest live block a load allocated at a site.
+    /// </summary>
+    internal AllocRequest? RequestAt(uint caller, int position) => live
+        .Where(block => block.Position == position && block.Request.Caller == caller)
+        .Select(static block => block.Request)
+        .LastOrDefault();
 
     /// <summary>
     /// Whether the archives on disc are there to find assets in.

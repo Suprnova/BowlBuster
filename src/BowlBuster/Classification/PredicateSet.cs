@@ -79,6 +79,14 @@ public sealed class PredicateSet
         new CastsShadow(PlatformProfile.XboxNtscU),
         new MechMotion(PlatformProfile.XboxNtscU),
         new DriveUpdate(PlatformProfile.XboxNtscU),
+        new EntityUpdate(PlatformProfile.XboxNtscU),
+        new EntityMoves(PlatformProfile.XboxNtscU),
+        new HasDriver(PlatformProfile.XboxNtscU),
+        new HasModel(PlatformProfile.XboxNtscU),
+        new BoundIsBox(PlatformProfile.XboxNtscU),
+        new FoundByName(PlatformProfile.XboxNtscU),
+        new RingControlled(PlatformProfile.XboxNtscU),
+        new ObjectEvents(PlatformProfile.XboxNtscU),
     ]);
 
     /// <summary>

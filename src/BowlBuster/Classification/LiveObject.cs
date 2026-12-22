@@ -57,6 +57,19 @@ internal sealed class LiveObject(FieldContext context)
     public bool Writes(string field) => Written(FieldNamed(field)).Any(static landed => landed is not null);
 
     /// <summary>
+    /// Whether the game calls the object's update function every frame.
+    /// </summary>
+    public bool IsUpdated(PlatformProfile profile)
+    {
+        PlacedBlock block = context.Field.Region.Block!.Value;
+        if (SceneObjects.Of(context.Landing.Memory, block.Position, profile)?.Updated is { } updated)
+            return updated.Contains(block.Request.Address + (context.Field.Address - name.OffsetInObject - block.Address));
+
+        Missing ??= Unavailable.NoOriginalBytes;
+        return false;
+    }
+
+    /// <summary>
     /// Reads a byte of what a pointer field points at, before the landing.
     /// </summary>
     public byte ByteAt(string pointer, uint offset)

@@ -54,6 +54,11 @@ public sealed record SceneStructures(
     public const string GroupItems = "items";
 
     /// <summary>
+    /// The name of the array that lists the SIMPs the game updates every frame.
+    /// </summary>
+    public const string SimpUpdates = "simp updates";
+
+    /// <summary>
     /// The Xbox structures.
     /// </summary>
     public static SceneStructures Xbox { get; } = new(
@@ -75,6 +80,8 @@ public sealed record SceneStructures(
             new("pendingPortal", 0x68, 4, Address),
             new("baseCount", 0x6C, 4, U32),
             new("bases", 0x70, 4, Address),
+            new("updateCount", 0x74, 4, U32),
+            new("updates", 0x78, 4, Address),
             new("allocatedBaseCount", 0x118, 4, U32),
             new("typeArrays", 0x2B0, 31 * 4, Address),
             new("allocatedBases", 0x34C, 4, Address),
@@ -88,6 +95,8 @@ public sealed record SceneStructures(
             new(0x18BE66, "npcs"),
             new(0x18BE94, "act_ents"),
             new(0x184B90, "pointer list"),
+            new(0x74156, "updates"),
+            new(0x99932, SimpUpdates),
         ],
         0x176466,
         0x11,

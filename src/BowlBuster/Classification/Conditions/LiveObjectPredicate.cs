@@ -15,6 +15,11 @@ internal abstract class LiveObjectPredicate(PlatformProfile profile, string name
     /// <inheritdoc/>
     public string Platform => profile.Platform;
 
+    /// <summary>
+    /// The platform.
+    /// </summary>
+    protected PlatformProfile Profile => profile;
+
     /// <inheritdoc/>
     public ConditionValue Evaluate(ConditionContext context)
     {
