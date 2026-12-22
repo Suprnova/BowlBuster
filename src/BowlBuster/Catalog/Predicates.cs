@@ -46,5 +46,7 @@ public static class Predicates
         new("persistence.width", CountValues.Instance),
         new("stream.downstream", new NamedValues(["task-boxes", "race-timers", "both", "other", "none"])),
         new("value-names-object", FlagValues.Instance),
+        new("asset.is-saved", FlagValues.Instance),
+        new("condition.reads-object", FlagValues.Instance),
     ];
 }

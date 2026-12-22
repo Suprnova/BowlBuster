@@ -22,7 +22,7 @@ internal abstract class LiveObjectPredicate(PlatformProfile profile, string name
     protected PlatformProfile Profile => profile;
 
     /// <inheritdoc/>
-    public ConditionValue Evaluate(ConditionContext context)
+    public virtual ConditionValue Evaluate(ConditionContext context)
     {
         if (context is not FieldContext { Field.Name: LiveObjectName held } field)
             throw new ArgumentException($"'{name}' is a condition on a live object, and the context has none.", nameof(context));

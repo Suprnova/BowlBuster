@@ -53,6 +53,7 @@ internal sealed class SceneObjects
     private readonly Lazy<IReadOnlySet<uint>?> rings;
     private readonly Lazy<IReadOnlyDictionary<uint, EventSource>?> events;
     private readonly Lazy<IReadOnlyDictionary<uint, MenuRole>?> roles;
+    private readonly Lazy<IReadOnlyList<(uint Id, uint Address)>?> objects;
 
     private SceneObjects(PlatformProfile profile, ILoadCapture capture, uint scene, AllocRequest? simpUpdates)
     {
@@ -64,6 +65,7 @@ internal sealed class SceneObjects
         rings = new(() => Complete(ReadRings));
         events = new(() => Complete(ReadEvents));
         roles = new(() => Complete(ReadRoles));
+        objects = new(() => Complete(IReadOnlyList<(uint, uint)> () => [.. Objects().Select(live => (Word(live + IdOffset), live))]));
     }
 
     /// <summary>
@@ -107,6 +109,35 @@ internal sealed class SceneObjects
     /// The role of every object that has one in the pause menu, by ID.
     /// </summary>
     public IReadOnlyDictionary<uint, MenuRole>? Roles => roles.Value;
+
+    /// <summary>
+    /// Finds an object by ID.
+    /// </summary>
+    /// <returns>The object's recorded address, or <see langword="null"/> when the scene has none or its capture can't say.</returns>
+    public uint? AddressOf(uint id) => objects.Value?.Where(live => live.Id == id).Select(static live => (uint?)live.Address).FirstOrDefault();
+
+    /// <summary>
+    /// Reads a word of an object.
+    /// </summary>
+    /// <returns>The word, or <see langword="null"/> when the scene has no such object or its capture doesn't hold it.</returns>
+    public uint? WordOf(uint id, uint offset)
+    {
+        Span<byte> bytes = stackalloc byte[sizeof(uint)];
+        return AddressOf(id) is { } live && capture.TryRead(live + offset, bytes) ? BinaryPrimitives.ReadUInt32LittleEndian(bytes) : null;
+    }
+
+    /// <summary>
+    /// The types of the objects the scene saves after an object: the persistent ones after it in the base array whose types
+    /// save anything, or may.
+    /// </summary>
+    /// <returns>The types, or <see langword="null"/> when the scene has no such object or its capture can't say.</returns>
+    public IReadOnlySet<byte>? SavedAfter(uint id) => AddressOf(id) is null ? null : Complete(() => objects.Value!
+        .SkipWhile(live => live.Id != id)
+        .Skip(1)
+        .Where(live => ((LiveBaseBits)Byte(live.Address + FlagsOffset)).HasFlag(LiveBaseBits.Persistent))
+        .Select(live => Byte(live.Address + TypeOffset))
+        .Where(type => profile.Live.Find(type)?.SavedBits is not 0)
+        .ToHashSet());
 
     /// <summary>
     /// Reads a load's scene.
