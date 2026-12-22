@@ -50,6 +50,23 @@ public class FileCaptureSourceTests
     }
 
     [Fact]
+    public void TryRead_ReadsTheFileOnFirstUseAndKeepsItsBytes()
+    {
+        using SyntheticRecording recording = SyntheticRecording.CopyOfCommitted();
+        string heap = recording.FileOf("captures", Cutoff, "heap0.bin");
+        ILoadCapture capture = new FileCaptureSource(recording.Path).Find(SyntheticRecording.RunId, Cutoff)!;
+        byte[] first = new byte[1];
+        byte[] second = new byte[1];
+
+        File.WriteAllBytes(heap, [0xA5]);
+        capture.TryRead(HeapBase, first);
+        File.WriteAllBytes(heap, [0x5A]);
+        capture.TryRead(HeapBase, second);
+
+        Assert.Equal((0xA5, 0xA5), (first[0], second[0]));
+    }
+
+    [Fact]
     public void Find_CaptureWithoutItsMarker_ReturnsNull()
     {
         using SyntheticRecording recording = SyntheticRecording.CopyOfCommitted();
