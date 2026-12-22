@@ -1,5 +1,6 @@
 using BowlBuster.Landings;
 using BowlBuster.Platforms;
+using BowlBuster.Recordings;
 
 namespace BowlBuster.Classification;
 
@@ -27,8 +28,8 @@ internal sealed class PlaceText(PlatformProfile profile)
     {
         LiveObjectName live => WithType(live.Asset?.Name, live.Type.Name, live.Element, live.Id),
         LayerAssetName asset => WithType(asset.Asset.Name, asset.Asset.Class.Name, null, asset.Asset.Id),
-        LayerPaddingName padding => $"padding between {padding.Before.Name} and {padding.After.Name}, {Archive(padding.Layer.Archive)} layer {padding.Layer.Layer}",
-        LayerSlackName slack => $"padding after {slack.Last.Name}, {Archive(slack.Layer.Archive)} layer {slack.Layer.Layer}",
+        LayerPaddingName padding => $"padding between {padding.Before.Name} and {padding.After.Name}, {Layer(padding.Layer)}",
+        LayerSlackName slack => $"padding after {slack.Last.Name}, {Layer(slack.Layer)}",
         AssetDirectoryName directory => $"{directory.Asset.Name}'s record in {Archive(directory.Archive)}'s asset directory",
         LookupEntryName lookup => $"lookup slot {lookup.Slot}",
         PointerEntryName { Owner: LiveObjectName owner } entry => $"entry {entry.Entry} of {Object(owner.Asset?.Name, owner.Type.Name, owner.Element)}'s {entry.Array}",
@@ -66,7 +67,9 @@ internal sealed class PlaceText(PlatformProfile profile)
 
     private string Pool(ModelPoolShape shape) => $"model pool {profile.Pools.Shapes.Index().First(pool => pool.Item == shape).Index}";
 
-    private static string Allocated(uint caller) => $"a block allocated from 0x{caller:X}";
+    public static string Layer(LayerId layer) => $"{Archive(layer.Archive)} layer {layer.Layer}";
+
+    public static string Allocated(uint caller) => $"a block allocated from 0x{caller:X}";
 
     private static string Archive(string archive) => archive.Replace('\\', '/');
 }

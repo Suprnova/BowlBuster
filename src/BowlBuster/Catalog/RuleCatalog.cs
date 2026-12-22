@@ -28,7 +28,7 @@ public sealed class RuleCatalog
     /// The unknown reasons the classifier gives on its own, which the vocabulary must declare.
     /// </summary>
     public static IReadOnlyList<string> ClassifierReasons { get; } =
-        ["no-rule", "partial-write", "suspected-crash", "no-original-bytes", "volatile-original", "no-predicate", "unknown-region", "unnamed-field"];
+        ["no-rule", "partial-write", RuleReader.SuspectedCrash, "no-original-bytes", "volatile-original", "no-predicate", "unknown-region", "unnamed-field"];
 
     /// <summary>
     /// The effect kinds, unknown reasons and names the catalog uses.

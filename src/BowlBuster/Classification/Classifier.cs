@@ -188,7 +188,7 @@ public sealed partial class Classifier
 
             if (crash is not null && outcome.Status is not OutcomeStatus.Observed)
             {
-                unknown ??= new UnknownResult("suspected-crash", key, crash);
+                unknown ??= new UnknownResult(RuleReader.SuspectedCrash, key, crash);
                 crash = null;
             }
 

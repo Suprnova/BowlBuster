@@ -8,7 +8,7 @@ namespace BowlBuster.Landings;
 /// </summary>
 internal sealed class LookupTableNamer : IBlockNamer
 {
-    private const uint SlotSize = 8;
+    public const uint SlotSize = 8;
 
     public RegionName? Name(PlacedBlock block, uint offset, NamingContext context)
     {

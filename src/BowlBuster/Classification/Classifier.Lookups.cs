@@ -6,7 +6,7 @@ namespace BowlBuster.Classification;
 
 public sealed partial class Classifier
 {
-    private const uint SlotSize = 8;
+    private const uint SlotSize = LookupTableNamer.SlotSize;
 
     private static readonly FieldKey LookupEntry = new("lookup", "lookup", CatalogNames.Entry);
 
