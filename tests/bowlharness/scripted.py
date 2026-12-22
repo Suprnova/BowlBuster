@@ -183,8 +183,12 @@ class ScriptedGame:
         words = (profile.site, 0, size, 0x40, 0, 0, asked_by)
         self._step(self._profile.points.alloc.returns[-1], words, eax=address, memory=memory)
 
-    def grow(self, heap: int, size: int, **registers: int) -> None:
-        self._step(self._profile.points.grow.entry[0], (0x1100, heap, size), registers=registers)
+    def grow(self, heap: int, size: int, *, cursor: int | None = None, **registers: int) -> None:
+        """A grow entering with the heap's cursor at ``cursor``, or where it was."""
+        layout = self._profile.heap
+        moved = layout.descriptors + heap * layout.stride + layout.states_offset + layout.cursor_offset
+        memory = {} if cursor is None else {moved: struct.pack("<I", cursor)}
+        self._step(self._profile.points.grow.entry[0], (0x1100, heap, size), registers=registers, memory=memory)
 
     def push(self, heap: int, depth: int) -> None:
         self._step(self._profile.points.push.returns[0], (0x1200, heap), eax=depth)

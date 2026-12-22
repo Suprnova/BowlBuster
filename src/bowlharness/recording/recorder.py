@@ -98,11 +98,16 @@ class DuplicateFilter:
 
     def __init__(self, exempt: frozenset[int]) -> None:
         self._exempt = exempt
-        self._last: tuple[int, tuple[tuple[str, int], ...], tuple[int, ...]] | None = None
+        self._last: tuple[int, tuple[tuple[str, int], ...], tuple[int, ...], bytes] | None = None
 
-    def discards(self, hit: Hit) -> bool:
-        """Whether this stop repeats the previous one; either way it becomes the previous one."""
-        key = (hit.pc, tuple(hit.registers.items()), hit.words)
+    def discards(self, hit: Hit, memory: bytes = b"") -> bool:
+        """Whether this stop repeats the previous one; either way it becomes the previous one.
+
+        Args:
+            hit: The stop.
+            memory: What each genuine hit of the point changes, for a point whose registers and stack can repeat.
+        """
+        key = (hit.pc, tuple(hit.registers.items()), hit.words, memory)
         repeated = key == self._last and hit.pc not in self._exempt
         self._last = key
         return repeated
@@ -235,8 +240,15 @@ class Recorder:
         self._manifest.write(self._manifest_path)
         return capture_id
 
-    def _arm(self, point: Point, handler: Callable[[Hit], None], *, at_return: bool = False) -> list[Handle]:
-        guarded = self._guard(point, handler, dedupe=True)
+    def _arm(
+        self,
+        point: Point,
+        handler: Callable[[Hit], None],
+        *,
+        at_return: bool = False,
+        changed: Callable[[Hit], bytes] | None = None,
+    ) -> list[Handle]:
+        guarded = self._guard(point, handler, dedupe=True, changed=changed)
         addresses = point.returns if at_return or not point.entry else point.entry
         handles = [self._target.set_breakpoint(address, guarded) for address in addresses]
         self._handles.update(handles)
@@ -264,13 +276,20 @@ class Recorder:
         for handle in list(self._handles):
             self._clear(handle)
 
-    def _guard(self, point: Point, handler: Callable[[Hit], None], *, dedupe: bool) -> Callable[[Stop], None]:
+    def _guard(
+        self,
+        point: Point,
+        handler: Callable[[Hit], None],
+        *,
+        dedupe: bool,
+        changed: Callable[[Hit], bytes] | None = None,
+    ) -> Callable[[Stop], None]:
         def stop(stop: Stop) -> None:
             try:
                 registers = self._target.registers()
                 data = self._target.read(registers["esp"], 4 * (1 + point.args))
                 hit = Hit(stop.pc, stop.address, registers, struct.unpack(f"<{1 + point.args}I", data))
-                if dedupe and self._duplicates.discards(hit):
+                if dedupe and self._duplicates.discards(hit, changed(hit) if changed else b""):
                     self._manifest.duplicates_discarded += 1
                 else:
                     handler(hit)
@@ -572,13 +591,13 @@ class Recorder:
         points = self._profile.points
         for point, handler in (
             (points.alloc, self._alloc),
-            (points.grow, self._grow),
             (points.push, self._push),
             (points.pop, self._pop),
             (points.model, self._model),
             (points.pool_free, self._pool_free),
         ):
             self._heap_handles += self._arm(point, handler)
+        self._heap_handles += self._arm(points.grow, self._grow, changed=self._heap_descriptor)
         self._heap_handles += self._arm(points.pop, self._pop_return, at_return=True)
 
     def _alloc(self, hit: Hit) -> None:
@@ -601,6 +620,10 @@ class Recorder:
 
     def _grow(self, hit: Hit) -> None:
         self._emit("grow", heap=hit.arg(0), size=hit.arg(1))
+
+    def _heap_descriptor(self, hit: Hit) -> bytes:
+        heap = self._profile.heap
+        return self._target.read(heap.descriptors + hit.arg(0) * heap.stride, heap.stride)
 
     def _push(self, hit: Hit) -> None:
         self._emit("push", heap=hit.arg(0))

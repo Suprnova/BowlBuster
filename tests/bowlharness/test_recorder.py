@@ -245,6 +245,17 @@ def test_a_stop_that_differs_only_in_a_register_no_handler_reads_is_kept(tmp_pat
     assert (manifest["duplicates_discarded"], names(events).count("grow")) == (0, 2)
 
 
+def test_an_identical_grow_that_finds_the_cursor_moved_is_kept(tmp_path: Path) -> None:
+    game = ScriptedGame()
+    game.scene_init("ORIG", 2)
+    game.grow(0, 0x28, cursor=0x853F50)
+    game.grow(0, 0x28, cursor=0x853F78)
+
+    events, manifest, _ = record(game, tmp_path)
+
+    assert (manifest["duplicates_discarded"], names(events).count("grow")) == (0, 2)
+
+
 def test_a_repeated_stop_is_kept_at_an_exempt_address() -> None:
     hit = Hit(0x54380, None, {"esp": 1, "eax": 2}, (3,))
     duplicates = DuplicateFilter(frozenset({0x54380}))
