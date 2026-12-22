@@ -35,7 +35,7 @@ public static class Predicates
         new("entity.has-driver", FlagValues.Instance),
         new("entity.has-model", FlagValues.Instance),
         new("bound.is-box", FlagValues.Instance),
-        new("entry.was-set", FlagValues.Instance),
+        new("field.was-set", FlagValues.Instance),
         new("walk.skips-object", FlagValues.Instance),
         new("model.is-free", FlagValues.Instance),
         new("model.visibility", new NamedValues(["drawn", "undrawn", "appears", "disappears"])),

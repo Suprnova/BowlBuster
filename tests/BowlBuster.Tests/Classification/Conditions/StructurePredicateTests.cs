@@ -121,16 +121,16 @@ public class StructurePredicateTests
     [Theory]
     [InlineData(0u, "false")]
     [InlineData(0x700000u, "true")]
-    public void EntryWasSet_IsWhetherItHeldAPointer(uint original, string expected)
+    public void FieldWasSet_IsWhetherItHeldAnythingBut0(uint original, string expected)
     {
         Word(0, original);
 
-        Assert.Equal(expected, Evaluate("entry.was-set", new PointerEntryName("act_ents", 0, null), 0, 0x40, (0, Float)).Value);
+        Assert.Equal(expected, Evaluate("field.was-set", new PointerEntryName("act_ents", 0, null), 0, 0x40, (0, Float)).Value);
     }
 
     [Fact]
-    public void EntryWasSet_BytesNothingHolds_HasNoOriginalBytes() =>
-        Assert.Equal(Unavailable.NoOriginalBytes, Evaluate("entry.was-set", new PointerEntryName("act_ents", 0, null), 0, 0x40).Reason);
+    public void FieldWasSet_BytesNothingHolds_HasNoOriginalBytes() =>
+        Assert.Equal(Unavailable.NoOriginalBytes, Evaluate("field.was-set", new PointerEntryName("act_ents", 0, null), 0, 0x40).Reason);
 
     [Theory]
     [InlineData("model.visibility")]

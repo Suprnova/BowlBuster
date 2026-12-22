@@ -61,7 +61,7 @@
         "source": "capture"
       },
       "conditions": {
-        "entry.was-set": "true",
+        "field.was-set": "true",
         "written": "zero"
       },
       "hypotheses": [],
@@ -115,7 +115,7 @@
         "source": "capture"
       },
       "conditions": {
-        "entry.was-set": "true"
+        "field.was-set": "true"
       },
       "hypotheses": [],
       "affected": []
@@ -168,7 +168,7 @@
         "source": "capture"
       },
       "conditions": {
-        "entry.was-set": "true"
+        "field.was-set": "true"
       },
       "hypotheses": [],
       "affected": []
@@ -221,7 +221,7 @@
         "source": "capture"
       },
       "conditions": {
-        "entry.was-set": "true"
+        "field.was-set": "true"
       },
       "hypotheses": [],
       "affected": []

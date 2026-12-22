@@ -11,7 +11,7 @@ rules:
     fields: [entry]
     outcomes:
       - id: unused
-        when: { entry.was-set: false }
+        when: { field.was-set: false }
         effects: [{ kind: none }]
         report: "{block} was empty, so nothing reads it"
         status: modelled

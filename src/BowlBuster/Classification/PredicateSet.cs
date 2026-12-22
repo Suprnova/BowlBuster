@@ -95,7 +95,7 @@ public sealed class PredicateSet
         new RingControlled(PlatformProfile.XboxNtscU),
         new ObjectEvents(PlatformProfile.XboxNtscU),
         new RoleInMenu(PlatformProfile.XboxNtscU),
-        new EntryWasSet(PlatformProfile.XboxNtscU),
+        new FieldWasSet(PlatformProfile.XboxNtscU),
         new WalkSkipsObject(PlatformProfile.XboxNtscU),
         new ModelIsFree(PlatformProfile.XboxNtscU),
         new ModelVisibility(PlatformProfile.XboxNtscU),

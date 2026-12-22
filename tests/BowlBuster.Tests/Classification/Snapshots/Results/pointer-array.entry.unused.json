@@ -106,7 +106,7 @@
         "source": "capture"
       },
       "conditions": {
-        "entry.was-set": "false"
+        "field.was-set": "false"
       },
       "hypotheses": [],
       "affected": []

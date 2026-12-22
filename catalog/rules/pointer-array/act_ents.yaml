@@ -11,7 +11,7 @@ rules:
     fields: [entry]
     outcomes:
       - id: drawn
-        when: { entry.was-set: true }
+        when: { field.was-set: true }
         unknown: suspected-crash
         suspect: { from: play, by: play }
         report: "suspected crash on the next frame, when the game goes through what to draw"

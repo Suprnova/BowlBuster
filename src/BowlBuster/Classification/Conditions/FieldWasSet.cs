@@ -3,17 +3,13 @@ using BowlBuster.Platforms;
 namespace BowlBuster.Classification.Conditions;
 
 /// <summary>
-/// <c>entry.was-set</c>: whether a pointer array's entry held a pointer before the landing.
+/// <c>field.was-set</c>: whether the field held anything but 0 before the landing.
 /// </summary>
-/// <remarks>
-/// The scene's entity arrays are allocated for the most entities a scene can have (<c>0x18BE05</c>-<c>0x18BE94</c>), and the
-/// entries past those it has stay null.
-/// </remarks>
 /// <param name="profile">The platform.</param>
-internal sealed class EntryWasSet(PlatformProfile profile) : IPredicate
+internal sealed class FieldWasSet(PlatformProfile profile) : IPredicate
 {
     /// <inheritdoc/>
-    public string Name => "entry.was-set";
+    public string Name => "field.was-set";
 
     /// <inheritdoc/>
     public string Platform => profile.Platform;
