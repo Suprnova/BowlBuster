@@ -6,6 +6,7 @@ import os
 import platform
 import re
 import subprocess
+import time
 import tomllib
 from functools import cache
 from pathlib import Path
@@ -155,6 +156,21 @@ def launch(exe: Path, config_path: Path, port: int, log: Path) -> subprocess.Pop
         )
 
 
-def stop(process: subprocess.Popen[bytes]) -> None:
-    """Closes the xemu that :func:`launch` started, and the ``cmd.exe`` around it."""
-    subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True, check=False)
+def stop(process: subprocess.Popen[bytes], timeout: float = 60.0) -> None:
+    """Closes the xemu that :func:`launch` started and the ``cmd.exe`` around it, and waits for both to exit.
+
+    xemu can outlive its ``cmd.exe`` by a moment, and holds its storage image until it is gone.
+
+    Raises:
+        TimeoutError: xemu is still running after ``timeout`` seconds.
+    """
+    deadline = time.monotonic() + timeout
+    killed = subprocess.run(
+        ["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True, text=True, check=False
+    ).stdout
+    process.wait(timeout=timeout)
+    closing = set(re.findall(r"\d+", killed))
+    while closing & set(running_xemu()):
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"xemu is still running {timeout:.0f} seconds after it was closed")
+        time.sleep(0.1)

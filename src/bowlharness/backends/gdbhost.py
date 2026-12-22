@@ -340,7 +340,6 @@ class _Xemu:
         with suppress(gdb.error):
             gdb.execute("disconnect", to_string=True)
         stop(self._process)
-        self._process.wait(timeout=60)
         self._process = None
 
     def reset(self) -> None:

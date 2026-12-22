@@ -1,4 +1,6 @@
+import subprocess
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
@@ -106,3 +108,37 @@ def test_an_emulator_attached_to_has_no_version_or_hash(tmp_path: Path) -> None:
     _, _, config = setup_files(tmp_path)
 
     assert describe(None, "", config, "gdb")["emulator"].keys() == {"name", "config_sha256", "controller"}
+
+
+@pytest.fixture
+def closing(monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:
+    """The xemu processes each look finds running, the last repeated, after 100 and its child 200 are killed."""
+    looks: list[list[str]] = []
+    killed = "SUCCESS: The process with PID 200 (child process of PID 100) has been terminated.\n"
+    monkeypatch.setattr(xemu.subprocess, "run", lambda *_, **__: subprocess.CompletedProcess([], 0, stdout=killed))
+    monkeypatch.setattr(xemu, "running_xemu", lambda: looks.pop(0) if len(looks) > 1 else looks[0])
+    monkeypatch.setattr(xemu.time, "sleep", lambda _: None)
+    return looks
+
+
+def test_stopping_xemu_waits_until_it_is_gone(closing: list[list[str]]) -> None:
+    closing.extend([["200"], ["200"], []])
+
+    xemu.stop(Mock(pid=100))
+
+    assert closing == [[]]
+
+
+def test_stopping_xemu_leaves_another_one_running(closing: list[list[str]]) -> None:
+    closing.append(["300"])
+
+    xemu.stop(Mock(pid=100))
+
+    assert closing == [["300"]]
+
+
+def test_an_xemu_that_never_exits_fails(closing: list[list[str]]) -> None:
+    closing.append(["200"])
+
+    with pytest.raises(TimeoutError, match="still running"):
+        xemu.stop(Mock(pid=100), timeout=0.01)
