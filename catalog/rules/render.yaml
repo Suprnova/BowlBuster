@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/rules.schema.json
+
+# What the render does with the model instance the stale pointer names, S, decided once per landing.
+
+region: render
+rules:
+  - id: render.bucket
+    covers: render.bucket-add
+    notes: "Runners' terms: a PBC; the term covers both the culled and the unculled case."
+    outcomes:
+      - id: returns
+        when: { render.bucket-add: returns }
+        effects: [{ kind: none }]
+        report: "the render returns at once: no render effect"
+        status: derived
+        evidence: ["exe xbox 0x183FF0: xModelBucket_Add returns unless (u16 at S+0x4C) & 0x401 == 1"]
+      - id: culled-faults
+        when: { render.bucket-add: culled-faults }
+        crash: view
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x183A50: sends S to the frustum cull when the byte at S+0x4E is non-zero"
+          - "exe xbox 0x1B58ED: once the box is in view, writes its bounding sphere to (u32 at S+0x10) + 0x2C, which can't be written"
+        report: "the game crashes as soon as the stale model comes into view"
+        explanation: >
+          The landing leaves a model the game no longer uses in the render list. The first time its box comes on
+          screen, the game writes through a broken pointer and crashes. Keeping it out of view avoids the crash.
+      - id: culled-writes
+        when: { render.bucket-add: culled-writes }
+        effects: [{ kind: memory-write, at: view }]
+        unknown: untraced-target
+        report: "once the box at S+0x64 is in view, the render writes its centre and radius into {target} every frame"
+        status: derived
+        evidence: ["exe xbox 0x1B58ED: once the box is in view, writes its bounding sphere to (u32 at S+0x10) + 0x2C"]
+      - id: unculled-faults
+        when: { render.bucket-add: unculled-faults }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash during play, on the first frame S is drawn"
+      - id: unculled-writes
+        when: { render.bucket-add: unculled-writes }
+        effects: [{ kind: memory-write, at: now }]
+        unknown: untraced-target
+        report: "the render writes a bounding sphere's centre and radius into {target} every frame S is drawn, in view or not"
+        status: derived
+        evidence: ["exe xbox 0x1B57E0: transforms the sphere at (u32 at S+0x10) + 0x1C by the matrix at (u32 at S+0x54) and stores it at + 0x2C"]
+      - id: unsettled
+        when: { render.bucket-add: unsettled }
+        unknown: untraced-target
+        report: "the render writes through a pointer into memory the game maps only at times: it crashes when the memory isn't mapped"
+      - id: above-heap
+        when: { render.bucket-add: above-heap }
+        effects: [{ kind: none }]
+        report: "S lies above this load's heap: the write falls on memory no live object uses"
+        status: modelled
+      - id: no-original-bytes
+        when: { render.bucket-add: no-original-bytes }
+        unknown: no-original-bytes
+        report: "unknown: nothing holds the bytes the render reads"
+      - id: volatile
+        when: { render.bucket-add: volatile }
+        unknown: volatile-original
+        report: "unknown: the game rebuilds the bytes the render reads every frame"
