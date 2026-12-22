@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# SIMPs. The game updates the few that can move or react every frame, and only draws the rest.
+
+region: live
+type: SIMP
+rules:
+  - id: live.simp.update
+    fields: [update]
+    outcomes:
+      - id: called
+        when: { entity.update: shared }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x8D58E: the update of the listed SIMPs calls the function with no null check"]
+    otherwise: inherit
+
+  - id: live.simp.render
+    fields: [render]
+    outcomes:
+      - id: called
+        when: { entity.update: shared }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame, in view or not"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x8D5C9: the render of the listed SIMPs calls the function with no null check"]
+    otherwise: inherit
+
+  - id: live.simp.destructible
+    fields: [destructible]
+    outcomes:
+      - id: read
+        when: { written: 4.1f, entity.update: shared }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame, when it's updated as something that can be destroyed"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x8D8C1: a SIMP's update passes any pointer that isn't null to 0x3AE80"
+          - "exe xbox 0x3AE88: which reads +0x20 of it"
+      - id: other
+        unknown: untraced-reader
+        report: "whether {object} can be destroyed changes: what that does isn't traced"

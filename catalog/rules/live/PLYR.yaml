@@ -15,3 +15,16 @@ rules:
         suspect: { from: play, by: reset }
         report: "suspected crash, at the latest when the scene resets the player"
         notes: "The reset calls [vtable+0x34] of an object of the player's type (0x702D8)."
+
+  - id: live.player.unfindable
+    fields: [lookup.unfindable]
+    notes: "Runners' terms: player disable. \"Hans disable\" is the same effect, seen as the out-of-bounds hand failing to grab."
+    outcomes:
+      - id: disabled
+        effects: [{ kind: lookup-drop, at: now }, { kind: player-disable, at: now }]
+        report: "triggers and events can't find the player: the out-of-bounds hands don't grab, and cutscenes don't play"
+        explanation: >
+          Whatever looks the player up by ID finds nothing. Only checks that don't look anything up still work, such as the
+          hand's own distance check.
+        status: derived
+        evidence: ["exe xbox 0x5CC80: the lookup by ID that links and triggers use returns null"]

@@ -28,3 +28,28 @@ rules:
         suspect: event
         report: "suspected crash at the next event {object} passes on to its items"
         notes: "The handler reads each item through the pointer with no null check (0x16EBF2); a Group with no items never does."
+
+  - id: live.task-icon-group-all.unfindable
+    object: TASK ICON GROUP ALL
+    fields: [lookup.unfindable]
+    outcomes:
+      - id: slots-kept
+        effects: [{ kind: lookup-drop, at: now }, { kind: menu-slots-kept, at: now }]
+        report: "the pause menu can't find {object}, so choosing another world no longer clears the task slots: every slot stays selectable"
+        explanation: >
+          Choosing a world first tells this group to hide every task icon, and the group's link clears which slots can be
+          selected. With the group gone the slots of the last world stay open, on every world.
+        status: derived
+        evidence: ["exe xbox 0x5CC80: the lookup by ID that links use returns null"]
+
+  - id: live.task-icon-group-all.flags
+    object: TASK ICON GROUP ALL
+    fields: [baseFlags]
+    outcomes:
+      - id: slots-kept
+        when: { flag.enabled: lost }
+        effects: [{ kind: enabled-changed, at: now }, { kind: menu-slots-kept, at: now }]
+        report: "{object} is switched off, so choosing another world no longer clears the task slots: every slot stays selectable"
+        status: derived
+        evidence: ["exe xbox 0x15E1A4: the event dispatch ignores a disabled object, and fires none of its links"]
+    otherwise: inherit

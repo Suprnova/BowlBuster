@@ -83,3 +83,248 @@ rules:
         unknown: suspected-crash
         suspect: view
         report: "suspected crash as soon as {object}'s shadow is drawn"
+
+  - id: live.entity.update
+    fields: [update]
+    outcomes:
+      - id: stopped
+        when: { written: zero, entity.update: [shared, own] }
+        effects: [{ kind: update-stopped, at: now }]
+        report: "{object} freezes: it stops moving and doing anything on its own"
+        status: derived
+        evidence: ["exe xbox 0x7093D: the scene update skips an object whose update function is null"]
+      - id: called
+        when: { entity.update: [shared, own] }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x70950: the scene update calls the function of every enabled object it updates, which is 4.1f"]
+      - id: not-every-frame
+        unknown: untraced-reader
+        report: "{object}'s update function changes, but the game doesn't call it every frame: what else does isn't traced"
+
+  - id: live.entity.end-update
+    fields: [endUpdate]
+    outcomes:
+      - id: called
+        when: { written: 4.1f, entity.update: shared, entity.has-model: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x17AFFA: the shared entity update ends by calling 0x159B10"
+          - "exe xbox 0x159BE4: which calls the function, now 4.1f"
+      - id: other
+        unknown: untraced-reader
+        report: "what runs at the end of {object}'s update changes: what that does isn't traced"
+
+  - id: live.entity.bound-update
+    fields: [bupdate]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        unknown: untraced-reader
+        report: "the shape {object} is touched by no longer follows it: what that changes isn't traced"
+        notes: "0x159BAE and 0x16B731 skip a null function."
+      - id: called
+        when: { entity.update: shared, entity.has-model: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x17AFFA: the shared entity update ends by calling 0x159B10"
+          - "exe xbox 0x159BBE: which calls the function, now 4.1f"
+      - id: reset
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when {object} next moves, at the latest at a reset"
+        notes: "The entity reset calls it too (0x16B744)."
+
+  - id: live.entity.move
+    fields: [move]
+    outcomes:
+      - id: stopped
+        when: { written: zero, entity.update: shared, entity.moves: true }
+        effects: [{ kind: update-stopped, at: now }]
+        report: "{object} stops moving"
+        status: derived
+        evidence: ["exe xbox 0x15A1A1: the move step skips a null function"]
+      - id: called
+        when: { entity.update: shared, entity.moves: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x15A1B0: the move step of the shared entity update calls the function, which is 4.1f"]
+      - id: not-every-frame
+        unknown: untraced-reader
+        report: "{object}'s movement function changes, but the game doesn't call it every frame: what else does isn't traced"
+
+  - id: live.entity.driver
+    fields: [driver]
+    outcomes:
+      - id: read
+        when: { written: 4.1f, entity.update: shared, entity.moves: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame, when it follows what carries it"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x15A1D0: the move step reads +0x4C of the entity's driver, which is 4.1f"]
+      - id: other
+        unknown: untraced-reader
+        report: "what carries {object} changes: what that does isn't traced"
+
+  - id: live.entity.translate
+    fields: [transl]
+    outcomes:
+      - id: not-carried
+        when: { entity.has-driver: false }
+        effects: [{ kind: none }]
+        report: "nothing carries {object}, so the game never calls this"
+        status: derived
+        evidence: ["exe xbox 0x15A1CA: the move step calls the function only for an entity with a driver"]
+      - id: carried
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on the next frame, when {object} follows what carries it"
+        notes: "0x15A21C and 0x15A258 call it with no null check."
+
+  - id: live.entity.effects
+    fields: [ffx]
+    outcomes:
+      - id: read
+        when: { written: 4.1f, entity.update: shared }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x17AFA8: the shared entity update reads +0xC of any pointer that isn't null"]
+      - id: other
+        unknown: untraced-reader
+        report: "{object}'s effects change: what that does isn't traced"
+
+  - id: live.entity.collision
+    fields: [collis]
+    outcomes:
+      - id: read
+        when: { written: 4.1f, entity.update: shared, entity.has-model: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame, when it checks what it touches"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x17AFD8: the shared entity update calls 0x177020 for any pointer that isn't null"
+          - "exe xbox 0x177033: which reads through it"
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when {object} next checks what it touches"
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} no longer checks what it touches: what that changes isn't traced"
+
+  - id: live.entity.frame
+    fields: [frame]
+    outcomes:
+      - id: read
+        when: { written: 4.1f, entity.update: shared, entity.has-model: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x17AF72: the shared entity update starts by calling 0x159A60"
+          - "exe xbox 0x159A89: which reads +0xC8 of any pointer that isn't null"
+      - id: updated
+        when: { entity.update: shared }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on {object}'s next frame"
+        notes: "The move step (0x159F05) and the end of a platform's update (0x6E48A) read it with no null check."
+      - id: other
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when {object} next moves, at the latest at a reset"
+
+  - id: live.entity.model
+    fields: [model]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        unknown: untraced-reader
+        report: "{object} loses its model: what the game does without it isn't traced"
+        notes: "The shared update (0x159A6A) and two render functions (0x58459, 0x1599AA) skip a null model; a platform coming to rest reads through it (0x6E51D)."
+      - id: read
+        when: { entity.update: shared }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x159A76: the shared entity update passes any model that isn't null to 0x182CC0"
+          - "exe xbox 0x182CD0: which reads +0xC of it"
+      - id: other
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash as soon as {object} is drawn, at the latest at a reset"
+        notes: "The entity reset reads +0x54 of it (0x16B4A3)."
+
+  - id: live.entity.collision-model
+    fields: [collModel, camcollModel]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        unknown: untraced-reader
+        report: "{object} loses a model that collisions use: what the game does without it isn't traced"
+      - id: every-frame
+        when: { entity.update: shared }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on {object}'s next frame"
+        notes: "0x159B79 and 0x159B94 copy the model's matrix through it, for an entity with a frame."
+      - id: other
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when something next touches {object}, at the latest at a reset"
+        notes: "The entity reset copies the model's matrix through the first of the two (0x16B4B8)."
+
+  - id: live.entity.bound-matrix
+    fields: [bound.mat]
+    outcomes:
+      - id: no-matrix
+        when: { bound.is-box: false }
+        effects: [{ kind: none }]
+        report: "the shape {object} is touched by isn't a box, so nothing reads this"
+        status: derived
+        evidence: ["exe xbox 0x13AB60: the bound update reads the matrix only for an oriented box"]
+      - id: read
+        when: { entity.update: shared, entity.has-model: true }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x159BBE: the shared entity update calls the entity's bound update, 0x159BF0"
+          - "exe xbox 0x13ABCB: which reads the matrix through the pointer with no null check"
+      - id: other
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when something next touches {object}, at the latest at a reset"
+        notes: "The entity reset calls the bound update too (0x16B744)."
+
+  - id: live.entity.animation-table
+    fields: [atbl]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when {object} next looks for an animation"
+        notes: "0x137600 reads +0x8 of the table."
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} loses its animations: what the game does without them isn't traced"

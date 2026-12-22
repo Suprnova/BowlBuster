@@ -491,6 +491,7 @@ effectKinds:
   enabled-changed: An object is switched on or off.
   entity-flags: An object's flags, such as whether it moves or is drawn, change at the next reset.
   transform: An object moves, turns or changes size at the next reset.
+  update-stopped: An object stops moving or acting on its own.
   events-ignored: An object stops reacting to anything sent to it.
   link-dead: One of an object's links never fires.
   link-fires-for-any: A link meant to fire for one object fires for anything.

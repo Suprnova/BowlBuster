@@ -18,12 +18,20 @@ rules:
   - id: live.platform.destructible
     fields: [destructible]
     outcomes:
+      - id: read
+        when: { written: 4.1f, entity.update: shared }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame, when it's updated as something that can be destroyed"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x6DF2C: a platform's update passes any pointer that isn't null to 0x3AE80"
+          - "exe xbox 0x3AE88: which reads +0x20 of it"
       - id: float
         when: { written: 4.1f }
         unknown: suspected-crash
-        suspect: { from: play, by: play }
-        report: "suspected crash on {object}'s next frame, when the game updates it as something that can be destroyed"
-        notes: "The platform's update passes the pointer to 0x3AE80 (0x6DF2C), which reads +0x20 of it (0x3AE88)."
+        suspect: { from: play, by: reset }
+        report: "suspected crash when {object} is next updated as something that can be destroyed"
       - id: zeroed
         unknown: untraced-reader
         report: "{object} is no longer updated as something that can be destroyed: what that changes isn't traced"

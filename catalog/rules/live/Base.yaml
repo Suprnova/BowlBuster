@@ -167,3 +167,84 @@ rules:
         suspect: { from: play, by: reset }
         report: "{object} loses its asset: suspected crash when the game next reads it, at the latest at a reset"
         notes: "The reset reads the asset's flags through the pointer (0x13A31A), and the type's own code reads the rest."
+
+  - id: live.base.unfindable
+    fields: [lookup.unfindable]
+    outcomes:
+      - id: manliness-point
+        when: { reset.finds-by-name: true }
+        effects: [{ kind: lookup-drop, at: now }]
+        unknown: untraced-reader
+        report: "the game can't find {object}, so a reset doesn't mark it collected: what that does isn't traced"
+        status: derived
+        evidence: ["exe xbox 0x67AD0: the reset skips a manliness point it can't find"]
+      - id: ring
+        when: { ring.controlled: true }
+        effects: [{ kind: lookup-drop, at: now }]
+        crash: { from: reset, by: reset }
+        report: "the game can't find {object}, one of the ring challenge's rings, and crashes at the next reset"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x687A0: every reset looks up each ring the ring controller lists"
+          - "exe xbox 0x688AD: reads +0x90 of the ring whether it was found or not"
+      - id: dropped
+        effects: [{ kind: lookup-drop, at: now }]
+        report: "the game can't find {object}: events and links sent to it are lost"
+        status: derived
+        evidence: ["exe xbox 0x5CC80: the lookup finds nothing, and the sender skips the event"]
+
+  - id: live.base.lookup-invalid
+    fields: [lookup.invalid]
+    covers: object.events
+    outcomes:
+      - id: manliness-point
+        when: { reset.finds-by-name: true }
+        crash: { from: reset, by: reset }
+        report: "the game crashes at the next reset, when it looks for {object}"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x67AD2: the reset writes to +0x2A4 of every manliness point it finds, and finds 4.1f"]
+      - id: ring
+        when: { ring.controlled: true }
+        crash: { from: reset, by: reset }
+        report: "the game crashes at the next reset, when the ring challenge looks for {object}"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x687A0: every reset looks up each ring the ring controller lists"
+          - "exe xbox 0x688AD: reads +0x90 of the ring, which is 4.1f"
+      - id: scene-begin
+        when: { object.events: scene-begin }
+        crash: { from: play, by: reset }
+        report: "the game crashes when an event is next sent to {object}, at the latest at a reset"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x70418: every reset sends SceneBegin to every enabled object but Groups, which fires their links"
+          - "exe xbox 0x15E19D: the event dispatch reads the handler of the object it found, which is 4.1f"
+      - id: game-state-play
+        when: { object.events: game-state-play }
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when an event is next sent to {object}, at the latest when play resumes after a reset"
+      - id: pad
+        when: { object.events: pad }
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash when a button sends {object} an event"
+      - id: other
+        when: { object.events: other }
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash when an event is next sent to {object}"
+      - id: parameter
+        when: { object.events: parameter }
+        unknown: untraced-reader
+        report: "events that name {object} pass a broken pointer along: what their receivers do with it isn't traced"
+        notes: "A link (0x15E259) and a script (0x5D36D) look the object up to send it with another object's event."
+      - id: none
+        when: { object.events: none }
+        effects: [{ kind: none }]
+        report: "nothing sends {object} events by its ID, so nothing looks it up"
+        status: modelled
