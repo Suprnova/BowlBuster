@@ -154,3 +154,15 @@ def test_no_emulator_and_no_bowl_xemu_says_what_to_do(monkeypatch: pytest.Monkey
 
     with pytest.raises(ValueError, match="give --xemu, or set BOWL_XEMU"):
         parse("--out", OUT)
+
+
+@pytest.mark.parametrize("name", ["../../outside", "..", "a/b", r"..\outside", "/outside", "C:outside", ""])
+def test_a_name_that_leads_out_of_its_folder_is_refused(name: str) -> None:
+    launch = ["--out", OUT, "--attach", "1234", "--name", name]
+
+    with pytest.raises(ValueError, match="--name must be"):
+        parse_record_arguments(launch, "run")
+    with pytest.raises(ValueError, match="--name must be"):
+        parse_drive_arguments([*launch, "--request", "r.json"], "run")
+    with pytest.raises(ValueError, match="--instance must be"):
+        parse_queue_arguments(["--store", OUT, "--attach", "1234", "--instance", name])

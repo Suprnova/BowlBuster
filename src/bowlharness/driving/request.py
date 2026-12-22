@@ -3,13 +3,13 @@ checked."""
 
 import hashlib
 import json
-import re
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 from bowlharness.contract.documents import read_document
 from bowlharness.contract.generated import common_schema, request_schema
+from bowlharness.names import check_file_name
 from bowlharness.profiles.profile import PlatformProfile
 from bowlharness.recording.recorder import Options
 from bowlharness.saves.library import Library
@@ -322,11 +322,7 @@ def parse_request(document: Any, profile: PlatformProfile) -> Request:
     The document is read into the schema's types first; what follows checks what the types don't state.
     """
     request = read_document(request_schema.Request, document, "request")
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", request.request_id):
-        raise ValueError(
-            "request_id must be letters, digits, '.', '_' and '-', starting with a letter or digit, "
-            f"got {request.request_id!r}"
-        )
+    check_file_name("request_id", request.request_id)
     if not request.steps:
         raise ValueError("steps must be a non-empty list")
     steps = tuple(_step(step, index, profile) for index, step in enumerate(request.steps))

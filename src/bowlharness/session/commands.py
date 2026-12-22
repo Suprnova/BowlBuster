@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import NoReturn
 
+from bowlharness.names import check_file_name
 from bowlharness.recording.recorder import Options
 
 
@@ -110,6 +111,7 @@ def _emulator(found: argparse.Namespace) -> tuple[Path | None, int, bool]:
 def _launch(found: argparse.Namespace) -> LaunchArguments:
     if not found.out.is_absolute():
         raise ValueError(f"--out must be an absolute path, got {found.out}")
+    check_file_name("--name", found.name)
     xemu, port, attach = _emulator(found)
     return LaunchArguments(
         out=found.out,
@@ -204,6 +206,7 @@ def parse_queue_arguments(arguments: list[str]) -> QueueArguments:
     found = parser.parse_args(arguments)
     if not found.store.is_absolute():
         raise ValueError(f"--store must be an absolute path, got {found.store}")
+    check_file_name("--instance", found.instance)
     xemu, port, attach = _emulator(found)
     return QueueArguments(
         store=found.store,
