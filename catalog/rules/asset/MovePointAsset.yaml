@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Move points: the points that enemies and platforms move along or between.
+
+region: asset
+type: MovePointAsset
+rules:
+  - id: asset.movepoint.position
+    fields: [Position]
+    outcomes:
+      - id: moved
+        effects: [{ kind: path-changed, at: now }]
+        report: "whatever heads for {object} goes to a different place"
+        status: derived
+        evidence: ["exe xbox 0x1847D4: a move point keeps the address of its asset's position, not a copy"]
+        notes: "A curve through the point keeps its shape, which is worked out when the level is built (0x74588)."
+
+  - id: asset.movepoint.weight
+    fields: [Weight]
+    outcomes:
+      - id: changed
+        effects: [{ kind: path-changed, at: now }]
+        report: "{object} is picked more or less often by whatever has other points to choose from"
+        status: derived
+        evidence: ["exe xbox 0x184ACF: picking the next point reads each candidate's weight from its asset"]
+        notes: "The total the pick is drawn from is added up when the level is built (0x184890), so it doesn't follow the change."
+
+  - id: asset.movepoint.kind
+    fields: [Kind]
+    outcomes:
+      - id: skipped
+        when: { written: zero }
+        effects: [{ kind: path-changed, at: reset }]
+        report: "from the next reset, nothing picks {object} as its next point"
+        status: derived
+        evidence:
+          - "exe xbox 0x184832: the move point's reset copies this from the asset to live +0x28"
+          - "exe xbox 0x184AD5: picking the next point skips one whose copy is 0"
+      - id: still-picked
+        when: { field.was-set: true }
+        effects: [{ kind: none }]
+        report: "{object} can still be picked as the next point, because this only has to be other than 0"
+        status: derived
+        evidence: ["exe xbox 0x184AD5: picking the next point only compares the live copy with 0"]
+      - id: picked
+        effects: [{ kind: path-changed, at: reset }]
+        report: "from the next reset, {object} can be picked as the next point"
+        status: derived
+        evidence:
+          - "exe xbox 0x184832: the move point's reset copies this from the asset to live +0x28"
+          - "exe xbox 0x184AD5: picking the next point skips one whose copy is 0"
+
+  - id: asset.movepoint.role
+    fields: [Role]
+    outcomes:
+      - id: curve-cut
+        when: { written: zero }
+        effects: [{ kind: path-changed, at: now }]
+        report: "whatever follows the curve through {object} takes {object} for its end"
+        status: derived
+        evidence:
+          - "exe xbox 0xE6DF1: an enemy that starts a curve looks for its end, the first point whose role is 0"
+          - "exe xbox 0x15CE3E: and so does a platform"
+      - id: same-curve
+        when: { field.was-set: true }
+        effects: [{ kind: none }]
+        report: "{object} is still part of its curve, because this only has to be other than 0"
+        status: derived
+        evidence: ["exe xbox 0x74588: the code that tells the roles apart runs only when the level is built"]
+      - id: curve-extended
+        effects: [{ kind: path-changed, at: now }]
+        report: "whatever follows a curve that ends at {object} goes on to a later point instead"
+        status: derived
+        evidence:
+          - "exe xbox 0xE6DF1: an enemy that starts a curve looks for its end, the first point whose role is 0"
+          - "exe xbox 0x15CE3E: and so does a platform"
+        notes: "Nothing changes for a point no curve ends at: the role of the next point is read only when that point starts a curve (0xE6DD0, 0x15CE1A)."
+
+  - id: asset.movepoint.next-count
+    fields: [Physical.NumPoints]
+    outcomes:
+      - id: float
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash when something reaches {object} and looks past its real next points"
+        explanation: >
+          The point now claims to lead to 16,515 others. The game stops at the first one it can use, so a plain path
+          carries on as before. Something that turns around here, or an enemy that checks the area around the point, reads past
+          the end of the real list, where it takes whatever it finds for a move point.
+        notes: >
+          The count is read from the asset (0x184AFB), and the list is as long as it was when the level was built
+          (0x184806). The pick goes on past a candidate that is switched off or is the point it came from (0x184AD5,
+          0x184AE3). The search for an enemy's area reads every entry (0xE10F1-0xE1184).
+
+  - id: asset.movepoint.delay
+    fields: [Delay]
+    outcomes:
+      - id: changed
+        effects: [{ kind: path-changed, at: now }]
+        report: "whatever stops at {object} waits {value} seconds there (was {original})"
+        status: derived
+        evidence:
+          - "exe xbox 0x16C38C: a platform that arrives takes its wait from the point's asset"
+          - "exe xbox 0x101012: and so does an enemy with no next point to go to"
+
+  - id: asset.movepoint.unread
+    fields: [Physical.FlagsProps]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from a move point"
+        status: derived
+        evidence: ["exe xbox 0x1847C0: building a move point doesn't read it, and no other read at this offset is of a move point"]
