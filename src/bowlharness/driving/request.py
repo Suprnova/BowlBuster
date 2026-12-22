@@ -3,6 +3,7 @@ checked."""
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -321,8 +322,11 @@ def parse_request(document: Any, profile: PlatformProfile) -> Request:
     The document is read into the schema's types first; what follows checks what the types don't state.
     """
     request = read_document(request_schema.Request, document, "request")
-    if not request.request_id:
-        raise ValueError("request_id must be a non-empty string")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", request.request_id):
+        raise ValueError(
+            "request_id must be letters, digits, '.', '_' and '-', starting with a letter or digit, "
+            f"got {request.request_id!r}"
+        )
     if not request.steps:
         raise ValueError("steps must be a non-empty list")
     steps = tuple(_step(step, index, profile) for index, step in enumerate(request.steps))

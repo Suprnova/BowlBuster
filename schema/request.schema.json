@@ -11,9 +11,9 @@
   ],
   "$defs": {
     "RequestId": {
-      "description": "The request's durable identity.",
+      "description": "The request's durable identity, which names its files: letters, digits, '.', '_' and '-', starting with a letter or digit.",
       "type": "string",
-      "minLength": 1
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
     },
     "Start": {
       "description": "How the run reaches its first step.",

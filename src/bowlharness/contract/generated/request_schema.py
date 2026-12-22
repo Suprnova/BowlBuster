@@ -7,7 +7,7 @@ from .common_schema import Injection, InputPolicy, Observe, Scene, Window
 
 type RequestId = str
 """
-The request's durable identity.
+The request's durable identity, which names its files: letters, digits, '.', '_' and '-', starting with a letter or digit.
 """
 
 

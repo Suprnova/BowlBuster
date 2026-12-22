@@ -21,6 +21,7 @@ from bowlharness.backends.xemu import (
     default_config,
     derived_config,
     describe,
+    dump_command,
     launch,
     load_config,
     preconditions,
@@ -150,8 +151,8 @@ class GdbTarget:
 
     def dump(self, address: int, length: int, path: Path) -> None:
         try:
-            gdb.execute(f"monitor memsave {address:#x} {length:#x} {path.as_posix()}")
-        except gdb.error as error:
+            gdb.execute(dump_command(address, length, path))
+        except (gdb.error, ValueError) as error:
             raise TargetError(str(error)) from error
 
     def interrupt(self) -> None:
@@ -242,7 +243,7 @@ class GdbTarget:
 def _smoke(args: Sequence[str]) -> None:
     port, header, breakpoint_, start, length, out = args
     target = GdbTarget()
-    gdb.execute(f"target remote :{port}")
+    gdb.execute(f"target remote :{int(port)}")
     stops: list[Stop] = []
 
     def hit(stop: Stop) -> None:

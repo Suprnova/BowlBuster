@@ -436,3 +436,13 @@ def test_first_visit_only_on_the_first_load_is_read() -> None:
 
 def test_an_inject_request_holds_one_test() -> None:
     refused(inject(tests=inject()["tests"] * 2), "tests must hold exactly one test")
+
+
+@pytest.mark.parametrize("request_id", ["", "a b", "a\n", "a\necho injected", "../a", "a/b", "%PATH%", "-a", ".a"])
+def test_an_id_that_isnt_a_plain_file_name_is_refused(request_id: str) -> None:
+    refused(document(request_id=request_id), "request_id must be letters, digits")
+
+
+@pytest.mark.parametrize("request_id", ["r", "chain-tt01-b101x34-gg02-3rd", "BB02_v1.2"])
+def test_a_plain_file_name_is_an_id(request_id: str) -> None:
+    assert parse_request(document(request_id=request_id), XBOX_NTSC_U).request_id == request_id

@@ -135,6 +135,17 @@ def describe(exe: Path | None, output: str, config_path: Path, gdb_version: str)
     }
 
 
+def dump_command(address: int, length: int, path: Path) -> str:
+    """The gdb command that has the emulator write guest memory to ``path``.
+
+    Raises ``ValueError`` for a path that would end the command's quoted argument or its line.
+    """
+    name = path.as_posix()
+    if not name.isprintable() or '"' in name or "\\" in name:
+        raise ValueError(f"the emulator can't write to {name!r}")
+    return f'monitor memsave {address:#x} {length:#x} "{name}"'
+
+
 def launch_command(exe: Path, config_path: Path, port: int) -> str:
     """The command line that runs xemu held at reset with its debugger stub on ``port``, under ``cmd.exe``."""
     xemu = f'"{exe}" -config_path "{config_path}" -gdb tcp::{port} -S'

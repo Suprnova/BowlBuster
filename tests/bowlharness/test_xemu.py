@@ -5,7 +5,7 @@ from unittest.mock import Mock
 import pytest
 
 from bowlharness.backends import xemu
-from bowlharness.backends.xemu import describe, launch_command, load_config, parse_banner, preconditions
+from bowlharness.backends.xemu import describe, dump_command, launch_command, load_config, parse_banner, preconditions
 
 BANNER = "xemu_version: 0.8.139\nxemu_commit: aa54c34\nxemu_date: Wed Oct 21\nnvapi: Saved settings\n"
 BOUND = {"input": {"bindings": {"port1": "0300fa67"}}}
@@ -142,3 +142,15 @@ def test_an_xemu_that_never_exits_fails(closing: list[list[str]]) -> None:
 
     with pytest.raises(TimeoutError, match="still running"):
         xemu.stop(Mock(pid=100), timeout=0.01)
+
+
+def test_a_dumps_path_is_one_quoted_argument() -> None:
+    command = dump_command(0x5C0030, 0x100, Path("D:/my games/r1-a1/heap0.bin"))
+
+    assert command == 'monitor memsave 0x5c0030 0x100 "D:/my games/r1-a1/heap0.bin"'
+
+
+@pytest.mark.parametrize("name", ["run\necho injected", "run\r", 'run" extra', "run\0"])
+def test_a_dumps_path_that_would_end_its_argument_is_refused(name: str) -> None:
+    with pytest.raises(ValueError, match="the emulator can't write to"):
+        dump_command(0x5C0030, 0x100, Path(name))
