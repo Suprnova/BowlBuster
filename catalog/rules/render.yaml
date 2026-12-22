@@ -8,7 +8,6 @@ region: render
 rules:
   - id: render.bucket
     covers: render.bucket-add
-    notes: "Runners' terms: a PBC; the term covers both the culled and the unculled case."
     outcomes:
       - id: returns
         when: { render.bucket-add: returns }
@@ -28,6 +27,7 @@ rules:
         explanation: >
           The landing leaves a model the game no longer uses in the render list. The first time its box comes on
           screen, the game writes through a broken pointer and crashes. Keeping it out of view avoids the crash.
+        notes: "Runners' term: a PBC."
       - id: culled-writes
         when: { render.bucket-add: culled-writes }
         effects: [{ kind: memory-write, at: view }]
@@ -40,6 +40,7 @@ rules:
         unknown: suspected-crash
         suspect: { from: play, by: play }
         report: "suspected crash during play, on the first frame S is drawn"
+        notes: "Runners' term: a PBC."
       - id: unculled-writes
         when: { render.bucket-add: unculled-writes }
         effects: [{ kind: memory-write, at: now }]
