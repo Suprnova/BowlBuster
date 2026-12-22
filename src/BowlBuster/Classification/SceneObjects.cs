@@ -7,8 +7,8 @@ using System.Runtime.CompilerServices;
 namespace BowlBuster.Classification;
 
 /// <summary>
-/// How a load's scene uses its objects: which it updates every frame, which its ring controller lists, and what sends
-/// events to each by ID.
+/// How a load's scene uses its objects: which it updates every frame, which its ring controller lists, what sends events
+/// to each by ID, and what each does in the pause menu.
 /// </summary>
 /// <remarks>
 /// Everything is read from the load's capture, at the addresses its recorded run had, as it was before the landing. A set
@@ -16,6 +16,7 @@ namespace BowlBuster.Classification;
 /// </remarks>
 internal sealed class SceneObjects
 {
+    private const uint IdOffset = 0x4;
     private const uint TypeOffset = 0x8;
     private const uint LinkCountOffset = 0x9;
     private const uint FlagsOffset = 0xA;
@@ -27,6 +28,10 @@ internal sealed class SceneObjects
     private const uint LinkParameterOffset = 0x18;
     private const uint LinkCheckOffset = 0x1C;
 
+    private const uint GroupCountOffset = 0x8;
+
+    private const byte CounterType = 0x16;
+    private const byte ConditionalType = 0x1F;
     private const byte ScriptType = 0x2A;
     private const uint ScriptCountOffset = 0xC;
     private const uint ScriptEventsOffset = 0x14;
@@ -47,6 +52,7 @@ internal sealed class SceneObjects
     private readonly Lazy<IReadOnlySet<uint>?> updated;
     private readonly Lazy<IReadOnlySet<uint>?> rings;
     private readonly Lazy<IReadOnlyDictionary<uint, EventSource>?> events;
+    private readonly Lazy<IReadOnlyDictionary<uint, MenuRole>?> roles;
 
     private SceneObjects(PlatformProfile profile, ILoadCapture capture, uint scene, AllocRequest? simpUpdates)
     {
@@ -57,6 +63,7 @@ internal sealed class SceneObjects
         updated = new(() => Complete(ReadUpdated));
         rings = new(() => Complete(ReadRings));
         events = new(() => Complete(ReadEvents));
+        roles = new(() => Complete(ReadRoles));
     }
 
     /// <summary>
@@ -97,6 +104,11 @@ internal sealed class SceneObjects
     public IReadOnlyDictionary<uint, EventSource>? Events => events.Value;
 
     /// <summary>
+    /// The role of every object that has one in the pause menu, by ID.
+    /// </summary>
+    public IReadOnlyDictionary<uint, MenuRole>? Roles => roles.Value;
+
+    /// <summary>
     /// Reads a load's scene.
     /// </summary>
     /// <returns>The scene, or <see langword="null"/> when the load has no capture or allocated no scene.</returns>
@@ -132,16 +144,40 @@ internal sealed class SceneObjects
         .GroupBy(static sent => sent.Target, static sent => sent.Source)
         .ToDictionary(static target => target.Key, static target => target.Min());
 
+    private IReadOnlyDictionary<uint, MenuRole> ReadRoles()
+    {
+        uint[] objects = [.. Objects()];
+        Dictionary<uint, uint> ids = objects.Distinct().ToDictionary(static live => live, live => Word(live + IdOffset));
+
+        return new MenuRoles(
+            objects.DistinctBy(live => ids[live]).ToDictionary(live => ids[live], KindOf),
+            objects.SelectMany(live => LinksOf(live).Select(link => new SceneLink(ids[live], Word(link) & 0xFFFF, Word(link) >> 16, Word(link + LinkTargetOffset)))),
+            objects.Where(live => KindOf(live) is MenuRoles.Kind.Group && AssetOf(live) is not 0)
+                .DistinctBy(live => ids[live])
+                .ToDictionary(live => ids[live], IReadOnlyList<uint> (live) => [.. ItemsOf(live).Select(item => ids.GetValueOrDefault(item))]))
+            .Read();
+    }
+
+    private MenuRoles.Kind KindOf(uint live) => Byte(live + TypeOffset) switch
+    {
+        CounterType => MenuRoles.Kind.Counter,
+        ConditionalType => MenuRoles.Kind.Conditional,
+        var type when type == profile.Scene.GroupType => MenuRoles.Kind.Group,
+        var type when profile.Live.Find(type)?.Family == LiveFamily.UI => MenuRoles.Kind.Element,
+        _ => MenuRoles.Kind.Other,
+    };
+
+    private IEnumerable<uint> ItemsOf(uint group) => Words(Word(group + profile.Scene.GroupItemsOffset), Word(AssetOf(group) + GroupCountOffset) & 0xFFFF);
+
+    private IEnumerable<uint> LinksOf(uint live) => Word(live + LinksOffset) is not 0 and var links
+        ? Enumerable.Range(0, Byte(live + LinkCountOffset)).Select(index => links + ((uint)index * LinkSize))
+        : [];
+
     private IEnumerable<(uint Target, EventSource Source)> Links(uint live)
     {
-        uint links = Word(live + LinksOffset);
-        if (links is 0) yield break;
-
-        bool getsResetEvents = Byte(live + TypeOffset) != profile.Scene.GroupType && IsEnabledAtReset(live);
-
-        for (uint link = links; link < links + (Byte(live + LinkCountOffset) * LinkSize); link += LinkSize)
+        foreach (uint link in LinksOf(live))
         {
-            bool firesAtReset = getsResetEvents && Word(link + LinkCheckOffset) is 0;
+            bool firesAtReset = Word(link + LinkCheckOffset) is 0 && Byte(live + TypeOffset) != profile.Scene.GroupType && IsEnabledAtReset(live);
             yield return (Word(link + LinkTargetOffset), (Word(link) & 0xFFFF) switch
             {
                 >= 63 and <= 76 => EventSource.Pad,

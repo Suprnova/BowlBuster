@@ -160,6 +160,15 @@ public class ScenePredicateTests
         Assert.Equal("scene-begin", Evaluate("object.events").Value);
     }
 
+    [Fact]
+    public void ObjectEvents_AnObjectWithoutLinksWhoseAssetIsOutsideTheCapture_IsStillRead()
+    {
+        Live(SenderRecorded, Counters, Enabled);
+        Word(SenderRecorded + 0x14, 0x10);
+
+        Assert.Equal("none", Evaluate("object.events").Value);
+    }
+
     [Theory]
     [InlineData(ObjectId, "other")]
     [InlineData(0x5678u, "none")]
@@ -212,7 +221,22 @@ public class ScenePredicateTests
     }
 
     [Theory]
+    [InlineData(1u, "task-counter")]
+    [InlineData(0u, "none")]
+    public void RoleInMenu_ACounter_IsWhetherAGroupNoLinkReachesHoldsIt(uint items, string expected)
+    {
+        Live(ObjectRecorded, Counters, Enabled);
+        Word(ObjectRecorded + 0x4, ObjectId);
+        Live(SenderRecorded, Groups, Enabled);
+        Word(SenderRecorded + 0x18, UpdatesRecorded);
+        Word(AssetRecorded + 0x8, items);
+
+        Assert.Equal(expected, Evaluate("menu.role").Value);
+    }
+
+    [Theory]
     [InlineData("entity.update")]
+    [InlineData("menu.role")]
     [InlineData("object.events")]
     [InlineData("ring.controlled")]
     public void Evaluate_ASceneTheCaptureDoesntHold_HasNoOriginalBytes(string predicate)

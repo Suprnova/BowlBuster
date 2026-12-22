@@ -26,7 +26,7 @@ public static class Predicates
         new("handler.reads-vtable", FlagValues.Instance),
         new("reset.finds-by-name", FlagValues.Instance),
         new("ring.controlled", FlagValues.Instance),
-        new("menu.role", new NamedValues(["icon-group-all", "pad-counters-all", "eval-group", "warp-visible-cond", "icon-group", "none"])),
+        new("menu.role", new NamedValues(["icon-group-all", "pad-counters-all", "eval-group", "warp-visible-cond", "icon-group", "task-counter", "none"])),
         new("mech.motion", new NamedValues(["slides", "rotates", "scales"])),
         new("drive.update", new NamedValues(["idle", "reads", "faults"])),
         new("entity.casts-shadow", FlagValues.Instance),
