@@ -6,6 +6,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import pytest
 from contract import schema_errors
 from scripted import ScriptedGame
 from support import ENVIRONMENT
@@ -285,6 +286,24 @@ def test_a_dead_claim_of_this_instance_becomes_a_lost_attempt_and_the_request_is
     assert (recovered, lost["outcome"], lost["cause"]) == (["r1-a1"], "interrupted", "lost")
     assert [request.request_id for request in later.pending()[0]] == ["r1"]
     assert later.claim(later.pending()[0][0]) == Claim("r1", "r1-a2", 2, "inst3", later.host, later.pid)
+
+
+@pytest.mark.parametrize("names", [{"request_id": "../../outside"}, {"run": "../../outside"}])
+def test_a_dead_claims_paths_come_from_its_file_not_from_the_names_in_it(tmp_path: Path, names: dict[str, str]) -> None:
+    store = Store(tmp_path / "store", "inst3")
+    add(store, route("r1"))
+    outside = tmp_path / "outside"
+    (outside / "part").mkdir(parents=True)
+    (outside / "part" / "manifest.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "outside.json").write_text("{}", encoding="utf-8")
+    claim = {"request_id": "r1", "run": "r1-a1", "attempt": 1, "instance": "inst3", "host": store.host}
+    (store.claims / "r1.json").write_text(json.dumps({"claim": claim | {"pid": dead_pid()} | names}), encoding="utf-8")
+    queue, _ = queue_of(store)
+
+    recovered = queue.recover()
+
+    assert (recovered, list(store.claims.iterdir())) == (["r1-a1"], [])
+    assert (tmp_path / "outside.json").exists() and not (outside / "result.json").exists()
 
 
 def test_another_instances_claim_is_left_alone(tmp_path: Path) -> None:

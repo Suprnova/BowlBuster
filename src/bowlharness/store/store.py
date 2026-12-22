@@ -157,12 +157,17 @@ class Store:
         return any(result["outcome"] != INTERRUPTED for result in self.results(request_id))
 
     def claimed(self, request_id: str) -> Claim | None:
-        """The claim on a request, or ``None``."""
+        """The claim on a request, or ``None``.
+
+        The file's own name gives the request, and so the run: the names inside it are never used as paths.
+        """
         path = self.claims / f"{request_id}.json"
         try:
-            return Claim(**json.loads(path.read_text(encoding="utf-8"))["claim"])
+            claim = json.loads(path.read_text(encoding="utf-8"))["claim"]
         except FileNotFoundError:
             return None
+        attempt = int(claim["attempt"])
+        return Claim(request_id, f"{request_id}-a{attempt}", attempt, claim["instance"], claim["host"], claim["pid"])
 
     def duplicate_of(self, request: StoredRequest, among: list[StoredRequest]) -> str | None:
         """The id of an earlier request with the same content and a result that isn't interrupted, if there is one."""
