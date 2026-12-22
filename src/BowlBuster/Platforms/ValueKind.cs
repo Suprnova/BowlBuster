@@ -95,6 +95,19 @@ public static class ValueKinds
     };
 
     /// <summary>
+    /// The kind of an asset's field: a base type, flags or an enum where EvilHop says what the number means, or else the
+    /// kind EvilHop reads its bytes as.
+    /// </summary>
+    /// <param name="field">EvilHop's field.</param>
+    /// <returns>The kind.</returns>
+    public static ValueKind From(FieldEntry field) => field switch
+    {
+        { IsBaseType: true } => ValueKind.BaseType,
+        { EnumType: { } values } => values.IsDefined(typeof(FlagsAttribute), inherit: false) ? ValueKind.Flags : ValueKind.Enum,
+        _ => From(field.Kind),
+    };
+
+    /// <summary>
     /// The kind EvilHop reads a field's bytes as.
     /// </summary>
     /// <param name="kind">EvilHop's kind.</param>

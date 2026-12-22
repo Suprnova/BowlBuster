@@ -144,7 +144,11 @@ public sealed class DiscLayersTests : IDisposable
 
     [Fact]
     public void Name_InTheSecondAsset_CountsFromItsStart() =>
-        Assert.Equal(new LayerAssetName(Mnui, Second, 4, new LiveField("Physical.BaseType", 4, 1, ValueKind.U8)), layers.Name(Mnui, BlockSize, 20));
+        Assert.Equal(new LayerAssetName(Mnui, Second, 4, new LiveField("Physical.BaseType", 4, 1, ValueKind.BaseType)), layers.Name(Mnui, BlockSize, 20));
+
+    [Fact]
+    public void Name_AFieldThatStoresAnEnum_NamesTheEnum() =>
+        Assert.Equal(new LiveField("Physical.BaseFlags", 6, 2, ValueKind.Flags) { Values = typeof(BaseAssetFlags) }, Assert.IsType<LayerAssetName>(layers.Name(Mnui, BlockSize, 6)).Field);
 
     [Fact]
     public void Name_InBytesTheCodecLeaves_NamesTheAssetWithNoField()

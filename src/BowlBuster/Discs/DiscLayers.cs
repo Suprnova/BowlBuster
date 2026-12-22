@@ -27,11 +27,7 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     private const string HipExtension = ".HIP";
     private const string Padding = nameof(Padding);
 
-    private readonly Platform platform = profile.Platform switch
-    {
-        "xbox" => Platform.Xbox,
-        _ => throw new ArgumentException($"There is no EvilHop platform for '{profile.Platform}'.", nameof(profile)),
-    };
+    private readonly Platform platform = AssetFormat.PlatformOf(profile);
 
     private readonly Dictionary<string, AssetView?> views = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, IReadOnlyList<AssetRef>?> directories = new(StringComparer.OrdinalIgnoreCase);
@@ -92,7 +88,7 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
         FieldMap.Unnamed => null,
         Padding => new LiveField(entry.Path, entry.Offset, entry.Size, ValueKind.Bytes),
         _ when entry.Surface is FieldSurface.Unmodeled => null,
-        _ => new LiveField(entry.Path, entry.Offset, entry.Size, ValueKinds.From(entry.Kind)),
+        _ => new LiveField(entry.Path, entry.Offset, entry.Size, ValueKinds.From(entry)) { Values = entry.EnumType },
     };
 
     /// <summary>
