@@ -74,8 +74,9 @@ public sealed class LayerCheck(PlatformProfile profile, DiscLayers disc, ICaptur
         [
             .. from segment in recording.Segments
                from load in segment.Loads
+               let capture = new Lazy<ILoadCapture?>(() => load.Heap.Cutoff?.CaptureId is { } id ? captures.Find(recording.Id, id) : null)
                from block in LayerBlocks(load)
-               select Compare(recording, segment, load, block.Op, block.Request)
+               select Compare(segment, load, capture, block.Op, block.Request)
         ];
     }
 
@@ -85,19 +86,17 @@ public sealed class LayerCheck(PlatformProfile profile, DiscLayers disc, ICaptur
             .Where(block => block.Request is { Layer: not null } request && request.Caller == profile.Sites.ArchiveLayer)
             .Select(static block => (block.Op, block.Request!));
 
-    private LayerComparison Compare(Recording recording, RecordingSegment segment, RecordedLoad load, int op, AllocRequest request)
+    private LayerComparison Compare(RecordingSegment segment, RecordedLoad load, Lazy<ILoadCapture?> capture, int op, AllocRequest request)
     {
         LayerId layer = request.Layer!.Value;
         LayerComparison Result(LayerMatch match, IReadOnlyList<LayerDifference>? differences = null) =>
             new(segment.Index, load, op, layer, request.Address, request.Size, match, differences ?? []);
 
         if (disc.Match(layer, request.Size) is not { } onDisc) return Result(LayerMatch.NotOnDisc);
+        if (load.Heap.Cutoff is not { } cutoff || op >= cutoff.RequestCount || capture.Value is not { } heap) return Result(LayerMatch.NotCaptured);
 
         byte[] captured = new byte[onDisc.Image.Length];
-        bool held = load.Heap.Cutoff is { CaptureId: { } captureId } cutoff
-            && op < cutoff.RequestCount
-            && captures.Find(recording.Id, captureId)?.TryRead(request.Address, captured) is true;
-        if (!held) return Result(LayerMatch.NotCaptured);
+        if (!heap.TryRead(request.Address, captured)) return Result(LayerMatch.NotCaptured);
 
         ReadOnlySpan<byte> image = onDisc.Image.Span;
         List<LayerDifference> differences = [];

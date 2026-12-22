@@ -41,11 +41,14 @@ public sealed class LayerCheckTests : IDisposable
 
     public void Dispose() => disc.Delete(recursive: true);
 
-    private static Recording RecordingOf(AllocRequest request, Cutoff? cutoff)
+    private static Recording RecordingOf(AllocRequest request, Cutoff? cutoff) => RecordingOf(LoadOf(cutoff, request));
+
+    private static Recording RecordingOf(params RecordedLoad[] loads) => new("synthetic-1", "xbox", CounterBasis.Retail, 0, [new RecordingSegment(0, loads)]);
+
+    private static RecordedLoad LoadOf(Cutoff? cutoff, params AllocRequest[] requests)
     {
         var start = new HeapSnapshot([new HeapState(BlockAddress - 0x10, 0, 0)], null);
-        var load = new RecordedLoad(new LoadKey("MNUI", Costumes.None), 2, null, new HeapLog(start, [request], cutoff, false));
-        return new Recording("synthetic-1", "xbox", CounterBasis.Retail, 0, [new RecordingSegment(0, [load])]);
+        return new RecordedLoad(new LoadKey("MNUI", Costumes.None), 2, null, new HeapLog(start, requests, cutoff, false));
     }
 
     private static AllocRequest LayerBlock(int layer = 0, uint caller = 0) =>
@@ -107,6 +110,31 @@ public sealed class LayerCheckTests : IDisposable
     public void Compare_LoadWithNoCutoff_IsNotCaptured() =>
         Assert.Equal(LayerMatch.NotCaptured, Compare(RecordingOf(LayerBlock(), null)).Match);
 
+    [Theory]
+    [InlineData(CaptureId)]
+    [InlineData("missing")]
+    public void Compare_SeveralBlocksInEachLoad_FindsEachLoadsCaptureOnce(string captureId)
+    {
+        var load = LoadOf(new Cutoff(3, captureId), LayerBlock(), LayerBlock(), LayerBlock());
+        var captures = new MemoryCaptures(BlockAddress, image);
+
+        var comparisons = new LayerCheck(Platform, new DiscLayers(disc.FullName, Platform), captures).Compare(RecordingOf(load, load));
+
+        Assert.Equal((6, 2), (comparisons.Count, captures.Finds));
+    }
+
+    [Theory]
+    [InlineData(4, 1)]
+    [InlineData(0, 0)]
+    public void Compare_NoBlockACaptureCouldHold_FindsNoCapture(int layer, int requestsBeforeCapture)
+    {
+        var captures = new MemoryCaptures(BlockAddress, image);
+
+        new LayerCheck(Platform, new DiscLayers(disc.FullName, Platform), captures).Compare(RecordingOf(LayerBlock(layer), new Cutoff(requestsBeforeCapture, CaptureId)));
+
+        Assert.Equal(0, captures.Finds);
+    }
+
     [Fact]
     public void Compare_BlocksFromOtherCallers_AreLeftOut()
     {
@@ -117,7 +145,13 @@ public sealed class LayerCheckTests : IDisposable
 
     private sealed class MemoryCaptures(uint start, byte[] bytes) : ICaptureSource
     {
-        public ILoadCapture? Find(string recordingId, string captureId) => captureId == CaptureId ? new Capture(start, bytes) : null;
+        public int Finds { get; private set; }
+
+        public ILoadCapture? Find(string recordingId, string captureId)
+        {
+            Finds++;
+            return captureId == CaptureId ? new Capture(start, bytes) : null;
+        }
 
         private sealed class Capture(uint start, byte[] bytes) : ILoadCapture
         {
