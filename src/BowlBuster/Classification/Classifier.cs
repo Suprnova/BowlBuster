@@ -105,7 +105,7 @@ public sealed partial class Classifier
 
     private static readonly Claim RenderClaim = new(CatalogChecks.Render, [CatalogChecks.Render], null, "");
 
-    private static string Offset(uint offset) => string.Create(CultureInfo.InvariantCulture, $"+0x{offset:X}");
+    internal static string Offset(uint offset) => string.Create(CultureInfo.InvariantCulture, $"+0x{offset:X}");
 
     /// <summary>
     /// What a rule claims: a field of an object, or the render path, which is the render region's landings with no field.

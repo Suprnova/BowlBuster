@@ -70,6 +70,17 @@ public sealed record LandingField(uint Address, uint Size, LandingRegion Region,
     /// Whether the write covers every byte of the field.
     /// </summary>
     public bool IsWhole => Writes.Sum(static write => write.Length) == Size;
+
+    /// <summary>
+    /// How the game reads the field's bytes: <see cref="ValueKind.Bytes"/> where nothing names them.
+    /// </summary>
+    public ValueKind Kind => Name switch
+    {
+        LookupEntryName { IsPointer: false } => ValueKind.AssetId,
+        LookupEntryName or PointerEntryName => ValueKind.Address,
+        { InField.Field.Kind: var kind } => kind,
+        _ => ValueKind.Bytes,
+    };
 }
 
 /// <summary>
