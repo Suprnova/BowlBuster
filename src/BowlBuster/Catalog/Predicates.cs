@@ -48,5 +48,6 @@ public static class Predicates
         new("value-names-object", FlagValues.Instance),
         new("asset.is-saved", FlagValues.Instance),
         new("condition.reads-object", FlagValues.Instance),
+        new("trigger.is-box", FlagValues.Instance),
     ];
 }

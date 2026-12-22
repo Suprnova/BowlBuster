@@ -83,6 +83,7 @@ public sealed class PredicateSet
         new ValueNamesObject(PlatformProfile.XboxNtscU),
         new AssetIsSaved(PlatformProfile.XboxNtscU),
         new ConditionReadsObject(PlatformProfile.XboxNtscU),
+        new TriggerIsBox(PlatformProfile.XboxNtscU),
         new CastsShadow(PlatformProfile.XboxNtscU),
         new MechMotion(PlatformProfile.XboxNtscU),
         new DriveUpdate(PlatformProfile.XboxNtscU),

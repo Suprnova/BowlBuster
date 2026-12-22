@@ -30,6 +30,7 @@ public class AssetPredicateTests
     private const uint Suppressed = 0x40;
     private const uint SimpUpdate = 0x8D840;
 
+    private const byte Triggers = 0x01;
     private const byte Simps = 0x0B;
     private const byte Counters = 0x16;
     private const byte Conditionals = 0x1F;
@@ -198,6 +199,26 @@ public class AssetPredicateTests
         Word(LiveRecorded + 0x18, variable);
 
         Assert.Equal(expected, Evaluate("condition.reads-object", Target, (Target.Offset, 0)).Value);
+    }
+
+    [Theory]
+    [InlineData(0xCDCDCD00u, "true")]
+    [InlineData(0x00000001u, "false")]
+    [InlineData(0x00000003u, "false")]
+    public void TriggerIsBox_GoesByTheShapeTheTriggerWasBuiltWith(uint shape, string expected)
+    {
+        Scene((AssetId, Triggers, Enabled));
+        Word(LiveRecorded + 0x1C, shape);
+
+        Assert.Equal(expected, Evaluate("trigger.is-box", Target, (Target.Offset, 0)).Value);
+    }
+
+    [Fact]
+    public void TriggerIsBox_ATriggerTheSceneLacks_HasNoOriginalBytes()
+    {
+        Scene((OtherId, Triggers, Enabled));
+
+        Assert.Equal(Unavailable.NoOriginalBytes, Evaluate("trigger.is-box", Target, (Target.Offset, 0)).Reason);
     }
 
     [Theory]
