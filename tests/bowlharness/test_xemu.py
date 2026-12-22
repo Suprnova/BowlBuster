@@ -1,12 +1,11 @@
-import subprocess
 from pathlib import Path
-from typing import Any
 
 import pytest
 
 from bowlharness.backends import xemu
 from bowlharness.backends.xemu import describe, launch_command, load_config, parse_banner, preconditions
 
+BANNER = "xemu_version: 0.8.139\nxemu_commit: aa54c34\nxemu_date: Wed Oct 21\nnvapi: Saved settings\n"
 BOUND = {"input": {"bindings": {"port1": "0300fa67"}}}
 
 
@@ -29,9 +28,7 @@ def test_every_failure_is_reported() -> None:
 
 
 def test_the_banner_gives_the_version_commit_and_date() -> None:
-    banner = "xemu_version: 0.8.139\nxemu_commit: aa54c34\nxemu_date: Wed Oct 21\nnvapi: Saved settings\n"
-
-    assert parse_banner(banner) == {"version": "0.8.139", "commit": "aa54c34", "date": "Wed Oct 21"}
+    assert parse_banner(BANNER) == {"version": "0.8.139", "commit": "aa54c34", "date": "Wed Oct 21"}
 
 
 def test_a_configuration_is_read_from_its_file(tmp_path: Path) -> None:
@@ -58,7 +55,7 @@ def test_a_running_xemu_fails_naming_the_storage_image() -> None:
 
 @pytest.fixture
 def reads(monkeypatch: pytest.MonkeyPatch) -> list[str]:
-    """The files hashed, by name, and ``-version`` for each time the emulator is asked for its version."""
+    """The files hashed, by name."""
     done: list[str] = []
     file_sha256 = xemu.file_sha256
 
@@ -66,12 +63,7 @@ def reads(monkeypatch: pytest.MonkeyPatch) -> list[str]:
         done.append(path.name)
         return file_sha256(path)
 
-    def run(command: list[str], **_: Any) -> subprocess.CompletedProcess[str]:
-        done.append(command[1])
-        return subprocess.CompletedProcess(command, 0, "", "xemu_version: 0.8.139\n")
-
     monkeypatch.setattr(xemu, "file_sha256", hashed)
-    monkeypatch.setattr(xemu.subprocess, "run", run)
     return done
 
 
@@ -88,12 +80,12 @@ def test_describing_another_configuration_reads_the_emulator_and_the_disc_once(
     tmp_path: Path, reads: list[str]
 ) -> None:
     exe, _, config = setup_files(tmp_path)
-    first = describe(exe, config, "gdb")
+    first = describe(exe, BANNER, config, "gdb")
     config.write_text(config.read_text(encoding="utf-8").replace("own", "save"), encoding="utf-8")
 
-    second = describe(exe, config, "gdb")
+    second = describe(exe, BANNER, config, "gdb")
 
-    assert sorted(reads) == ["-version", "disc.iso", "xemu.exe", "xemu.toml", "xemu.toml"]
+    assert sorted(reads) == ["disc.iso", "xemu.exe", "xemu.toml", "xemu.toml"]
     assert second["disc"] == first["disc"]
     assert second["emulator"]["version"] == "0.8.139"
     assert second["emulator"]["config_sha256"] != first["emulator"]["config_sha256"]
@@ -101,10 +93,16 @@ def test_describing_another_configuration_reads_the_emulator_and_the_disc_once(
 
 def test_a_changed_disc_is_hashed_again(tmp_path: Path, reads: list[str]) -> None:
     exe, disc, config = setup_files(tmp_path)
-    first = describe(exe, config, "gdb")
+    first = describe(exe, BANNER, config, "gdb")
     disc.write_bytes(b"another disc")
 
-    second = describe(exe, config, "gdb")
+    second = describe(exe, BANNER, config, "gdb")
 
     assert reads.count("disc.iso") == 2
     assert second["disc"]["image_sha256"] != first["disc"]["image_sha256"]
+
+
+def test_an_emulator_attached_to_has_no_version_or_hash(tmp_path: Path) -> None:
+    _, _, config = setup_files(tmp_path)
+
+    assert describe(None, "", config, "gdb")["emulator"].keys() == {"name", "config_sha256", "controller"}

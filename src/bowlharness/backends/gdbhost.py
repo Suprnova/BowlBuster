@@ -329,7 +329,8 @@ class _Xemu:
         gdb.execute("monitor system_reset", to_string=True)
 
     def describe(self, config: Path) -> dict[str, Any]:
-        return describe(self._xemu, config, gdb.VERSION)
+        output = self._log.read_text(encoding="utf-8", errors="replace") if self._process else ""
+        return describe(self._xemu, output, config, gdb.VERSION)
 
     def running(self) -> list[str]:
         return running_xemu()
@@ -343,9 +344,8 @@ def _start_emulator(
     if not attach and (failures := preconditions(load_config(config), running_xemu())):
         raise gdb.GdbError(f"cannot {verb}: " + "; ".join(failures))
     emulator = _Xemu(None if attach else xemu, port, log)
-    environment = emulator.describe(config)
     emulator.start(config)
-    return environment, emulator
+    return emulator.describe(config), emulator
 
 
 def _launch(

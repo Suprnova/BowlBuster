@@ -104,17 +104,18 @@ def _sha256_of(path: Path, _size: int, _modified: int) -> str:
     return file_sha256(path)
 
 
-@cache
-def _banner_of(exe: Path, _size: int, _modified: int) -> dict[str, str]:
-    return parse_banner(subprocess.run([str(exe), "-version"], capture_output=True, text=True, timeout=30).stderr)
-
-
-def describe(exe: Path | None, config_path: Path, gdb_version: str) -> dict[str, Any]:
+def describe(exe: Path | None, output: str, config_path: Path, gdb_version: str) -> dict[str, Any]:
     """What a manifest records of the emulator, its configuration, the disc and the host.
 
-    Without the emulator's executable, which a recording that attaches to a running one may not have, its version
-    and hash are left out. The emulator and the disc are read once for each version of their files, since a queue
-    describes both at every restart.
+    The emulator and the disc are hashed once for each version of their files, since a queue describes both at every
+    restart.
+
+    Args:
+        exe: The emulator's executable, or ``None`` for a recording that attaches to a running one, which leaves out its
+            version and hash.
+        output: What the emulator has printed since it started, which begins with its version.
+        config_path: The configuration it runs with.
+        gdb_version: The version of the gdb that hosts the harness.
     """
     config = load_config(config_path)
     files = config.get("sys", {}).get("files", {})
@@ -122,7 +123,7 @@ def describe(exe: Path | None, config_path: Path, gdb_version: str) -> dict[str,
     return {
         "emulator": {
             "name": "xemu",
-            **({**_banner_of(*_file_state(exe)), "executable_sha256": _sha256_of(*_file_state(exe))} if exe else {}),
+            **({**parse_banner(output), "executable_sha256": _sha256_of(*_file_state(exe))} if exe else {}),
             "config_sha256": file_sha256(config_path),
             "controller": config.get("input", {}).get("bindings", {}).get("port1"),
         },
