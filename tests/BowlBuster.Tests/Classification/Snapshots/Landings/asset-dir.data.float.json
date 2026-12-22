@@ -1,0 +1,205 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x006E7F0C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3,
+      "header": "0x006E7F0C",
+      "address": "0x006E7F40",
+      "size": "0x00006EA0",
+      "recorded": "0x006E7980",
+      "requested": "0x00006EA0",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 45,
+      "header": "0x006EFE4C",
+      "address": "0x006EFE80",
+      "size": "0x000C8800",
+      "recorded": "0x006EF8C0",
+      "requested": "0x000C8800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x006E7F1C",
+      "kind": "padding",
+      "offset": "0x00000024",
+      "block": {
+        "position": 1,
+        "op": 3,
+        "header": "0x006E7F0C",
+        "address": "0x006E7F40",
+        "size": "0x00006EA0",
+        "recorded": "0x006E7980",
+        "requested": "0x00006EA0",
+        "alignment": "0x00000040",
+        "caller": "0x00192860"
+      }
+    },
+    {
+      "address": "0x006E7F20",
+      "kind": "padding",
+      "offset": "0x00000020",
+      "block": {
+        "position": 1,
+        "op": 3,
+        "header": "0x006E7F0C",
+        "address": "0x006E7F40",
+        "size": "0x00006EA0",
+        "recorded": "0x006E7980",
+        "requested": "0x00006EA0",
+        "alignment": "0x00000040",
+        "caller": "0x00192860"
+      }
+    },
+    {
+      "address": "0x006E7F38",
+      "kind": "padding",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 3,
+        "header": "0x006E7F0C",
+        "address": "0x006E7F40",
+        "size": "0x00006EA0",
+        "recorded": "0x006E7980",
+        "requested": "0x00006EA0",
+        "alignment": "0x00000040",
+        "caller": "0x00192860"
+      }
+    },
+    {
+      "address": "0x006E7F3C",
+      "kind": "padding",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 3,
+        "header": "0x006E7F0C",
+        "address": "0x006E7F40",
+        "size": "0x00006EA0",
+        "recorded": "0x006E7980",
+        "requested": "0x00006EA0",
+        "alignment": "0x00000040",
+        "caller": "0x00192860"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x006E7980",
+      "bytes": "C9201400"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7984",
+      "bytes": "53444E53"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7988",
+      "bytes": "00087A00"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7998",
+      "bytes": "0008"
+    },
+    {
+      "position": 1,
+      "address": "0x006E799A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79A0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79A4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79A8",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79AC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79B0",
+      "bytes": "A81A0100"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79B4",
+      "bytes": "38202B00"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79B8",
+      "bytes": "B8E94000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79BC",
+      "bytes": "E0064300"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79C0",
+      "bytes": "5053474C"
+    },
+    {
+      "position": 1,
+      "address": "0x006E79C4",
+      "bytes": "4F44525F"
+    }
+  ],
+  "assets": [],
+  "directories": [
+    {
+      "archive": "PL\\PLY2",
+      "count": 295,
+      "records": {
+        "0": {
+          "id": "0x001420C9",
+          "name": "PSGLODR_016b.WAV",
+          "class": "EvilHop.Assets.GenericPayloadAsset"
+        }
+      }
+    }
+  ],
+  "answers": []
+}

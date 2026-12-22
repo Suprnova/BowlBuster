@@ -1,0 +1,184 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009F4E2C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 468,
+      "header": "0x00920048",
+      "address": "0x00920080",
+      "size": "0x0004C800",
+      "recorded": "0x0091FAC0",
+      "requested": "0x0004C800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 826,
+      "header": "0x009F45B0",
+      "address": "0x009F45C0",
+      "size": "0x00010300",
+      "recorded": "0x009F4000",
+      "requested": "0x00010300",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009F4008",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x009F4704",
+      "bytes": "A04FF307"
+    },
+    {
+      "position": 1,
+      "address": "0x009F4708",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x009F487C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F4880",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F4898",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F489C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48A0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48A4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48A8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48B8",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48BA",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48C0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48C4",
+      "bytes": "26BF8111"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48C8",
+      "bytes": "01003C00"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48C9",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48CA",
+      "bytes": "3C00"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48CC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48D0",
+      "bytes": "70AE0900"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48D4",
+      "bytes": "D02A9200"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48D8",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48DC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48E0",
+      "bytes": "00000001"
+    },
+    {
+      "position": 1,
+      "address": "0x009F48E4",
+      "bytes": "00180000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x07F34FA0",
+      "name": "LAPCOUNTER_TRIG_03",
+      "class": "EvilHop.Assets.TriggerAsset"
+    },
+    {
+      "id": "0x1181BF26",
+      "name": "LAPCOUNTER_TRIG_03F",
+      "class": "EvilHop.Assets.TriggerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

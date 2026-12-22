@@ -1,0 +1,215 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "UI_concept_05_trench",
+        "element": 0,
+        "id": "0x0003005C",
+        "name": "+0x14",
+        "offset": "0x14",
+        "address": "0x007BC914",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 147
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "asset-dir",
+          "type": "asset-dir",
+          "field": "+0x14"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x2601D4F1",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "UI_concept_05_trench",
+        "element": 0,
+        "id": "0x0003005C",
+        "name": "typeInfo",
+        "offset": "0x34",
+        "address": "0x007BC934",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 147
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "asset-dir.type-info",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "asset-dir.type-info",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "exit",
+          "by": "exit"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x002B2A10",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "UI_concept_05_trench",
+        "element": 0,
+        "id": "0x0003005C",
+        "name": "+0x38",
+        "offset": "0x38",
+        "address": "0x007BC938",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 147
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "asset-dir",
+          "type": "asset-dir",
+          "field": "+0x38"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x0040E9B8",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "UI_concept_05_trench",
+        "element": 0,
+        "id": "0x0003005C",
+        "name": "package",
+        "offset": "0x3C",
+        "address": "0x007BC93C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 147
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "asset-dir.package",
+      "outcome": "lost",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "asset-dir.package",
+          "outcome": "lost"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00430FD0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

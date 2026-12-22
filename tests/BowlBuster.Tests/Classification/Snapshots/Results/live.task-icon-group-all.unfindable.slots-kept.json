@@ -1,0 +1,341 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "TASK ICON GROUP ALL",
+        "element": 5136,
+        "id": "0x97269410",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009D9E14",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00B20640",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "GRUP",
+            "chain": [
+              "Base",
+              "GRUP"
+            ],
+            "object": "TASK ICON GROUP ALL",
+            "element": 76,
+            "id": "0x97269410",
+            "name": "lookup.unfindable",
+            "offset": null,
+            "address": "0x009D9E14",
+            "size": 4,
+            "kind": "Address"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "zero",
+          "write": "whole",
+          "rule": "live.task-icon-group-all.unfindable",
+          "outcome": "slots-kept",
+          "effects": [
+            {
+              "kind": "lookup-drop",
+              "at": "now"
+            },
+            {
+              "kind": "menu-slots-kept",
+              "at": "now"
+            }
+          ],
+          "crash": null,
+          "unknown": null,
+          "status": "derived",
+          "traced": false,
+          "values": {
+            "value": "0x00000000",
+            "original": "0x00B20640",
+            "source": "capture"
+          },
+          "conditions": {},
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "WORLD UIF 06",
+        "element": 5140,
+        "id": "0xD8BF9412",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009D9E34",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B30FF8",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "ui:text",
+            "chain": [
+              "Base",
+              "UI",
+              "ui:text"
+            ],
+            "object": "WORLD UIF 06",
+            "element": 110,
+            "id": "0xD8BF9412",
+            "name": "lookup.invalid",
+            "offset": null,
+            "address": "0x009D9E34",
+            "size": 4,
+            "kind": "Address"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "4.1f",
+          "write": "whole",
+          "rule": "live.base.lookup-invalid",
+          "outcome": "pad",
+          "effects": [],
+          "crash": null,
+          "unknown": {
+            "reason": "suspected-crash",
+            "key": {
+              "rule": "live.base.lookup-invalid",
+              "outcome": "pad"
+            },
+            "suspect": {
+              "from": "event",
+              "by": "event"
+            }
+          },
+          "status": null,
+          "traced": false,
+          "values": {
+            "value": "0x40833333",
+            "original": "0x00B30FF8",
+            "source": "capture"
+          },
+          "conditions": {
+            "object.events": "pad"
+          },
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "WORLD UIF 07",
+        "element": 5141,
+        "id": "0xD8BF9413",
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009D9E38",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0xD8BF9413",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "ui:text",
+            "chain": [
+              "Base",
+              "UI",
+              "ui:text"
+            ],
+            "object": "WORLD UIF 07",
+            "element": 111,
+            "id": "0xD8BF9413",
+            "name": "lookup.unfindable",
+            "offset": null,
+            "address": "0x009D9E38",
+            "size": 4,
+            "kind": "AssetId"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "4.1f",
+          "write": "whole",
+          "rule": "live.base.unfindable",
+          "outcome": "dropped",
+          "effects": [
+            {
+              "kind": "lookup-drop",
+              "at": "now"
+            }
+          ],
+          "crash": null,
+          "unknown": null,
+          "status": "derived",
+          "traced": false,
+          "values": {
+            "value": "0x40833333",
+            "original": "0xD8BF9413",
+            "source": "capture"
+          },
+          "conditions": {},
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "WORLD UIF 07",
+        "element": 5141,
+        "id": "0xD8BF9413",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009D9E3C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B3106C",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

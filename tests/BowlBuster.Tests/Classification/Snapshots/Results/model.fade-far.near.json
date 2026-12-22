@@ -1,0 +1,213 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "pipeFlags",
+        "offset": "0x14",
+        "address": "0x00A31894",
+        "size": 4,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "model",
+          "type": "model",
+          "field": "pipeFlags"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x0200650C",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "fadeFar",
+        "offset": "0x34",
+        "address": "0x00A318B4",
+        "size": 4,
+        "kind": "F32"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "model.fade-far",
+      "outcome": "near",
+      "effects": [
+        {
+          "kind": "visibility-changed",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x7E967699",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "surf",
+        "offset": "0x38",
+        "address": "0x00A318B8",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "model",
+          "type": "model",
+          "field": "surf"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "bucket",
+        "offset": "0x3C",
+        "address": "0x00A318BC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "model.render-pointers",
+      "outcome": "drawn",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "model.render-pointers",
+          "outcome": "drawn"
+        },
+        "suspect": {
+          "from": "view",
+          "by": "view"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00974C98",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": null,
+        "element": 196,
+        "id": null,
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009D03B4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "POWERUP 05 HS UIF CONFIRM",
+        "element": 200,
+        "id": "0xF2AC80C8",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009D03D4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B3262C",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "ui:text",
+            "chain": [
+              "Base",
+              "UI",
+              "ui:text"
+            ],
+            "object": "POWERUP 05 HS UIF CONFIRM",
+            "element": 159,
+            "id": "0xF2AC80C8",
+            "name": "lookup.invalid",
+            "offset": null,
+            "address": "0x009D03D4",
+            "size": 4,
+            "kind": "Address"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "4.1f",
+          "write": "whole",
+          "rule": "live.base.lookup-invalid",
+          "outcome": "pad",
+          "effects": [],
+          "crash": null,
+          "unknown": {
+            "reason": "suspected-crash",
+            "key": {
+              "rule": "live.base.lookup-invalid",
+              "outcome": "pad"
+            },
+            "suspect": {
+              "from": "event",
+              "by": "event"
+            }
+          },
+          "status": null,
+          "traced": false,
+          "values": {
+            "value": "0x40833333",
+            "original": "0x00B3262C",
+            "source": "capture"
+          },
+          "conditions": {
+            "object.events": "pad"
+          },
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": null,
+        "element": 201,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009D03D8",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "empty-slot",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": null,
+        "element": 201,
+        "id": null,
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009D03DC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "empty-slot",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

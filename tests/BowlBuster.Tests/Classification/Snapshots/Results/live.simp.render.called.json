@@ -1,0 +1,235 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "pt_ladder04",
+        "element": 195,
+        "id": "0xC7F019E5",
+        "name": "visUpdate",
+        "offset": "0x28",
+        "address": "0x00A51CF4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "pt_ladder04",
+        "element": 195,
+        "id": "0xC7F019E5",
+        "name": "render",
+        "offset": "0x48",
+        "address": "0x00A51D14",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.simp.render",
+      "outcome": "called",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.simp.render",
+          "outcome": "called"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "play"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00058450",
+        "source": "capture"
+      },
+      "conditions": {
+        "entity.update": "shared"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "pt_ladder04",
+        "element": 195,
+        "id": "0xC7F019E5",
+        "name": "frame",
+        "offset": "0x4C",
+        "address": "0x00A51D18",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.frame",
+      "outcome": "read",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.frame",
+          "outcome": "read"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "play"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f",
+        "entity.update": "shared",
+        "entity.has-model": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "pt_ladder04",
+        "element": 195,
+        "id": "0xC7F019E5",
+        "name": "collis",
+        "offset": "0x50",
+        "address": "0x00A51D1C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.collision",
+      "outcome": "read",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.collision",
+          "outcome": "read"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "play"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f",
+        "entity.update": "shared",
+        "entity.has-model": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

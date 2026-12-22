@@ -1,0 +1,220 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_01_PLAT_01",
+        "element": 0,
+        "id": "0xDE8118F6",
+        "name": "+0x1C4",
+        "offset": "0x1C4",
+        "address": "0x00AF0104",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_01_PLAT_01",
+        "element": 0,
+        "id": "0xDE8118F6",
+        "name": "drv.otm",
+        "offset": "0x1E4",
+        "address": "0x00AF0124",
+        "size": 4,
+        "kind": "F32"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.platform.drive",
+      "outcome": "idle",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "drive.update": "idle"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_01_PLAT_01",
+        "element": 0,
+        "id": "0xDE8118F6",
+        "name": "drv.otmr",
+        "offset": "0x1E8",
+        "address": "0x00AF0128",
+        "size": 4,
+        "kind": "F32"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.platform.drive",
+      "outcome": "idle",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "drive.update": "idle"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_01_PLAT_01",
+        "element": 0,
+        "id": "0xDE8118F6",
+        "name": "drv.os",
+        "offset": "0x1EC",
+        "address": "0x00AF012C",
+        "size": 4,
+        "kind": "F32"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.platform.drive",
+      "outcome": "idle",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "drive.update": "idle"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

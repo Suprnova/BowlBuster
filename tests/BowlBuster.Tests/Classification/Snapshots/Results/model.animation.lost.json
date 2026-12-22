@@ -1,0 +1,211 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "volatile",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "volatile-original",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "volatile"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "volatile"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x24",
+        "address": "0x00A31864",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "volatile",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "volatile-original",
+        "key": {
+          "caller": "0x00186603"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "volatile-original",
+        "source": null
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "+0x4",
+        "offset": "0x4",
+        "address": "0x00A31884",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "model",
+          "type": "model",
+          "field": "+0x4"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "pool",
+        "offset": "0x8",
+        "address": "0x00A31888",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "model",
+          "type": "model",
+          "field": "pool"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "anim",
+        "offset": "0xC",
+        "address": "0x00A3188C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 977
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "model.animation",
+      "outcome": "lost",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "model.animation",
+          "outcome": "lost"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

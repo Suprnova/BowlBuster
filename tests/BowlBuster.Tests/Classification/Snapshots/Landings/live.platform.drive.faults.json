@@ -1,0 +1,174 @@
+{
+  "scene": "B101",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A75ECC"
+  },
+  "heap": {
+    "top": "0x00AC9AC0",
+    "cursor": "0x00AC9AC0",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 1254,
+      "header": "0x00A75D20",
+      "address": "0x00A75D30",
+      "size": "0x00000580",
+      "recorded": "0x00A75D30",
+      "requested": "0x00000580",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 1256,
+      "header": "0x00A763A0",
+      "address": "0x00A763B0",
+      "size": "0x000000F0",
+      "recorded": "0x00A763B0",
+      "requested": "0x000000F0",
+      "alignment": "0x00000010",
+      "caller": "0x0017C7F2"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLPX",
+      "PL\\PLP3",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "B1\\B101.HOP",
+      "B1\\B101"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A75D34",
+      "bytes": "F9B86622"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D38",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D4C",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75EDC",
+      "bytes": "6064A700"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75EE0",
+      "bytes": "305DA700"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75EF8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75EFC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F00",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F04",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F08",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F14",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F18",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F1A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F20",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F24",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F28",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F2C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F30",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F34",
+      "bytes": "305DA700"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F38",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F3C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F40",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75F44",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x2266B8F9",
+      "name": "SKYDOME MECH",
+      "class": "EvilHop.Assets.PlatformAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

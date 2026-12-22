@@ -1,0 +1,165 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "text_box",
+        "chain": [
+          "Base",
+          "text_box"
+        ],
+        "object": "DIALOG_TEXTBOX",
+        "element": 0,
+        "id": "0x6DD61873",
+        "name": "+0x54",
+        "offset": "0x54",
+        "address": "0x00B2C304",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3700
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "text_box",
+        "chain": [
+          "Base",
+          "text_box"
+        ],
+        "object": "DIALOG_TEXTBOX",
+        "element": 0,
+        "id": "0x6DD61873",
+        "name": "tb.context",
+        "offset": "0x74",
+        "address": "0x00B2C324",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3700
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.textbox.context",
+      "outcome": "callbacks",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.textbox.context",
+          "outcome": "callbacks"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B2BCF0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "text_box",
+        "chain": [
+          "Base",
+          "text_box"
+        ],
+        "object": "DIALOG_TEXTBOX",
+        "element": 0,
+        "id": "0x6DD61873",
+        "name": "+0x78",
+        "offset": "0x78",
+        "address": "0x00B2C328",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3700
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "text_box",
+          "field": "+0x78"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x00000000 0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

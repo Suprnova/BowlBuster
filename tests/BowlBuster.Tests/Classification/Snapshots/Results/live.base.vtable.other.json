@@ -1,0 +1,215 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "no-original-bytes",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "no-original-bytes",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "no-original-bytes"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "no-original-bytes"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0xC",
+        "address": "0x00B2DEA4",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "padding",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3722
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "padding",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "no-original-bytes",
+        "source": null
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "Rumble",
+        "chain": [
+          "Base",
+          "Rumble"
+        ],
+        "object": "RUMBLE_CRUISE_BUBBLE_EXPLODE",
+        "element": 0,
+        "id": "0x97E7E13E",
+        "name": "asset",
+        "offset": "0x14",
+        "address": "0x00B2DEC4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3722
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.asset",
+      "outcome": "lost",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.asset",
+          "outcome": "lost"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x005FD660",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "Rumble",
+        "chain": [
+          "Base",
+          "Rumble"
+        ],
+        "object": "RUMBLE_CRUISE_BUBBLE_LAUNCH",
+        "element": 1,
+        "id": "0x3F155AAA",
+        "name": "vtable",
+        "offset": "0x0",
+        "address": "0x00B2DEC8",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3722
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.vtable",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.vtable",
+          "outcome": "other"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x002A7168",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "Rumble",
+        "chain": [
+          "Base",
+          "Rumble"
+        ],
+        "object": "RUMBLE_CRUISE_BUBBLE_LAUNCH",
+        "element": 1,
+        "id": "0x3F155AAA",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x00B2DECC",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3722
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "Rumble",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x3F155AAA",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

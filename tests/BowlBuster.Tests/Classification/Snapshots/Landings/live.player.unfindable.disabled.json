@@ -1,0 +1,164 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009D6E0C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 0,
+      "header": "0x006E7788",
+      "address": "0x006E77A0",
+      "size": "0x000002B8",
+      "recorded": "0x006E7200",
+      "requested": "0x000002B8",
+      "alignment": "0x00000010",
+      "caller": "0x00072670"
+    },
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x006E7204",
+      "bytes": "16EEA0AB"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6858",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D685C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6860",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6878",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D687C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6880",
+      "bytes": "16EEA0AB00726E00"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6884",
+      "bytes": "00726E00"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6888",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D6898",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D689A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68A0",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68A4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68A8",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68AC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68B0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68B4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68B8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68BC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68C0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D68C4",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xABA0EE16",
+      "name": "PLAYER_WIDGET",
+      "class": "EvilHop.Assets.PlayerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

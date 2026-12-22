@@ -1,0 +1,158 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A0E98C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 976,
+      "header": "0x00A0E114",
+      "address": "0x00A0E120",
+      "size": "0x00023710",
+      "recorded": "0x00A0DB60",
+      "requested": "0x00023710",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A0DB68",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E374",
+      "bytes": "2C4FB33C"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E378",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E3DC",
+      "bytes": "22D71616"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E3E0",
+      "bytes": "22D71717"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E3F8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E3FC",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E400",
+      "bytes": "97908042"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E404",
+      "bytes": "569FF441"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E408",
+      "bytes": "97908042"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E418",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E41A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E420",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E424",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E428",
+      "bytes": "509C1500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E42C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E430",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E434",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E438",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E43C",
+      "bytes": "70E5A000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E440",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0E444",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x3CB34F2C",
+      "name": "ENEMY_MANLINESS_POINT04",
+      "class": "EvilHop.Assets.PickupAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

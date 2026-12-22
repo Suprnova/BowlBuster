@@ -1,0 +1,218 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A6102C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 468,
+      "header": "0x00920048",
+      "address": "0x00920080",
+      "size": "0x0004C800",
+      "recorded": "0x0091FAC0",
+      "requested": "0x0004C800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 1296,
+      "header": "0x00A456B0",
+      "address": "0x00A456C0",
+      "size": "0x0004789C",
+      "recorded": "0x00A45100",
+      "requested": "0x0004789C",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 2452,
+      "header": "0x00AC7580",
+      "address": "0x00AC7590",
+      "size": "0x000000E0",
+      "recorded": "0x00AC6FD0",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    },
+    {
+      "position": 1,
+      "op": 2605,
+      "header": "0x00AD04F0",
+      "address": "0x00AD0500",
+      "size": "0x000000E0",
+      "recorded": "0x00ACFF40",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    },
+    {
+      "position": 1,
+      "op": 5223,
+      "header": "0x00BD9D3C",
+      "address": "0x00BD9D50",
+      "size": "0x00000018",
+      "recorded": "0x00BD9790",
+      "requested": "0x00000018",
+      "alignment": "0x00000010",
+      "caller": "0x001374A1"
+    },
+    {
+      "position": 1,
+      "op": 5232,
+      "header": "0x00BDA654",
+      "address": "0x00BDA680",
+      "size": "0x0000E780",
+      "recorded": "0x00BDA0C0",
+      "requested": "0x0000E780",
+      "alignment": "0x00000040",
+      "caller": "0x00099997"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A45108",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A609CC",
+      "bytes": "85C39C25"
+    },
+    {
+      "position": 1,
+      "address": "0x00A609D0",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60A7C",
+      "bytes": "D06FAC00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60A80",
+      "bytes": "509C1500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60A98",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60A9C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AA0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AA4",
+      "bytes": "9097BD00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AA8",
+      "bytes": "60E79300"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AB8",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60ABA",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AC0",
+      "bytes": "0041BE00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AC4",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AC8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60ACC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AD0",
+      "bytes": "86C39C25"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AD4",
+      "bytes": "0B00AD00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AD8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60ADC",
+      "bytes": "009D0900"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AE0",
+      "bytes": "70E79300"
+    },
+    {
+      "position": 1,
+      "address": "0x00A60AE4",
+      "bytes": "00000100"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x259CC385",
+      "name": "seaWLong_dry_055",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x259CC386",
+      "name": "seaWLong_dry_056",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

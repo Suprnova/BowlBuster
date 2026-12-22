@@ -1,0 +1,171 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SUNKENROAD_MECH_02",
+        "element": 47,
+        "id": "0x9C67E8D9",
+        "name": "+0x184",
+        "offset": "0x184",
+        "address": "0x00AF8204",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SUNKENROAD_MECH_02",
+        "element": 47,
+        "id": "0x9C67E8D9",
+        "name": "+0x1A4",
+        "offset": "0x1A4",
+        "address": "0x00AF8224",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "PLAT/Mechanism",
+          "field": "+0x1A4"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x00000000 0x3F800000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SUNKENROAD_MECH_02",
+        "element": 47,
+        "id": "0x9C67E8D9",
+        "name": "mech.rotptr",
+        "offset": "0x1AC",
+        "address": "0x00AF822C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.platform.mechanism.rotation-pointer",
+      "outcome": "never-turns",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B0D4B0",
+        "source": "capture"
+      },
+      "conditions": {
+        "mech.motion": "slides"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

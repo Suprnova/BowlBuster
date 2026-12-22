@@ -1,0 +1,283 @@
+{
+  "scene": "B101",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A75CEC"
+  },
+  "heap": {
+    "top": "0x00AC9AC0",
+    "cursor": "0x00AC9AC0",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 627,
+      "header": "0x009C53F8",
+      "address": "0x009C5440",
+      "size": "0x00008800",
+      "recorded": "0x009C5440",
+      "requested": "0x00008800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 1253,
+      "header": "0x00A75C30",
+      "address": "0x00A75C40",
+      "size": "0x000000E0",
+      "recorded": "0x00A75C40",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    },
+    {
+      "position": 1,
+      "op": 1254,
+      "header": "0x00A75D20",
+      "address": "0x00A75D30",
+      "size": "0x00000580",
+      "recorded": "0x00A75D30",
+      "requested": "0x00000580",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 1255,
+      "header": "0x00A762B0",
+      "address": "0x00A762C0",
+      "size": "0x000000E0",
+      "recorded": "0x00A762C0",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x00A75D20",
+      "kind": "header",
+      "offset": "0x00000000",
+      "block": {
+        "position": 1,
+        "op": 1254,
+        "header": "0x00A75D20",
+        "address": "0x00A75D30",
+        "size": "0x00000580",
+        "recorded": "0x00A75D30",
+        "requested": "0x00000580",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    },
+    {
+      "address": "0x00A75D24",
+      "kind": "header",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 1254,
+        "header": "0x00A75D20",
+        "address": "0x00A75D30",
+        "size": "0x00000580",
+        "recorded": "0x00A75D30",
+        "requested": "0x00000580",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    },
+    {
+      "address": "0x00A75D25",
+      "kind": "header",
+      "offset": "0x00000005",
+      "block": {
+        "position": 1,
+        "op": 1254,
+        "header": "0x00A75D20",
+        "address": "0x00A75D30",
+        "size": "0x00000580",
+        "recorded": "0x00A75D30",
+        "requested": "0x00000580",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    },
+    {
+      "address": "0x00A75D26",
+      "kind": "header",
+      "offset": "0x00000006",
+      "block": {
+        "position": 1,
+        "op": 1254,
+        "header": "0x00A75D20",
+        "address": "0x00A75D30",
+        "size": "0x00000580",
+        "recorded": "0x00A75D30",
+        "requested": "0x00000580",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    },
+    {
+      "address": "0x00A75D27",
+      "kind": "header",
+      "offset": "0x00000007",
+      "block": {
+        "position": 1,
+        "op": 1254,
+        "header": "0x00A75D20",
+        "address": "0x00A75D30",
+        "size": "0x00000580",
+        "recorded": "0x00A75D30",
+        "requested": "0x00000580",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    },
+    {
+      "address": "0x00A75D28",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 1254,
+        "header": "0x00A75D20",
+        "address": "0x00A75D30",
+        "size": "0x00000580",
+        "recorded": "0x00A75D30",
+        "requested": "0x00000580",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLPX",
+      "PL\\PLP3",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "B1\\B101.HOP",
+      "B1\\B101"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A75CFC",
+      "bytes": "997696FE"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D00",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D18",
+      "bytes": "EFBEADDE"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D1C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D34",
+      "bytes": "F9B86622"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D38",
+      "bytes": "0601"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D3A",
+      "bytes": "2D"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D40",
+      "bytes": "A05C0600"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D44",
+      "bytes": "20609C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D48",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D4A",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D4B",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D4C",
+      "bytes": "04010200"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D4D",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D4E",
+      "bytes": "0200"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D50",
+      "bytes": "08000004"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D54",
+      "bytes": "05001800"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D58",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D5C",
+      "bytes": "0063A700"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D60",
+      "bytes": "0063A700"
+    },
+    {
+      "position": 1,
+      "address": "0x00A75D64",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x2266B8F9",
+      "name": "SKYDOME MECH",
+      "class": "EvilHop.Assets.PlatformAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

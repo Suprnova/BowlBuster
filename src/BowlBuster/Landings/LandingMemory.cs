@@ -102,6 +102,11 @@ public sealed class LandingMemory
     public bool IsVolatile(uint address) => BlockAt(address) is { } block && reader.IsVolatile(block, address - block.Address);
 
     /// <summary>
+    /// The live blocks, in address order.
+    /// </summary>
+    internal IReadOnlyList<PlacedBlock> Live => live;
+
+    /// <summary>
     /// The capture of a load, which holds its blocks where its recorded run had them.
     /// </summary>
     internal ILoadCapture? CaptureOf(int position) => loads[position].Capture;

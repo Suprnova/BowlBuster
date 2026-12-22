@@ -1,0 +1,217 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "ENEMY_MANLINESS_POINT04",
+        "element": 3,
+        "id": "0x3CB34F2C",
+        "name": "+0x94",
+        "offset": "0x94",
+        "address": "0x00A0E9C4",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "PKUP",
+          "field": "+0x94"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x41F49F56",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "ENEMY_MANLINESS_POINT04",
+        "element": 3,
+        "id": "0x3CB34F2C",
+        "name": "bound.mat",
+        "offset": "0xB4",
+        "address": "0x00A0E9E4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.bound-matrix",
+      "outcome": "no-matrix",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "bound.is-box": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "ENEMY_MANLINESS_POINT04",
+        "element": 3,
+        "id": "0x3CB34F2C",
+        "name": "transl",
+        "offset": "0xB8",
+        "address": "0x00A0E9E8",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.translate",
+      "outcome": "not-carried",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00159C50",
+        "source": "capture"
+      },
+      "conditions": {
+        "entity.has-driver": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "ENEMY_MANLINESS_POINT04",
+        "element": 3,
+        "id": "0x3CB34F2C",
+        "name": "ffx",
+        "offset": "0xBC",
+        "address": "0x00A0E9EC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.pickup.effects",
+      "outcome": "unread",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

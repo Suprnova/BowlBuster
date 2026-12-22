@@ -1,0 +1,313 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009D2D0C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    },
+    {
+      "position": 1,
+      "op": 3471,
+      "header": "0x00B1E834",
+      "address": "0x00B1E840",
+      "size": "0x00001900",
+      "recorded": "0x00B1E280",
+      "requested": "0x00001900",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3472,
+      "header": "0x00B20140",
+      "address": "0x00B20150",
+      "size": "0x00001AB8",
+      "recorded": "0x00B1FB90",
+      "requested": "0x00001AB8",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3672,
+      "header": "0x00B283D8",
+      "address": "0x00B283F0",
+      "size": "0x00000AA0",
+      "recorded": "0x00B27E30",
+      "requested": "0x00000AA0",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3732,
+      "header": "0x00B3B434",
+      "address": "0x00B3B440",
+      "size": "0x000022B0",
+      "recorded": "0x00B3AE80",
+      "requested": "0x000022B0",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009D2758",
+      "bytes": "F1653959"
+    },
+    {
+      "position": 1,
+      "address": "0x009D275C",
+      "bytes": "60CEB300"
+    },
+    {
+      "position": 1,
+      "address": "0x009D2760",
+      "bytes": "F2653959"
+    },
+    {
+      "position": 1,
+      "address": "0x009D2778",
+      "bytes": "F5653959"
+    },
+    {
+      "position": 1,
+      "address": "0x009D277C",
+      "bytes": "40D0B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009D2780",
+      "bytes": "F6653959B8D0B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009D2784",
+      "bytes": "B8D0B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009D2788",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D2798",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D279A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27A0",
+      "bytes": "FAA58A7FE0ECB100"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27A4",
+      "bytes": "E0ECB100"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27A8",
+      "bytes": "FBC500EE5002B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27AC",
+      "bytes": "5002B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27B0",
+      "bytes": "FA651FB1"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27B4",
+      "bytes": "2881B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27B8",
+      "bytes": "FB651FB1"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27BC",
+      "bytes": "5081B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27C0",
+      "bytes": "FC651FB1"
+    },
+    {
+      "position": 1,
+      "address": "0x009D27C4",
+      "bytes": "7881B200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E288",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1ECE4",
+      "bytes": "FAA58A7F"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1ECE8",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB98",
+      "bytes": "11"
+    },
+    {
+      "position": 1,
+      "address": "0x00B20254",
+      "bytes": "FBC500EE"
+    },
+    {
+      "position": 1,
+      "address": "0x00B20258",
+      "bytes": "11"
+    },
+    {
+      "position": 1,
+      "address": "0x00B3AE88",
+      "bytes": "52"
+    },
+    {
+      "position": 1,
+      "address": "0x00B3D0BC",
+      "bytes": "F6653959"
+    },
+    {
+      "position": 1,
+      "address": "0x00B3D0C0",
+      "bytes": "52"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x593965F1",
+      "name": "UIMODEL EXTRA 6 2",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x593965F2",
+      "name": "UIMODEL EXTRA 6 3",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x593965F5",
+      "name": "UIMODEL EXTRA 6 6",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x593965F6",
+      "name": "UIMODEL EXTRA 6 7",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x7F8AA5FA",
+      "name": "MNUC_SND_RANDOM SFX",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    },
+    {
+      "id": "0xB11F65FA",
+      "name": "ARCHES_SCRIPT_WARN1",
+      "class": "EvilHop.Assets.ScriptAsset"
+    },
+    {
+      "id": "0xB11F65FB",
+      "name": "ARCHES_SCRIPT_WARN2",
+      "class": "EvilHop.Assets.ScriptAsset"
+    },
+    {
+      "id": "0xB11F65FC",
+      "name": "ARCHES_SCRIPT_WARN3",
+      "class": "EvilHop.Assets.ScriptAsset"
+    },
+    {
+      "id": "0xEE00C5FB",
+      "name": "POWERUPS SB GROUP",
+      "class": "EvilHop.Assets.GroupAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D2D44",
+      "id": "0x593965F6",
+      "value": "false",
+      "reason": null
+    },
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D2D64",
+      "id": "0x7F8AA5FA",
+      "value": "false",
+      "reason": null
+    },
+    {
+      "predicate": "object.events",
+      "field": "0x009D2D64",
+      "id": "0x7F8AA5FA",
+      "value": "parameter",
+      "reason": null
+    },
+    {
+      "predicate": "menu.role",
+      "field": "0x009D2D68",
+      "id": "0xEE00C5FB",
+      "value": "none",
+      "reason": null
+    },
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D2D68",
+      "id": "0xEE00C5FB",
+      "value": "false",
+      "reason": null
+    }
+  ]
+}

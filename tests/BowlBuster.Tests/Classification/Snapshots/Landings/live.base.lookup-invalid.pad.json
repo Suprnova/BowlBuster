@@ -1,0 +1,194 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009D037C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    },
+    {
+      "position": 1,
+      "op": 3724,
+      "header": "0x00B2E3D0",
+      "address": "0x00B2E3E0",
+      "size": "0x00005278",
+      "recorded": "0x00B2DE20",
+      "requested": "0x00005278",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009CFDC8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDCC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDD0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDE8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDEC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDF0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDF4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFDF8",
+      "bytes": "C5409946"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE08",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE0A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE10",
+      "bytes": "C880ACF22C26B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE14",
+      "bytes": "2C26B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE18",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE1C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE20",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE24",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE28",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE2C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE30",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009CFE34",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DE28",
+      "bytes": "50"
+    },
+    {
+      "position": 1,
+      "address": "0x00B32630",
+      "bytes": "C880ACF2"
+    },
+    {
+      "position": 1,
+      "address": "0x00B32634",
+      "bytes": "50"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x469940C5",
+      "name": "MAINCHALLENGE_FAIL_SCRIPT_1",
+      "class": "EvilHop.Assets.ScriptAsset"
+    },
+    {
+      "id": "0xF2AC80C8",
+      "name": "POWERUP 05 HS UIF CONFIRM",
+      "class": "EvilHop.Assets.UITextDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D03D4",
+      "id": "0xF2AC80C8",
+      "value": "false",
+      "reason": null
+    },
+    {
+      "predicate": "object.events",
+      "field": "0x009D03D4",
+      "id": "0xF2AC80C8",
+      "value": "pad",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "unculled-writes",
+    "effects": [
+      {
+        "kind": "memory-write",
+        "at": "now"
+      }
+    ],
+    "crash": null,
+    "unknown": {
+      "reason": "untraced-target",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "unculled-writes"
+      },
+      "suspect": null
+    },
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "unculled-writes"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x14",
+        "address": "0x0096DAA4",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "unknown",
+        "caller": "0x001374A1",
+        "position": 1,
+        "op": 515
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x34",
+        "address": "0x0096DAC4",
+        "size": 12,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "unknown",
+        "caller": "0x001374A1",
+        "position": 1,
+        "op": 515
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unknown-region",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unknown-region",
+        "key": {
+          "caller": "0x001374A1"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333 0x40833333",
+        "original": "0x00000000 0x00000000 0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "PSGLODR_016b.WAV",
+        "element": 0,
+        "id": "0x001420C9",
+        "name": "type",
+        "offset": "0x4",
+        "address": "0x006E7F44",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 3
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "asset-dir",
+          "type": "asset-dir",
+          "field": "type"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x534E4453",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "PSGLODR_016b.WAV",
+        "element": 0,
+        "id": "0x001420C9",
+        "name": "data",
+        "offset": "0x24",
+        "address": "0x006E7F64",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 3
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "asset-dir.data",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "asset-dir.data",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "asset-dir",
+        "type": "asset-dir",
+        "chain": [
+          "asset-dir"
+        ],
+        "object": "PSGLODR_016b.WAV",
+        "element": 0,
+        "id": "0x001420C9",
+        "name": "+0x28",
+        "offset": "0x28",
+        "address": "0x006E7F68",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "asset-directory",
+        "caller": "0x00192860",
+        "position": 1,
+        "op": 3
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "asset-dir",
+          "type": "asset-dir",
+          "field": "+0x28"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x00000000 0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

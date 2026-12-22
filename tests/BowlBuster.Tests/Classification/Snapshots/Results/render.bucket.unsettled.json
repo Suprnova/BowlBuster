@@ -1,0 +1,114 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "unsettled",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "untraced-target",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "unsettled"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "unsettled"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 1,
+        "id": null,
+        "name": "surf",
+        "offset": "0x38",
+        "address": "0x008CC674",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "model-pool",
+        "caller": "0x00182B2A",
+        "position": 1,
+        "op": 349
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 1,
+        "id": null,
+        "name": "scale",
+        "offset": "0x58",
+        "address": "0x008CC694",
+        "size": 12,
+        "kind": "Vector3"
+      },
+      "block": {
+        "kind": "model-pool",
+        "caller": "0x00182B2A",
+        "position": 1,
+        "op": 349
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "model.appearance",
+      "outcome": "changed",
+      "effects": [
+        {
+          "kind": "drawn-differently",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333 0x40833333",
+        "original": "0x00000000 0x00000000 0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

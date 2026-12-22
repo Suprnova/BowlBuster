@@ -1,0 +1,316 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "BARRIER_SIMP_16",
+        "element": 15,
+        "id": "0x682C38F7",
+        "name": "+0x18",
+        "offset": "0x18",
+        "address": "0x00A46614",
+        "size": 2,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x0000",
+        "original": "0x0000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "BARRIER_SIMP_16",
+        "element": 15,
+        "id": "0x682C38F7",
+        "name": "flags",
+        "offset": "0x1A",
+        "address": "0x00A46616",
+        "size": 1,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "SIMP",
+          "field": "flags"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00",
+        "original": "0x01",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "BARRIER_SIMP_16",
+        "element": 15,
+        "id": "0x682C38F7",
+        "name": "+0x1B",
+        "offset": "0x1B",
+        "address": "0x00A46617",
+        "size": 1,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "BARRIER_SIMP_16",
+        "element": 15,
+        "id": "0x682C38F7",
+        "name": "update",
+        "offset": "0x38",
+        "address": "0x00A46634",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.update",
+      "outcome": "not-every-frame",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.entity.update",
+          "outcome": "not-every-frame"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x0008D840",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "BARRIER_SIMP_16",
+        "element": 15,
+        "id": "0x682C38F7",
+        "name": "endUpdate",
+        "offset": "0x3C",
+        "address": "0x00A46638",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.end-update",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.entity.end-update",
+          "outcome": "other"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "BARRIER_SIMP_16",
+        "element": 15,
+        "id": "0x682C38F7",
+        "name": "bupdate",
+        "offset": "0x40",
+        "address": "0x00A4663C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.bound-update",
+      "outcome": "reset",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.bound-update",
+          "outcome": "reset"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00159BF0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

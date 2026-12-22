@@ -1,0 +1,41 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x0089035C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 348,
+      "header": "0x008902C0",
+      "address": "0x008902D0",
+      "size": "0x00032EAC",
+      "recorded": "0x0088FD10",
+      "requested": "0x00032EAC",
+      "alignment": "0x00000010",
+      "caller": "0x00182B2A"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [],
+  "assets": [],
+  "directories": [],
+  "answers": []
+}

@@ -1,0 +1,229 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "DISPLAY_01_SIMP_06",
+        "element": 43,
+        "id": "0xC7D1DE2B",
+        "name": "visUpdate",
+        "offset": "0x28",
+        "address": "0x00A48294",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "DISPLAY_01_SIMP_06",
+        "element": 43,
+        "id": "0xC7D1DE2B",
+        "name": "render",
+        "offset": "0x48",
+        "address": "0x00A482B4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.render",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.render",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "view",
+          "by": "view"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00058450",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "DISPLAY_01_SIMP_06",
+        "element": 43,
+        "id": "0xC7D1DE2B",
+        "name": "frame",
+        "offset": "0x4C",
+        "address": "0x00A482B8",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.frame",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.frame",
+          "outcome": "other"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "DISPLAY_01_SIMP_06",
+        "element": 43,
+        "id": "0xC7D1DE2B",
+        "name": "collis",
+        "offset": "0x50",
+        "address": "0x00A482BC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.collision",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.collision",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "BUILDING_01_TRIG_01",
+        "element": 19,
+        "id": "0xA3095F1D",
+        "name": "asset",
+        "offset": "0x14",
+        "address": "0x009F6714",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.base.asset",
+      "outcome": "lost",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.asset",
+          "outcome": "lost"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00923850",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "BUILDING_01_TRIG_01",
+        "element": 19,
+        "id": "0xA3095F1D",
+        "name": "camcollModel",
+        "offset": "0x34",
+        "address": "0x009F6734",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.collision-model",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.collision-model",
+          "outcome": "other"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "BUILDING_01_TRIG_01",
+        "element": 19,
+        "id": "0xA3095F1D",
+        "name": "update",
+        "offset": "0x38",
+        "address": "0x009F6738",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.update",
+      "outcome": "called",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.update",
+          "outcome": "called"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "play"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x0008E880",
+        "source": "capture"
+      },
+      "conditions": {
+        "entity.update": "own"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "BUILDING_01_TRIG_01",
+        "element": 19,
+        "id": "0xA3095F1D",
+        "name": "endUpdate",
+        "offset": "0x3C",
+        "address": "0x009F673C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.end-update",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.entity.end-update",
+          "outcome": "other"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PLYR",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLYR"
+        ],
+        "object": "PLAYER_WIDGET",
+        "element": 0,
+        "id": "0xABA0EE16",
+        "name": "+0x94",
+        "offset": "0x94",
+        "address": "0x006E7834",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00072670",
+        "position": 1,
+        "op": 0
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "PLYR",
+          "field": "+0x94"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x4115A0F9",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLYR",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLYR"
+        ],
+        "object": "PLAYER_WIDGET",
+        "element": 0,
+        "id": "0xABA0EE16",
+        "name": "bound.mat",
+        "offset": "0xB4",
+        "address": "0x006E7854",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00072670",
+        "position": 1,
+        "op": 0
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.bound-matrix",
+      "outcome": "no-matrix",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "bound.is-box": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLYR",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLYR"
+        ],
+        "object": "PLAYER_WIDGET",
+        "element": 0,
+        "id": "0xABA0EE16",
+        "name": "transl",
+        "offset": "0xB8",
+        "address": "0x006E7858",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00072670",
+        "position": 1,
+        "op": 0
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.translate",
+      "outcome": "not-carried",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00159C50",
+        "source": "capture"
+      },
+      "conditions": {
+        "entity.has-driver": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLYR",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLYR"
+        ],
+        "object": "PLAYER_WIDGET",
+        "element": 0,
+        "id": "0xABA0EE16",
+        "name": "ffx",
+        "offset": "0xBC",
+        "address": "0x006E785C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00072670",
+        "position": 1,
+        "op": 0
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.effects",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.entity.effects",
+          "outcome": "other"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x009E8420",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

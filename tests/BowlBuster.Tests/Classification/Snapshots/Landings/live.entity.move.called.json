@@ -1,0 +1,226 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00AF01EC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3145,
+      "header": "0x00AEFF30",
+      "address": "0x00AEFF40",
+      "size": "0x00016DC0",
+      "recorded": "0x00AEF980",
+      "requested": "0x00016DC0",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 3149,
+      "header": "0x00B07070",
+      "address": "0x00B07080",
+      "size": "0x000000E0",
+      "recorded": "0x00B06AC0",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    },
+    {
+      "position": 1,
+      "op": 3150,
+      "header": "0x00B07160",
+      "address": "0x00B07170",
+      "size": "0x000000F0",
+      "recorded": "0x00B06BB0",
+      "requested": "0x000000F0",
+      "alignment": "0x00000010",
+      "caller": "0x0017C7F2"
+    },
+    {
+      "position": 1,
+      "op": 4260,
+      "header": "0x00B937B0",
+      "address": "0x00B937C0",
+      "size": "0x00000100",
+      "recorded": "0x00B93200",
+      "requested": "0x00000100",
+      "alignment": "0x00000010",
+      "caller": "0x001663BE"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00AEF984",
+      "bytes": "F61881DE"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEF988",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC3C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC40",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC44",
+      "bytes": "975E92F7"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC48",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC58",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC5C",
+      "bytes": "0D010200"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC5D",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC60",
+      "bytes": "00000004"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC64",
+      "bytes": "05181800"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC68",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC6C",
+      "bytes": "006BB000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC78",
+      "bytes": "F0DE"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC7A",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC80",
+      "bytes": "F09B1500"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC84",
+      "bytes": "70840500"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC88",
+      "bytes": "50840500"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC8C",
+      "bytes": "B06BB000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC90",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC94",
+      "bytes": "40FCAE00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC98",
+      "bytes": "02000200"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFC9C",
+      "bytes": "0100EA00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFCA0",
+      "bytes": "18813000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEFCA4",
+      "bytes": "4832B900"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xDE8118F6",
+      "name": "STATUE_01_PLAT_01",
+      "class": "EvilHop.Assets.PlatformAsset"
+    },
+    {
+      "id": "0xF7925E97",
+      "name": "STATUE_02_PLAT_01",
+      "class": "EvilHop.Assets.PlatformAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "entity.update",
+      "field": "0x00AF0244",
+      "id": "0xF7925E97",
+      "value": "shared",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x00AF024C",
+      "id": "0xF7925E97",
+      "value": "shared",
+      "reason": null
+    }
+  ]
+}

@@ -44,6 +44,7 @@ Warnings are errors, and `dotnet format --verify-no-changes`, `ruff check` and `
 ## Tests
 
 - Arrange, Act, Assert, in that order. Act and Assert may share a line when that reads better.
+- `Classification/Snapshots/` compares recorded landings' results with committed ones. When a change to a result is meant, run the tests with `BOWLBUSTER_ACCEPT_SNAPSHOTS=1` and review the diff.
 
 ## Commits
 

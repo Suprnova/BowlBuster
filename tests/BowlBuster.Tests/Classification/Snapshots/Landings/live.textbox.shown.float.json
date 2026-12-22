@@ -1,0 +1,158 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B2C32C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3700,
+      "header": "0x00B2C2A0",
+      "address": "0x00B2C2B0",
+      "size": "0x00000FC0",
+      "recorded": "0x00B2BCF0",
+      "requested": "0x00000FC0",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B2BCF4",
+      "bytes": "7318D66D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BCF8",
+      "bytes": "33"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD7C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD80",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD98",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD9C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDA0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDA4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDA8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDB8",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDBA",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDC0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDC4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDC8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDCC",
+      "bytes": "287A4D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDD0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDD4",
+      "bytes": "A4A337CB"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDD8",
+      "bytes": "33001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDDC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDE0",
+      "bytes": "009B0200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BDE4",
+      "bytes": "06000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x6DD61873",
+      "name": "DIALOG_TEXTBOX",
+      "class": "EvilHop.Assets.TextBoxDynamicAsset"
+    },
+    {
+      "id": "0xCB37A3A4",
+      "name": "FREEZY_TIMER_TEXTBOX",
+      "class": "EvilHop.Assets.TextBoxDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

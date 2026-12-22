@@ -1,0 +1,247 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009DC49C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    },
+    {
+      "position": 1,
+      "op": 3727,
+      "header": "0x00B336F4",
+      "address": "0x00B33700",
+      "size": "0x00007C4C",
+      "recorded": "0x00B33140",
+      "requested": "0x00007C4C",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    },
+    {
+      "position": 1,
+      "op": 3809,
+      "header": "0x00B44A60",
+      "address": "0x00B44A70",
+      "size": "0x00002470",
+      "recorded": "0x00B444B0",
+      "requested": "0x00002470",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009DBEE8",
+      "bytes": "E3385348"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBEEC",
+      "bytes": "B43FB300"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBEF0",
+      "bytes": "DEF8E952"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF08",
+      "bytes": "E1F8E952"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF0C",
+      "bytes": "C046B400"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF10",
+      "bytes": "E3F8E9527047B400"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF14",
+      "bytes": "7047B400"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF18",
+      "bytes": "E9F831BC"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF28",
+      "bytes": "E5F8E952"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF2A",
+      "bytes": "E9"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF30",
+      "bytes": "E6F8E9528049B400"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF34",
+      "bytes": "8049B400"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF38",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF3C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF40",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF44",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF48",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF4C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF50",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009DBF54",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B444B8",
+      "bytes": "72"
+    },
+    {
+      "position": 1,
+      "address": "0x00B44774",
+      "bytes": "E3F8E952"
+    },
+    {
+      "position": 1,
+      "address": "0x00B44778",
+      "bytes": "72"
+    },
+    {
+      "position": 1,
+      "address": "0x00B44984",
+      "bytes": "E6F8E952"
+    },
+    {
+      "position": 1,
+      "address": "0x00B44988",
+      "bytes": "72"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x485338E3",
+      "name": "LOADING BKG UII",
+      "class": "EvilHop.Assets.UIImageDynamicAsset"
+    },
+    {
+      "id": "0x52E9F8DE",
+      "name": "RING_001",
+      "class": "EvilHop.Assets.RingDynamicAsset"
+    },
+    {
+      "id": "0x52E9F8E1",
+      "name": "RING_004",
+      "class": "EvilHop.Assets.RingDynamicAsset"
+    },
+    {
+      "id": "0x52E9F8E3",
+      "name": "RING_006",
+      "class": "EvilHop.Assets.RingDynamicAsset"
+    },
+    {
+      "id": "0x52E9F8E5",
+      "name": "RING_008",
+      "class": "EvilHop.Assets.RingDynamicAsset"
+    },
+    {
+      "id": "0x52E9F8E6",
+      "name": "RING_009",
+      "class": "EvilHop.Assets.RingDynamicAsset"
+    },
+    {
+      "id": "0xBC31F8E9",
+      "name": "SUNKENROAD_TRIG_01",
+      "class": "EvilHop.Assets.TriggerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009DC4D4",
+      "id": "0x52E9F8E3",
+      "value": "true",
+      "reason": null
+    },
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009DC4F4",
+      "id": "0x52E9F8E6",
+      "value": "true",
+      "reason": null
+    },
+    {
+      "predicate": "object.events",
+      "field": "0x009DC4F4",
+      "id": "0x52E9F8E6",
+      "value": "none",
+      "reason": null
+    }
+  ]
+}

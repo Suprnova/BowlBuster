@@ -1,0 +1,170 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "seaWLong_dry_055",
+        "element": 434,
+        "id": "0x259CC385",
+        "name": "atbl",
+        "offset": "0xDC",
+        "address": "0x00A61064",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.entity.animation-table",
+      "outcome": "zeroed",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.entity.animation-table",
+          "outcome": "zeroed"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00BD9790",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "seaWLong_dry_055",
+        "element": 434,
+        "id": "0x259CC385",
+        "name": "+0xFC",
+        "offset": "0xFC",
+        "address": "0x00A61084",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "SIMP",
+          "field": "+0xFC"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x00000000 0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SIMP",
+        "chain": [
+          "Base",
+          "Entity",
+          "SIMP"
+        ],
+        "object": "seaWLong_dry_056",
+        "element": 435,
+        "id": "0x259CC386",
+        "name": "vtable",
+        "offset": "0x0",
+        "address": "0x00A6108C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 1296
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.vtable",
+      "outcome": "unused",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.has-vtable": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

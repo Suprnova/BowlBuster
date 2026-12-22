@@ -1,0 +1,193 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009BB9BC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 722,
+      "header": "0x009BB910",
+      "address": "0x009BB920",
+      "size": "0x000000C0",
+      "recorded": "0x009BB360",
+      "requested": "0x000000C0",
+      "alignment": "0x00000010",
+      "caller": "0x000127A7"
+    },
+    {
+      "position": 1,
+      "op": 723,
+      "header": "0x009BB9E0",
+      "address": "0x009BB9F0",
+      "size": "0x0000039C",
+      "recorded": "0x009BB430",
+      "requested": "0x0000039C",
+      "alignment": "0x00000010",
+      "caller": "0x001A05D5"
+    },
+    {
+      "position": 1,
+      "op": 724,
+      "header": "0x009BBD8C",
+      "address": "0x009BBDA0",
+      "size": "0x000016F8",
+      "recorded": "0x009BB7E0",
+      "requested": "0x000016F8",
+      "alignment": "0x00000010",
+      "caller": "0x0006FA1F"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x009BB9E8",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 723,
+        "header": "0x009BB9E0",
+        "address": "0x009BB9F0",
+        "size": "0x0000039C",
+        "recorded": "0x009BB430",
+        "requested": "0x0000039C",
+        "alignment": "0x00000010",
+        "caller": "0x001A05D5"
+      }
+    },
+    {
+      "address": "0x009BB9EC",
+      "kind": "padding",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 723,
+        "header": "0x009BB9E0",
+        "address": "0x009BB9F0",
+        "size": "0x0000039C",
+        "recorded": "0x009BB430",
+        "requested": "0x0000039C",
+        "alignment": "0x00000010",
+        "caller": "0x001A05D5"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009BB40C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB410",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB430",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB434",
+      "bytes": "22AB6B9F"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB438",
+      "bytes": "1A001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB448",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB44A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB450",
+      "bytes": "0000803F"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB454",
+      "bytes": "00000000E0B79B00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB458",
+      "bytes": "E0B79B00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB45C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB460",
+      "bytes": "4176DD07"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB464",
+      "bytes": "1A001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB468",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB46C",
+      "bytes": "20B40600"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB470",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB474",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x07DD7641",
+      "name": "TRACK_SURFACE",
+      "class": "EvilHop.Assets.SurfaceAsset"
+    },
+    {
+      "id": "0x9F6BAB22",
+      "name": "RING UV ANIM SURF",
+      "class": "EvilHop.Assets.SurfaceAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

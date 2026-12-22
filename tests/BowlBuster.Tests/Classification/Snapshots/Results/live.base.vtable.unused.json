@@ -1,0 +1,168 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "SURF",
+        "chain": [
+          "Base",
+          "SURF"
+        ],
+        "object": "RING UV ANIM SURF",
+        "element": 0,
+        "id": "0x9F6BAB22",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x009BB9F4",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x001A05D5",
+        "position": 1,
+        "op": 723
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "SURF",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x9F6BAB22",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SURF",
+        "chain": [
+          "Base",
+          "SURF"
+        ],
+        "object": "RING UV ANIM SURF",
+        "element": 0,
+        "id": "0x9F6BAB22",
+        "name": "+0x24",
+        "offset": "0x24",
+        "address": "0x009BBA14",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x001A05D5",
+        "position": 1,
+        "op": 723
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "SURF",
+          "field": "+0x24"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x00000000 0x009BB7E0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SURF",
+        "chain": [
+          "Base",
+          "SURF"
+        ],
+        "object": "TRACK_SURFACE",
+        "element": 1,
+        "id": "0x07DD7641",
+        "name": "vtable",
+        "offset": "0x0",
+        "address": "0x009BBA1C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x001A05D5",
+        "position": 1,
+        "op": 723
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.vtable",
+      "outcome": "unused",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.has-vtable": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

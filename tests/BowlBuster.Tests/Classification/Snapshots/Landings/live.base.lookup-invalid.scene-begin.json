@@ -1,0 +1,244 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009D221C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    },
+    {
+      "position": 1,
+      "op": 1295,
+      "header": "0x00A42D04",
+      "address": "0x00A42D10",
+      "size": "0x000029A0",
+      "recorded": "0x00A42750",
+      "requested": "0x000029A0",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3472,
+      "header": "0x00B20140",
+      "address": "0x00B20150",
+      "size": "0x00001AB8",
+      "recorded": "0x00B1FB90",
+      "requested": "0x00001AB8",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009D1C68",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C6C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C70",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C88",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C8C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C90",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C94",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1C98",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CA8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CAA",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CB0",
+      "bytes": "9C2404694C15B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CB4",
+      "bytes": "4C15B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CB8",
+      "bytes": "9D2404697015B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CBC",
+      "bytes": "7015B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CC0",
+      "bytes": "9E64C6A2"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CC4",
+      "bytes": "3035A400"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CC8",
+      "bytes": "9E240469"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CCC",
+      "bytes": "9415B200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CD0",
+      "bytes": "9F240469"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1CD4",
+      "bytes": "B815B200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB98",
+      "bytes": "11"
+    },
+    {
+      "position": 1,
+      "address": "0x00B21550",
+      "bytes": "9C240469"
+    },
+    {
+      "position": 1,
+      "address": "0x00B21554",
+      "bytes": "11"
+    },
+    {
+      "position": 1,
+      "address": "0x00B21574",
+      "bytes": "9D240469"
+    },
+    {
+      "position": 1,
+      "address": "0x00B21578",
+      "bytes": "11"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x6904249C",
+      "name": "VOLUME_A",
+      "class": "EvilHop.Assets.GroupAsset"
+    },
+    {
+      "id": "0x6904249D",
+      "name": "VOLUME_B",
+      "class": "EvilHop.Assets.GroupAsset"
+    },
+    {
+      "id": "0x6904249E",
+      "name": "VOLUME_C",
+      "class": "EvilHop.Assets.GroupAsset"
+    },
+    {
+      "id": "0x6904249F",
+      "name": "VOLUME_D",
+      "class": "EvilHop.Assets.GroupAsset"
+    },
+    {
+      "id": "0xA2C6649E",
+      "name": "STATUE_01_EMIT_01",
+      "class": "EvilHop.Assets.ParticleEmitterAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D2274",
+      "id": "0x6904249C",
+      "value": "false",
+      "reason": null
+    },
+    {
+      "predicate": "object.events",
+      "field": "0x009D2274",
+      "id": "0x6904249C",
+      "value": "scene-begin",
+      "reason": null
+    },
+    {
+      "predicate": "menu.role",
+      "field": "0x009D2278",
+      "id": "0x6904249D",
+      "value": "none",
+      "reason": null
+    },
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D2278",
+      "id": "0x6904249D",
+      "value": "false",
+      "reason": null
+    }
+  ]
+}

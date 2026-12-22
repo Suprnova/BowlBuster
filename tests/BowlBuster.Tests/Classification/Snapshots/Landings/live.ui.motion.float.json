@@ -1,0 +1,158 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B28F4C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3673,
+      "header": "0x00B28E90",
+      "address": "0x00B28EA0",
+      "size": "0x00000408",
+      "recorded": "0x00B288E0",
+      "requested": "0x00000408",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B288E8",
+      "bytes": "3A"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28990",
+      "bytes": "34E4E7B7"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28994",
+      "bytes": "3A"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2899C",
+      "bytes": "206F1600"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289A0",
+      "bytes": "D06A2A00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289B8",
+      "bytes": "CDCC4C3E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289BC",
+      "bytes": "CECCCC3D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289C0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289C4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289C8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289D8",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289DA",
+      "bytes": "80"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289E0",
+      "bytes": "0000143F"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289E4",
+      "bytes": "ABAAAA3D0AD7A33C"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289E8",
+      "bytes": "0AD7A33C"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289EC",
+      "bytes": "CDCC4C3E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289F0",
+      "bytes": "CECCCC3D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289F4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289F8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B289FC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28A00",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28A04",
+      "bytes": "0000803F"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xB7E7E434",
+      "name": "HUD_MODEL_MANILESS_POINTS",
+      "class": "EvilHop.Assets.HUDModelDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

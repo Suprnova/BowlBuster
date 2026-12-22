@@ -1,0 +1,257 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "colour",
+        "offset": "0x20",
+        "address": "0x00A379A0",
+        "size": 12,
+        "kind": "Vector3"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 1077
+      },
+      "written": "zero",
+      "write": "partial",
+      "rule": "model.appearance",
+      "outcome": "changed",
+      "effects": [
+        {
+          "kind": "drawn-differently",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x3F800000 0x00000000 0x3F800000",
+        "original": "0x3F800000 0x3F800000 0x3F800000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "+0x44",
+        "offset": "0x44",
+        "address": "0x00A379C4",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 1077
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "model",
+          "type": "model",
+          "field": "+0x44"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x009544B0 0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "flags",
+        "offset": "0x4C",
+        "address": "0x00A379CC",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 1077
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "model.flags",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "model.flags",
+          "outcome": "other"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x3333",
+        "original": "0x0105",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "boneCount",
+        "offset": "0x4E",
+        "address": "0x00A379CE",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 1077
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "model.flags",
+      "outcome": "other",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "model.flags",
+          "outcome": "other"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x83",
+        "original": "0x0D",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "model",
+        "type": "model",
+        "chain": [
+          "model"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "+0x4F",
+        "offset": "0x4F",
+        "address": "0x00A379CF",
+        "size": 1,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "model-instance",
+        "caller": "0x00186603",
+        "position": 1,
+        "op": 1077
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "model",
+          "type": "model",
+          "field": "+0x4F"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

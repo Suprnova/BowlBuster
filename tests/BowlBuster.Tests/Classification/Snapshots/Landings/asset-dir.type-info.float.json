@@ -1,0 +1,172 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x007BC8DC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 147,
+      "header": "0x007BC8E0",
+      "address": "0x007BC900",
+      "size": "0x0001B180",
+      "recorded": "0x007BC340",
+      "requested": "0x0001B180",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x007BC8EC",
+      "kind": "padding",
+      "offset": "0x00000014",
+      "block": {
+        "position": 1,
+        "op": 147,
+        "header": "0x007BC8E0",
+        "address": "0x007BC900",
+        "size": "0x0001B180",
+        "recorded": "0x007BC340",
+        "requested": "0x0001B180",
+        "alignment": "0x00000040",
+        "caller": "0x00192860"
+      }
+    },
+    {
+      "address": "0x007BC8F0",
+      "kind": "padding",
+      "offset": "0x00000010",
+      "block": {
+        "position": 1,
+        "op": 147,
+        "header": "0x007BC8E0",
+        "address": "0x007BC900",
+        "size": "0x0001B180",
+        "recorded": "0x007BC340",
+        "requested": "0x0001B180",
+        "alignment": "0x00000040",
+        "caller": "0x00192860"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x007BC348",
+      "bytes": "00E00A00"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC34C",
+      "bytes": "60AB0000"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC350",
+      "bytes": "A0040000"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC354",
+      "bytes": "F1D40126"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC358",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC368",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC36A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC370",
+      "bytes": "60AB0000"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC374",
+      "bytes": "102A2B00"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC378",
+      "bytes": "B8E94000"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC37C",
+      "bytes": "D00F4300"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC380",
+      "bytes": "55495F63"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC384",
+      "bytes": "6F6E6365"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC388",
+      "bytes": "70745F30"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC38C",
+      "bytes": "355F7472"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC390",
+      "bytes": "656E6368"
+    },
+    {
+      "position": 1,
+      "address": "0x007BC394",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [],
+  "directories": [
+    {
+      "archive": "MN\\MNUI",
+      "count": 1156,
+      "records": {
+        "0": {
+          "id": "0x0003005C",
+          "name": "UI_concept_05_trench",
+          "class": "EvilHop.Assets.GenericPayloadAsset"
+        }
+      }
+    }
+  ],
+  "answers": []
+}

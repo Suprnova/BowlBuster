@@ -1,0 +1,209 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x27F4",
+        "address": "0x00977FF4",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "unknown",
+        "caller": "0x00183D42",
+        "position": 1,
+        "op": 657
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "walk",
+        "type": "walk",
+        "chain": [
+          "walk"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "object",
+        "offset": "0x4",
+        "address": "0x00978014",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "walk-records",
+        "caller": "0x00188FC8",
+        "position": 1,
+        "op": 658
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "walk.record.object",
+      "outcome": "skipped",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "walk.record.object",
+          "outcome": "skipped"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x01BD9A80",
+        "source": "capture"
+      },
+      "conditions": {
+        "walk.skips-object": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "walk",
+        "type": "walk",
+        "chain": [
+          "walk"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "flags",
+        "offset": "0x8",
+        "address": "0x00978018",
+        "size": 4,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "walk-records",
+        "caller": "0x00188FC8",
+        "position": 1,
+        "op": 658
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "walk.record.other",
+      "outcome": "changed",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "walk.record.other",
+          "outcome": "changed"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000001",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "walk",
+        "type": "walk",
+        "chain": [
+          "walk"
+        ],
+        "object": null,
+        "element": 0,
+        "id": null,
+        "name": "+0xC",
+        "offset": "0xC",
+        "address": "0x0097801C",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "walk-records",
+        "caller": "0x00188FC8",
+        "position": 1,
+        "op": 658
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "walk",
+          "type": "walk",
+          "field": "+0xC"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

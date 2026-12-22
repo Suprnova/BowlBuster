@@ -1,0 +1,225 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009BB9FC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 723,
+      "header": "0x009BB9E0",
+      "address": "0x009BB9F0",
+      "size": "0x0000039C",
+      "recorded": "0x009BB430",
+      "requested": "0x0000039C",
+      "alignment": "0x00000010",
+      "caller": "0x001A05D5"
+    },
+    {
+      "position": 1,
+      "op": 724,
+      "header": "0x009BBD8C",
+      "address": "0x009BBDA0",
+      "size": "0x000016F8",
+      "recorded": "0x009BB7E0",
+      "requested": "0x000016F8",
+      "alignment": "0x00000010",
+      "caller": "0x0006FA1F"
+    },
+    {
+      "position": 1,
+      "op": 3145,
+      "header": "0x00AEFF30",
+      "address": "0x00AEFF40",
+      "size": "0x00016DC0",
+      "recorded": "0x00AEF980",
+      "requested": "0x00016DC0",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009BB434",
+      "bytes": "22AB6B9F"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB438",
+      "bytes": "1A"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB44C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB450",
+      "bytes": "0000803F"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB460",
+      "bytes": "4176DD07"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB464",
+      "bytes": "1A"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB468",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB46C",
+      "bytes": "20B40600"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB470",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB474",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB478",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB488",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB48A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB48C",
+      "bytes": "86EF552A"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB490",
+      "bytes": "1A001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB491",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB492",
+      "bytes": "1D00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB494",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB498",
+      "bytes": "20B40600"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB49C",
+      "bytes": "02000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4A0",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4A4",
+      "bytes": "C0A6AF00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4A8",
+      "bytes": "0000803F"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4AC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4B0",
+      "bytes": "10BA9B00"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4B4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4B8",
+      "bytes": "4C16521B"
+    },
+    {
+      "position": 1,
+      "address": "0x009BB4BC",
+      "bytes": "1A"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x07DD7641",
+      "name": "TRACK_SURFACE",
+      "class": "EvilHop.Assets.SurfaceAsset"
+    },
+    {
+      "id": "0x1B52164C",
+      "name": "SURFACE_GRASS",
+      "class": "EvilHop.Assets.SurfaceAsset"
+    },
+    {
+      "id": "0x2A55EF86",
+      "name": "SURFACE_CEMENT",
+      "class": "EvilHop.Assets.SurfaceAsset"
+    },
+    {
+      "id": "0x9F6BAB22",
+      "name": "RING UV ANIM SURF",
+      "class": "EvilHop.Assets.SurfaceAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

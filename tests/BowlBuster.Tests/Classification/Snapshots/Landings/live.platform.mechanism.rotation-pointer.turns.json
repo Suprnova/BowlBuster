@@ -1,0 +1,195 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00AF1ECC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 468,
+      "header": "0x00920048",
+      "address": "0x00920080",
+      "size": "0x0004C800",
+      "recorded": "0x0091FAC0",
+      "requested": "0x0004C800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 3145,
+      "header": "0x00AEFF30",
+      "address": "0x00AEFF40",
+      "size": "0x00016DC0",
+      "recorded": "0x00AEF980",
+      "requested": "0x00016DC0",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 3182,
+      "header": "0x00B093F0",
+      "address": "0x00B09400",
+      "size": "0x000000F0",
+      "recorded": "0x00B08E40",
+      "requested": "0x000000F0",
+      "alignment": "0x00000010",
+      "caller": "0x0017C7F2"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x0092D180",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x00AEF988",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF17C4",
+      "bytes": "04D3CD26"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF17C8",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF17DC",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF18B0",
+      "bytes": "7CD19200"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF191C",
+      "bytes": "363C8041"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1920",
+      "bytes": "AEB642C0"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1938",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF193C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1940",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1944",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1948",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1958",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF195A",
+      "bytes": "48"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1960",
+      "bytes": "00004842"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1964",
+      "bytes": "000000000000803F"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1968",
+      "bytes": "0000803F"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF196C",
+      "bytes": "EC8EB000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1970",
+      "bytes": "C017AF00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1974",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1978",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF197C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1980",
+      "bytes": "01000100"
+    },
+    {
+      "position": 1,
+      "address": "0x00AF1984",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x26CDD304",
+      "name": "SKYDOME_BASE_MECH",
+      "class": "EvilHop.Assets.PlatformAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

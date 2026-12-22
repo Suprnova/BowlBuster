@@ -1,0 +1,292 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B2010C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3471,
+      "header": "0x00B1E834",
+      "address": "0x00B1E840",
+      "size": "0x00001900",
+      "recorded": "0x00B1E280",
+      "requested": "0x00001900",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3472,
+      "header": "0x00B20140",
+      "address": "0x00B20150",
+      "size": "0x00001AB8",
+      "recorded": "0x00B1FB90",
+      "requested": "0x00001AB8",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3473,
+      "header": "0x00B21C08",
+      "address": "0x00B21C20",
+      "size": "0x000000E4",
+      "recorded": "0x00B21660",
+      "requested": "0x000000E4",
+      "alignment": "0x00000010",
+      "caller": "0x00176466"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x00B20140",
+      "kind": "header",
+      "offset": "0x00000000",
+      "block": {
+        "position": 1,
+        "op": 3472,
+        "header": "0x00B20140",
+        "address": "0x00B20150",
+        "size": "0x00001AB8",
+        "recorded": "0x00B1FB90",
+        "requested": "0x00001AB8",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B20144",
+      "kind": "header",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 3472,
+        "header": "0x00B20140",
+        "address": "0x00B20150",
+        "size": "0x00001AB8",
+        "recorded": "0x00B1FB90",
+        "requested": "0x00001AB8",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B20145",
+      "kind": "header",
+      "offset": "0x00000005",
+      "block": {
+        "position": 1,
+        "op": 3472,
+        "header": "0x00B20140",
+        "address": "0x00B20150",
+        "size": "0x00001AB8",
+        "recorded": "0x00B1FB90",
+        "requested": "0x00001AB8",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B20146",
+      "kind": "header",
+      "offset": "0x00000006",
+      "block": {
+        "position": 1,
+        "op": 3472,
+        "header": "0x00B20140",
+        "address": "0x00B20150",
+        "size": "0x00001AB8",
+        "recorded": "0x00B1FB90",
+        "requested": "0x00001AB8",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B20147",
+      "kind": "header",
+      "offset": "0x00000007",
+      "block": {
+        "position": 1,
+        "op": 3472,
+        "header": "0x00B20140",
+        "address": "0x00B20150",
+        "size": "0x00001AB8",
+        "recorded": "0x00B1FB90",
+        "requested": "0x00001AB8",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B20148",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 3472,
+        "header": "0x00B20140",
+        "address": "0x00B20150",
+        "size": "0x00001AB8",
+        "recorded": "0x00B1FB90",
+        "requested": "0x00001AB8",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B1E288",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB44",
+      "bytes": "A4262588"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB48",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB5C",
+      "bytes": "00008046"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB60",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB64",
+      "bytes": "FF3DC9DB"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB68",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB78",
+      "bytes": "FFFFFFFF"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB7C",
+      "bytes": "00008046"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB94",
+      "bytes": "D185EAE4"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB98",
+      "bytes": "1103"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FB9A",
+      "bytes": "1D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBA0",
+      "bytes": "A0EA1600"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBA4",
+      "bytes": "60E76C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBA8",
+      "bytes": "6016B200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBAC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBB0",
+      "bytes": "03000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBB4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBB8",
+      "bytes": "DE103FC3"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBBC",
+      "bytes": "11001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBC0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1FBC4",
+      "bytes": "A0EA1600"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x882526A4",
+      "name": "FIRE_EMIT_SFX_10",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    },
+    {
+      "id": "0xC33F10DE",
+      "name": "SOUND GROUP",
+      "class": "EvilHop.Assets.GroupAsset"
+    },
+    {
+      "id": "0xDBC93DFF",
+      "name": "PLANKTON_SFX",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    },
+    {
+      "id": "0xE4EA85D1",
+      "name": "CONTROL GROUP ALL",
+      "class": "EvilHop.Assets.GroupAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

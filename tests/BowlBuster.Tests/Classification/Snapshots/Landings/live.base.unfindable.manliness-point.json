@@ -1,0 +1,282 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009D22BC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    },
+    {
+      "position": 1,
+      "op": 976,
+      "header": "0x00A0E114",
+      "address": "0x00A0E120",
+      "size": "0x00023710",
+      "recorded": "0x00A0DB60",
+      "requested": "0x00023710",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 1233,
+      "header": "0x00A41D30",
+      "address": "0x00A41D40",
+      "size": "0x00000600",
+      "recorded": "0x00A41780",
+      "requested": "0x00000600",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 1296,
+      "header": "0x00A456B0",
+      "address": "0x00A456C0",
+      "size": "0x0004789C",
+      "recorded": "0x00A45100",
+      "requested": "0x0004789C",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 3662,
+      "header": "0x00B251A8",
+      "address": "0x00B251C0",
+      "size": "0x00002958",
+      "recorded": "0x00B24C00",
+      "requested": "0x00002958",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009D1D08",
+      "bytes": "A704DA88"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D0C",
+      "bytes": "C01CA400"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D10",
+      "bytes": "A8041781"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D28",
+      "bytes": "ABE40366"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D2C",
+      "bytes": "484FB200"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D30",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D34",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D38",
+      "bytes": "AD64561A"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D48",
+      "bytes": "AF64561A"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D4A",
+      "bytes": "56"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D50",
+      "bytes": "B064561A0863A800"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D54",
+      "bytes": "0863A800"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D58",
+      "bytes": "B1C4C10F70E5A100"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D5C",
+      "bytes": "70E5A100"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D60",
+      "bytes": "B164561A"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D64",
+      "bytes": "0C64A800"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D68",
+      "bytes": "B264561A"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D6C",
+      "bytes": "1065A800"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D70",
+      "bytes": "B364561A"
+    },
+    {
+      "position": 1,
+      "address": "0x009D1D74",
+      "bytes": "1466A800"
+    },
+    {
+      "position": 1,
+      "address": "0x00A0DB68",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00A1E574",
+      "bytes": "B1C4C10F"
+    },
+    {
+      "position": 1,
+      "address": "0x00A1E578",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00A45108",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A8630C",
+      "bytes": "B064561A"
+    },
+    {
+      "position": 1,
+      "address": "0x00A86310",
+      "bytes": "0B"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x0FC1C4B1",
+      "name": "ENEMY_MANLINESS_POINT100",
+      "class": "EvilHop.Assets.PickupAsset"
+    },
+    {
+      "id": "0x1A5664AD",
+      "name": "small_rock_dirt_050",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x1A5664AF",
+      "name": "small_rock_dirt_052",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x1A5664B0",
+      "name": "small_rock_dirt_053",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x1A5664B1",
+      "name": "small_rock_dirt_054",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x1A5664B2",
+      "name": "small_rock_dirt_055",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x1A5664B3",
+      "name": "small_rock_dirt_056",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    },
+    {
+      "id": "0x6603E4AB",
+      "name": "PU_SELECTABLE_COND KS",
+      "class": "EvilHop.Assets.ConditionalAsset"
+    },
+    {
+      "id": "0x811704A8",
+      "name": "OIL_03C_GEN_01",
+      "class": "EvilHop.Assets.BoulderGeneratorDynamicAsset"
+    },
+    {
+      "id": "0x88DA04A7",
+      "name": "WALL_DEST_PART_SYSTEM",
+      "class": "EvilHop.Assets.ParticleSystemAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009D2314",
+      "id": "0x1A5664B0",
+      "value": "false",
+      "reason": null
+    },
+    {
+      "predicate": "object.events",
+      "field": "0x009D2314",
+      "id": "0x1A5664B0",
+      "value": "none",
+      "reason": null
+    }
+  ]
+}

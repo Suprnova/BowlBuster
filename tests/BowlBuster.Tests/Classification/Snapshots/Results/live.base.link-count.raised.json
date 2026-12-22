@@ -1,0 +1,405 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_4_MANTIME_COUNTER",
+        "element": 145,
+        "id": "0x4DDCDCC1",
+        "name": "count",
+        "offset": "0x18",
+        "address": "0x00B1E7A4",
+        "size": 2,
+        "kind": "S16"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.counter.count",
+      "outcome": "zeroed",
+      "effects": [
+        {
+          "kind": "counter-expiry",
+          "at": "event"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x0000",
+        "original": "0x0006",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "zero"
+      },
+      "hypotheses": [
+        "counter-expiry-links"
+      ],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_4_MANTIME_COUNTER",
+        "element": 145,
+        "id": "0x4DDCDCC1",
+        "name": "state",
+        "offset": "0x1A",
+        "address": "0x00B1E7A6",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_4_MANTIME_COUNTER",
+        "element": 145,
+        "id": "0x4DDCDCC1",
+        "name": "+0x1B",
+        "offset": "0x1B",
+        "address": "0x00B1E7A7",
+        "size": 1,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_2_TIMERACE_COUNTER",
+        "element": 147,
+        "id": "0xC3D4E464",
+        "name": "vtable",
+        "offset": "0x0",
+        "address": "0x00B1E7C4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.vtable",
+      "outcome": "unused",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.has-vtable": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_2_TIMERACE_COUNTER",
+        "element": 147,
+        "id": "0xC3D4E464",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x00B1E7C8",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "CNTR",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0xC3D4E464",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_2_TIMERACE_COUNTER",
+        "element": 147,
+        "id": "0xC3D4E464",
+        "name": "baseType",
+        "offset": "0x8",
+        "address": "0x00B1E7CC",
+        "size": 1,
+        "kind": "BaseType"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.type",
+      "outcome": "not-saved",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.type",
+          "outcome": "not-saved"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x16",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.saved-bits": "0"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_2_TIMERACE_COUNTER",
+        "element": 147,
+        "id": "0xC3D4E464",
+        "name": "linkCount",
+        "offset": "0x9",
+        "address": "0x00B1E7CD",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.link-count",
+      "outcome": "raised",
+      "effects": [
+        {
+          "kind": "link-count-changed",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x01",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_2_TIMERACE_COUNTER",
+        "element": 147,
+        "id": "0xC3D4E464",
+        "name": "baseFlags",
+        "offset": "0xA",
+        "address": "0x00B1E7CE",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.flags",
+      "outcome": "enabled",
+      "effects": [
+        {
+          "kind": "enabled-changed",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x4083",
+        "original": "0x001C",
+        "source": "capture"
+      },
+      "conditions": {
+        "flag.enabled": "gained"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

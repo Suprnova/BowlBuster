@@ -1,0 +1,299 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B1D76C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3469,
+      "header": "0x00B1D410",
+      "address": "0x00B1D420",
+      "size": "0x00000380",
+      "recorded": "0x00B1CE60",
+      "requested": "0x00000380",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3470,
+      "header": "0x00B1D7A0",
+      "address": "0x00B1D7B0",
+      "size": "0x00001084",
+      "recorded": "0x00B1D1F0",
+      "requested": "0x00001084",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x00B1D7A0",
+      "kind": "header",
+      "offset": "0x00000000",
+      "block": {
+        "position": 1,
+        "op": 3470,
+        "header": "0x00B1D7A0",
+        "address": "0x00B1D7B0",
+        "size": "0x00001084",
+        "recorded": "0x00B1D1F0",
+        "requested": "0x00001084",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B1D7A4",
+      "kind": "header",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 3470,
+        "header": "0x00B1D7A0",
+        "address": "0x00B1D7B0",
+        "size": "0x00001084",
+        "recorded": "0x00B1D1F0",
+        "requested": "0x00001084",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B1D7A5",
+      "kind": "header",
+      "offset": "0x00000005",
+      "block": {
+        "position": 1,
+        "op": 3470,
+        "header": "0x00B1D7A0",
+        "address": "0x00B1D7B0",
+        "size": "0x00001084",
+        "recorded": "0x00B1D1F0",
+        "requested": "0x00001084",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B1D7A6",
+      "kind": "header",
+      "offset": "0x00000006",
+      "block": {
+        "position": 1,
+        "op": 3470,
+        "header": "0x00B1D7A0",
+        "address": "0x00B1D7B0",
+        "size": "0x00001084",
+        "recorded": "0x00B1D1F0",
+        "requested": "0x00001084",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B1D7A7",
+      "kind": "header",
+      "offset": "0x00000007",
+      "block": {
+        "position": 1,
+        "op": 3470,
+        "header": "0x00B1D7A0",
+        "address": "0x00B1D7B0",
+        "size": "0x00001084",
+        "recorded": "0x00B1D1F0",
+        "requested": "0x00001084",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    },
+    {
+      "address": "0x00B1D7A8",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 3470,
+        "header": "0x00B1D7A0",
+        "address": "0x00B1D7B0",
+        "size": "0x00001084",
+        "recorded": "0x00B1D1F0",
+        "requested": "0x00001084",
+        "alignment": "0x00000010",
+        "caller": "0x00068F3B"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B1CE68",
+      "bytes": "0E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1A4",
+      "bytes": "8B5634BC"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1A8",
+      "bytes": "0E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1BC",
+      "bytes": "00003041"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1C0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1C4",
+      "bytes": "48167AAE"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1C8",
+      "bytes": "0E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1D8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1DC",
+      "bytes": "CDCCCC3D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1F4",
+      "bytes": "0D54E132"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1F8",
+      "bytes": "1600"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D1FA",
+      "bytes": "1D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D200",
+      "bytes": "606B1400"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D204",
+      "bytes": "A0F46C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D208",
+      "bytes": "02000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D20A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D20B",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D20C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D210",
+      "bytes": "809F652E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D214",
+      "bytes": "16001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D218",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D21C",
+      "bytes": "606B1400"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D220",
+      "bytes": "B0F46C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D224",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x2E659F80",
+      "name": "COUNTER_01_02_BB02",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0x32E1540D",
+      "name": "COUNTER_01_01_BB02",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0xAE7A1648",
+      "name": "BESTTIME_BUFFER_TIMER",
+      "class": "EvilHop.Assets.TimerAsset"
+    },
+    {
+      "id": "0xBC34568B",
+      "name": "PAUSE_TIMER18",
+      "class": "EvilHop.Assets.TimerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "menu.role",
+      "field": "0x00B1D7C8",
+      "id": "0x32E1540D",
+      "value": "task-counter",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009F66DC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 468,
+      "header": "0x00920048",
+      "address": "0x00920080",
+      "size": "0x0004C800",
+      "recorded": "0x0091FAC0",
+      "requested": "0x0004C800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 826,
+      "header": "0x009F45B0",
+      "address": "0x009F45C0",
+      "size": "0x00010300",
+      "recorded": "0x009F4000",
+      "requested": "0x00010300",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 846,
+      "header": "0x00A05BC0",
+      "address": "0x00A05BD0",
+      "size": "0x000000F0",
+      "recorded": "0x00A05610",
+      "requested": "0x000000F0",
+      "alignment": "0x00000010",
+      "caller": "0x000A8EA6"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009F4008",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x009F5F84",
+      "bytes": "96E2A035"
+    },
+    {
+      "position": 1,
+      "address": "0x009F5F88",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x009F612C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6130",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6144",
+      "bytes": "1D5F09A3"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6148",
+      "bytes": "01033D00"
+    },
+    {
+      "position": 1,
+      "address": "0x009F614C",
+      "bytes": "E0389200"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6150",
+      "bytes": "70AE0900"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6154",
+      "bytes": "50389200"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6158",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6168",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F616A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6170",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6174",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6178",
+      "bytes": "80E80800"
+    },
+    {
+      "position": 1,
+      "address": "0x009F617C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6180",
+      "bytes": "F09B1500"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6184",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6188",
+      "bytes": "A0991500"
+    },
+    {
+      "position": 1,
+      "address": "0x009F618C",
+      "bytes": "1056A000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6190",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009F6194",
+      "bytes": "40619F00"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x35A0E296",
+      "name": "STATUE_TRIG_WARN",
+      "class": "EvilHop.Assets.TriggerAsset"
+    },
+    {
+      "id": "0xA3095F1D",
+      "name": "BUILDING_01_TRIG_01",
+      "class": "EvilHop.Assets.TriggerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "entity.update",
+      "field": "0x009F6734",
+      "id": "0xA3095F1D",
+      "value": "own",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x009F6738",
+      "id": "0xA3095F1D",
+      "value": "own",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x009F673C",
+      "id": "0xA3095F1D",
+      "value": "own",
+      "reason": null
+    }
+  ]
+}

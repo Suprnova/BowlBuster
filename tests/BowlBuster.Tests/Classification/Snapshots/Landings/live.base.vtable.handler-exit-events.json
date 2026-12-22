@@ -1,0 +1,168 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B2E46C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3724,
+      "header": "0x00B2E3D0",
+      "address": "0x00B2E3E0",
+      "size": "0x00005278",
+      "recorded": "0x00B2DE20",
+      "requested": "0x00005278",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B2DE28",
+      "bytes": "50"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DE98",
+      "bytes": "A9C9AECA"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DE9C",
+      "bytes": "50"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEBC",
+      "bytes": "5082C8FF"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEC0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DED8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEDC",
+      "bytes": "00000040"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEE0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEE4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEE8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEF8",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DEFA",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF00",
+      "bytes": "000000FF"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF04",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF08",
+      "bytes": "E85F2A00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF0C",
+      "bytes": "73251B56"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF10",
+      "bytes": "50151D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF12",
+      "bytes": "1D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF14",
+      "bytes": "B44B6D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF18",
+      "bytes": "10E71200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF1C",
+      "bytes": "404B6D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF20",
+      "bytes": "0000A042"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2DF24",
+      "bytes": "00006643"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x561B2573",
+      "name": "CONTROL 3 MUSIC UIF",
+      "class": "EvilHop.Assets.UITextDynamicAsset"
+    },
+    {
+      "id": "0xCAAEC9A9",
+      "name": "CONTROL MIN UIF",
+      "class": "EvilHop.Assets.UITextDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

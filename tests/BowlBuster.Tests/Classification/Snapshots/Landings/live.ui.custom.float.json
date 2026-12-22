@@ -1,0 +1,153 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B28E9C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3673,
+      "header": "0x00B28E90",
+      "address": "0x00B28EA0",
+      "size": "0x00000408",
+      "recorded": "0x00B288E0",
+      "requested": "0x00000408",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B288E4",
+      "bytes": "6376C075"
+    },
+    {
+      "position": 1,
+      "address": "0x00B288E8",
+      "bytes": "3A"
+    },
+    {
+      "position": 1,
+      "address": "0x00B288EC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B288F0",
+      "bytes": "206F1600"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28908",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2890C",
+      "bytes": "0000B03D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28910",
+      "bytes": "ABAAEA3D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28914",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28918",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28928",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2892A",
+      "bytes": "80"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28930",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28934",
+      "bytes": "0000C03D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28938",
+      "bytes": "0100483F00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2893C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28940",
+      "bytes": "0000B03D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28944",
+      "bytes": "ABAAEA3D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28948",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2894C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28950",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B28954",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x75C07663",
+      "name": "HUD_MODEL_TREASURE_CHEST",
+      "class": "EvilHop.Assets.HUDModelDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

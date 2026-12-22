@@ -1,0 +1,220 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "no-original-bytes",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "no-original-bytes",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "no-original-bytes"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "no-original-bytes"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x6DD4",
+        "address": "0x009CC354",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "unknown",
+        "caller": "0x00136F00",
+        "position": 1,
+        "op": 744
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "bases",
+        "chain": [
+          "array",
+          "bases"
+        ],
+        "object": null,
+        "element": 1,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009CC374",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00074014",
+        "position": 1,
+        "op": 745
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "base-array.entry",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "base-array.entry",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x009F41C0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "bases",
+        "chain": [
+          "array",
+          "bases"
+        ],
+        "object": null,
+        "element": 2,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009CC378",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00074014",
+        "position": 1,
+        "op": 745
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "base-array.entry",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "base-array.entry",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x009F4380",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "bases",
+        "chain": [
+          "array",
+          "bases"
+        ],
+        "object": null,
+        "element": 3,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009CC37C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00074014",
+        "position": 1,
+        "op": 745
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "base-array.entry",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "base-array.entry",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x009F4540",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

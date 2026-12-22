@@ -1,0 +1,224 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B1E75C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 468,
+      "header": "0x00920048",
+      "address": "0x00920080",
+      "size": "0x0004C800",
+      "recorded": "0x0091FAC0",
+      "requested": "0x0004C800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 3470,
+      "header": "0x00B1D7A0",
+      "address": "0x00B1D7B0",
+      "size": "0x00001084",
+      "recorded": "0x00B1D1F0",
+      "requested": "0x00001084",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B1D1F8",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E198",
+      "bytes": "3E6088A2"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E19C",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1AC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1B0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1B4",
+      "bytes": "F04798B1"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1B8",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1C8",
+      "bytes": "06000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1CC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1D0",
+      "bytes": "C1DCDC4D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1D4",
+      "bytes": "16011C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1D5",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1D6",
+      "bytes": "1C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1D8",
+      "bytes": "0CC19200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1E8",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1EA",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1EC",
+      "bytes": "06056120"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1F0",
+      "bytes": "16001C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1F1",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1F2",
+      "bytes": "1C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1F4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1F8",
+      "bytes": "606B1400"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E1FC",
+      "bytes": "30C19200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E200",
+      "bytes": "06000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E204",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E208",
+      "bytes": "64E4D4C3"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E20C",
+      "bytes": "16011C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E210",
+      "bytes": "4CC19200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1E214",
+      "bytes": "606B1400"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x20610506",
+      "name": "MINDY_3_RINGRACE_COUNTER",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0x4DDCDCC1",
+      "name": "MINDY_4_MANTIME_COUNTER",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0xA288603E",
+      "name": "POWERUP_CONFIRM_COUNTER",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0xB19847F0",
+      "name": "MINDY_5_BESTTIME_COUNTER",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0xC3D4E464",
+      "name": "MINDY_2_TIMERACE_COUNTER",
+      "class": "EvilHop.Assets.CounterAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

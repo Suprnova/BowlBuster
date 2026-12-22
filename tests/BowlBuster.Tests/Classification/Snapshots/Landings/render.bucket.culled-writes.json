@@ -1,0 +1,310 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x006E775C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 0,
+      "op": 0,
+      "header": "0x006E74B8",
+      "address": "0x006E74D0",
+      "size": "0x000002B8",
+      "recorded": "0x006E6C60",
+      "requested": "0x000002B8",
+      "alignment": "0x00000010",
+      "caller": "0x00072670"
+    },
+    {
+      "position": 1,
+      "op": 0,
+      "header": "0x006E7788",
+      "address": "0x006E77A0",
+      "size": "0x000002B8",
+      "recorded": "0x006E7200",
+      "requested": "0x000002B8",
+      "alignment": "0x00000010",
+      "caller": "0x00072670"
+    },
+    {
+      "position": 1,
+      "op": 468,
+      "header": "0x00920048",
+      "address": "0x00920080",
+      "size": "0x0004C800",
+      "recorded": "0x0091FAC0",
+      "requested": "0x0004C800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 4287,
+      "header": "0x00BBFA54",
+      "address": "0x00BBFA60",
+      "size": "0x000010A0",
+      "recorded": "0x00BBF4A0",
+      "requested": "0x000010A0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x006E7788",
+      "kind": "header",
+      "offset": "0x00000000",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E778C",
+      "kind": "header",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E7790",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E7794",
+      "kind": "padding",
+      "offset": "0x0000000C",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E7795",
+      "kind": "padding",
+      "offset": "0x0000000B",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E7796",
+      "kind": "padding",
+      "offset": "0x0000000A",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E7797",
+      "kind": "padding",
+      "offset": "0x00000009",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    },
+    {
+      "address": "0x006E7798",
+      "kind": "padding",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 0,
+        "header": "0x006E7788",
+        "address": "0x006E77A0",
+        "size": "0x000002B8",
+        "recorded": "0x006E7200",
+        "requested": "0x000002B8",
+        "alignment": "0x00000010",
+        "caller": "0x00072670"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 0,
+      "address": "0x006E6C64",
+      "bytes": "D5627148"
+    },
+    {
+      "position": 0,
+      "address": "0x006E6EFC",
+      "bytes": "B46E6E00"
+    },
+    {
+      "position": 0,
+      "address": "0x006E6F00",
+      "bytes": "14E1B900"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7204",
+      "bytes": "16EEA0AB"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7208",
+      "bytes": "0300"
+    },
+    {
+      "position": 1,
+      "address": "0x006E720A",
+      "bytes": "6D"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7210",
+      "bytes": "B0B90800"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7214",
+      "bytes": "C0FA9100"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7218",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x006E721A",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x006E721B",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E721C",
+      "bytes": "00030000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E721D",
+      "bytes": "03"
+    },
+    {
+      "position": 1,
+      "address": "0x006E721E",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7220",
+      "bytes": "01000110"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7224",
+      "bytes": "04040000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7228",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E722C",
+      "bytes": "A004BC00"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7230",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x006E7234",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xABA0EE16",
+      "name": "PLAYER_WIDGET",
+      "class": "EvilHop.Assets.PlayerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

@@ -1,0 +1,327 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "LAPCOUNTER_TRIG_03",
+        "element": 4,
+        "id": "0x07F34FA0",
+        "name": "+0x1A4",
+        "offset": "0x1A4",
+        "address": "0x009F4E64",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "LAPCOUNTER_TRIG_03F",
+        "element": 5,
+        "id": "0x1181BF26",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x009F4E84",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "TRIG",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x1181BF26",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "LAPCOUNTER_TRIG_03F",
+        "element": 5,
+        "id": "0x1181BF26",
+        "name": "baseType",
+        "offset": "0x8",
+        "address": "0x009F4E88",
+        "size": 1,
+        "kind": "BaseType"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.type",
+      "outcome": "not-saved",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.type",
+          "outcome": "not-saved"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x01",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.saved-bits": "0"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "LAPCOUNTER_TRIG_03F",
+        "element": 5,
+        "id": "0x1181BF26",
+        "name": "linkCount",
+        "offset": "0x9",
+        "address": "0x009F4E89",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.link-count",
+      "outcome": "no-links-to-read",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.link-count",
+          "outcome": "no-links-to-read"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x33",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.links": "overwritten"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "LAPCOUNTER_TRIG_03F",
+        "element": 5,
+        "id": "0x1181BF26",
+        "name": "baseFlags",
+        "offset": "0xA",
+        "address": "0x009F4E8A",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.flags",
+      "outcome": "enabled",
+      "effects": [
+        {
+          "kind": "enabled-changed",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x4083",
+        "original": "0x003C",
+        "source": "capture"
+      },
+      "conditions": {
+        "flag.enabled": "gained"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "LAPCOUNTER_TRIG_03F",
+        "element": 5,
+        "id": "0x1181BF26",
+        "name": "links",
+        "offset": "0xC",
+        "address": "0x009F4E8C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 826
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.links",
+      "outcome": "exit-events",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.links",
+          "outcome": "exit-events"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.gets-exit-events": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

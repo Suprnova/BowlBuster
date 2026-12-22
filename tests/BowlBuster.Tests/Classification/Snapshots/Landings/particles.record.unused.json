@@ -1,0 +1,204 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009A089C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 659,
+      "header": "0x009788B0",
+      "address": "0x009788C0",
+      "size": "0x00028000",
+      "recorded": "0x00978300",
+      "requested": "0x00028000",
+      "alignment": "0x00000010",
+      "caller": "0x00191B52"
+    },
+    {
+      "position": 1,
+      "op": 660,
+      "header": "0x009A08C0",
+      "address": "0x009A08D0",
+      "size": "0x00000010",
+      "recorded": "0x009A0310",
+      "requested": "0x00000010",
+      "alignment": "0x00000010",
+      "caller": "0x00191BA2"
+    },
+    {
+      "position": 1,
+      "op": 661,
+      "header": "0x009A08E0",
+      "address": "0x009A08F0",
+      "size": "0x0000C000",
+      "recorded": "0x009A0330",
+      "requested": "0x0000C000",
+      "alignment": "0x00000010",
+      "caller": "0x00073E61"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x009A08C8",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 660,
+        "header": "0x009A08C0",
+        "address": "0x009A08D0",
+        "size": "0x00000010",
+        "recorded": "0x009A0310",
+        "requested": "0x00000010",
+        "alignment": "0x00000010",
+        "caller": "0x00191BA2"
+      }
+    },
+    {
+      "address": "0x009A08CC",
+      "kind": "padding",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 660,
+        "header": "0x009A08C0",
+        "address": "0x009A08D0",
+        "size": "0x00000010",
+        "recorded": "0x009A0310",
+        "requested": "0x00000010",
+        "alignment": "0x00000010",
+        "caller": "0x00191BA2"
+      }
+    },
+    {
+      "address": "0x009A08E8",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 661,
+        "header": "0x009A08E0",
+        "address": "0x009A08F0",
+        "size": "0x0000C000",
+        "recorded": "0x009A0330",
+        "requested": "0x0000C000",
+        "alignment": "0x00000010",
+        "caller": "0x00073E61"
+      }
+    },
+    {
+      "address": "0x009A08EA",
+      "kind": "header",
+      "offset": "0x0000000A",
+      "block": {
+        "position": 1,
+        "op": 661,
+        "header": "0x009A08E0",
+        "address": "0x009A08F0",
+        "size": "0x0000C000",
+        "recorded": "0x009A0330",
+        "requested": "0x0000C000",
+        "alignment": "0x00000010",
+        "caller": "0x00073E61"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x009A02EC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A02F0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0310",
+      "bytes": "01020004"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0314",
+      "bytes": "03000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0318",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0330",
+      "bytes": "000000000000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0334",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0338",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A033C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0340",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0344",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0348",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A034C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0350",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x009A0354",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [],
+  "directories": [],
+  "answers": []
+}

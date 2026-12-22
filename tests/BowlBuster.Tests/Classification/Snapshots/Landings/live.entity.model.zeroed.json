@@ -1,0 +1,185 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A4897C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 1296,
+      "header": "0x00A456B0",
+      "address": "0x00A456C0",
+      "size": "0x0004789C",
+      "recorded": "0x00A45100",
+      "requested": "0x0004789C",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 1458,
+      "header": "0x00A93CB0",
+      "address": "0x00A93CC0",
+      "size": "0x000000E0",
+      "recorded": "0x00A93700",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    },
+    {
+      "position": 1,
+      "op": 4260,
+      "header": "0x00B937B0",
+      "address": "0x00B937C0",
+      "size": "0x00000100",
+      "recorded": "0x00B93200",
+      "requested": "0x00000100",
+      "alignment": "0x00000010",
+      "caller": "0x001663BE"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A45108",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483CC",
+      "bytes": "E80B9F42"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483D0",
+      "bytes": "0B003D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483E8",
+      "bytes": "00000002"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483EC",
+      "bytes": "051C1800"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483F0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483F4",
+      "bytes": "4037A900"
+    },
+    {
+      "position": 1,
+      "address": "0x00A483F8",
+      "bytes": "4037A900"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48408",
+      "bytes": "F09B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A4840A",
+      "bytes": "15"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48410",
+      "bytes": "50840500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48414",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48418",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A4841C",
+      "bytes": "C883A400050006000100EA00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48420",
+      "bytes": "05000600"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48424",
+      "bytes": "0100EA00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48428",
+      "bytes": "18813000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A4842C",
+      "bytes": "D432B900"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48430",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A48434",
+      "bytes": "16D11E1E"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x429F0BE8",
+      "name": "DESTRUCT_WALL_SIMP_02",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "entity.update",
+      "field": "0x00A489D4",
+      "id": "0x429F0BE8",
+      "value": "shared",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x00A489D8",
+      "id": "0x429F0BE8",
+      "value": "shared",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "volatile",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "volatile-original",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "volatile"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "volatile"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0xC4",
+        "address": "0x00890394",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "model-pool",
+        "caller": "0x00182B2A",
+        "position": 1,
+        "op": 348
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "volatile",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "volatile-original",
+        "key": {
+          "caller": "0x00182B2A"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "volatile-original",
+        "source": null
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0xE4",
+        "address": "0x008903B4",
+        "size": 12,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "model-pool",
+        "caller": "0x00182B2A",
+        "position": 1,
+        "op": 348
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "volatile",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "volatile-original",
+        "key": {
+          "caller": "0x00182B2A"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333 0x40833333",
+        "original": "volatile-original",
+        "source": null
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

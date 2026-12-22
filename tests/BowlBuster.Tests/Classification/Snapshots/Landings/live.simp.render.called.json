@@ -1,0 +1,197 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A51CBC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 1296,
+      "header": "0x00A456B0",
+      "address": "0x00A456C0",
+      "size": "0x0004789C",
+      "recorded": "0x00A45100",
+      "requested": "0x0004789C",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 1783,
+      "header": "0x00AA29E0",
+      "address": "0x00AA29F0",
+      "size": "0x000000E0",
+      "recorded": "0x00AA2430",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    },
+    {
+      "position": 1,
+      "op": 4260,
+      "header": "0x00B937B0",
+      "address": "0x00B937C0",
+      "size": "0x00000100",
+      "recorded": "0x00B93200",
+      "requested": "0x00000100",
+      "alignment": "0x00000010",
+      "caller": "0x001663BE"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A45108",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A5170C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51710",
+      "bytes": "E519F0C7"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51714",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51728",
+      "bytes": "00001200"
+    },
+    {
+      "position": 1,
+      "address": "0x00A5172C",
+      "bytes": "00000002"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51730",
+      "bytes": "051C1800"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51734",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51738",
+      "bytes": "7024AA00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51748",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A5174A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51750",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51754",
+      "bytes": "50840500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51758",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A5175C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51760",
+      "bytes": "0C17A500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51764",
+      "bytes": "06000500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51768",
+      "bytes": "0100EA00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A5176C",
+      "bytes": "18813000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51770",
+      "bytes": "B832B900"
+    },
+    {
+      "position": 1,
+      "address": "0x00A51774",
+      "bytes": "2C0AA500"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xC7F019E5",
+      "name": "pt_ladder04",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "entity.update",
+      "field": "0x00A51D14",
+      "id": "0xC7F019E5",
+      "value": "shared",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x00A51D18",
+      "id": "0xC7F019E5",
+      "value": "shared",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x00A51D1C",
+      "id": "0xC7F019E5",
+      "value": "shared",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "bases",
+        "chain": [
+          "array",
+          "bases"
+        ],
+        "object": null,
+        "element": 3713,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009CFD74",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00074014",
+        "position": 1,
+        "op": 745
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "base-array.entry",
+      "outcome": "zeroed",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "base-array.entry",
+          "outcome": "zeroed"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x0096DFA0",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "zero"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "PU 10 HP 01 UPGRADE UII",
+        "element": 0,
+        "id": "0x936FBFF8",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009CFD94",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B37BD4",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "ui:image",
+            "chain": [
+              "Base",
+              "UI",
+              "ui:image"
+            ],
+            "object": "PU 10 HP 01 UPGRADE UII",
+            "element": 129,
+            "id": "0x936FBFF8",
+            "name": "lookup.invalid",
+            "offset": null,
+            "address": "0x009CFD94",
+            "size": 4,
+            "kind": "Address"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "4.1f",
+          "write": "whole",
+          "rule": "live.base.lookup-invalid",
+          "outcome": "other",
+          "effects": [],
+          "crash": null,
+          "unknown": {
+            "reason": "suspected-crash",
+            "key": {
+              "rule": "live.base.lookup-invalid",
+              "outcome": "other"
+            },
+            "suspect": {
+              "from": "event",
+              "by": "event"
+            }
+          },
+          "status": null,
+          "traced": false,
+          "values": {
+            "value": "0x40833333",
+            "original": "0x00B37BD4",
+            "source": "capture"
+          },
+          "conditions": {
+            "object.events": "other"
+          },
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "UIMODEL EXTRA 4 1",
+        "element": 1,
+        "id": "0x5938DFDE",
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009CFD98",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x5938DFDE",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "ui:model",
+            "chain": [
+              "Base",
+              "UI",
+              "ui:model"
+            ],
+            "object": "UIMODEL EXTRA 4 1",
+            "element": 49,
+            "id": "0x5938DFDE",
+            "name": "lookup.unfindable",
+            "offset": null,
+            "address": "0x009CFD98",
+            "size": 4,
+            "kind": "AssetId"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "4.1f",
+          "write": "whole",
+          "rule": "live.base.unfindable",
+          "outcome": "dropped",
+          "effects": [
+            {
+              "kind": "lookup-drop",
+              "at": "now"
+            }
+          ],
+          "crash": null,
+          "unknown": null,
+          "status": "derived",
+          "traced": false,
+          "values": {
+            "value": "0x40833333",
+            "original": "0x5938DFDE",
+            "source": "capture"
+          },
+          "conditions": {},
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "UIMODEL EXTRA 4 1",
+        "element": 1,
+        "id": "0x5938DFDE",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009CFD9C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B3C578",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

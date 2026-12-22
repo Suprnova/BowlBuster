@@ -1,0 +1,127 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "culled-faults",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "suspected-crash",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "culled-faults"
+      },
+      "suspect": {
+        "from": "view",
+        "by": "view"
+      }
+    },
+    "status": "derived",
+    "traced": true,
+    "conditions": {
+      "render.bucket-add": "culled-faults"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PLYR",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLYR"
+        ],
+        "object": "PLAYER_WIDGET",
+        "element": 0,
+        "id": "0xABA0EE16",
+        "name": "+0x124",
+        "offset": "0x124",
+        "address": "0x006E78C4",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00072670",
+        "position": 1,
+        "op": 0
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "PLYR",
+          "field": "+0x124"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x42C80000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLYR",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLYR"
+        ],
+        "object": "PLAYER_WIDGET",
+        "element": 0,
+        "id": "0xABA0EE16",
+        "name": "+0x144",
+        "offset": "0x144",
+        "address": "0x006E78E4",
+        "size": 12,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00072670",
+        "position": 1,
+        "op": 0
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "PLYR",
+          "field": "+0x144"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333 0x40833333",
+        "original": "0x00B2B844 0x006E73D4 0x00B289A0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

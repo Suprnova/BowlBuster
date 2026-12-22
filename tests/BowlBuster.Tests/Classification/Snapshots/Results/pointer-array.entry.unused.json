@@ -1,0 +1,159 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "no-original-bytes",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "no-original-bytes",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "no-original-bytes"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "no-original-bytes"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x24",
+        "address": "0x006EEFE4",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "unknown",
+        "caller": "0x00194D31",
+        "position": 1,
+        "op": 11
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "pointer list",
+        "chain": [
+          "array",
+          "pointer list"
+        ],
+        "object": null,
+        "element": 1,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x006EF004",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00184B90",
+        "position": 1,
+        "op": 12
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "pointer-array.entry",
+      "outcome": "unused",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "entry.was-set": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x0",
+        "address": "0x006EF008",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "header",
+        "caller": "0x00194D31",
+        "position": 1,
+        "op": 13
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unknown-region",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unknown-region",
+        "key": {
+          "caller": "0x00194D31"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0x006EF040 0x0000002C",
+        "source": "allocator"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

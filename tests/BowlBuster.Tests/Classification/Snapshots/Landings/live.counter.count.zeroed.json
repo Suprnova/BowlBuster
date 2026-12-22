@@ -1,0 +1,231 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B1D81C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3470,
+      "header": "0x00B1D7A0",
+      "address": "0x00B1D7B0",
+      "size": "0x00001084",
+      "recorded": "0x00B1D1F0",
+      "requested": "0x00001084",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B1D1F8",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D264",
+      "bytes": "D981F220"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D268",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D26C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D270",
+      "bytes": "606B1400"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D280",
+      "bytes": "AF99F24B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D284",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D288",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D28C",
+      "bytes": "606B1400"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D290",
+      "bytes": "F0F46C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D294",
+      "bytes": "02000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D296",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D297",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D298",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D29C",
+      "bytes": "22E57647"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2A0",
+      "bytes": "16"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2A8",
+      "bytes": "606B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2AA",
+      "bytes": "14"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2B0",
+      "bytes": "02000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2B4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2B8",
+      "bytes": "9530FB42"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2BC",
+      "bytes": "16001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2BD",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2BE",
+      "bytes": "1D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2C0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2C4",
+      "bytes": "606B1400"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2C8",
+      "bytes": "10F56C00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2CC",
+      "bytes": "02000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2D0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2D4",
+      "bytes": "087C7F3E"
+    },
+    {
+      "position": 1,
+      "address": "0x00B1D2D8",
+      "bytes": "16"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x20F281D9",
+      "name": "COUNTER_01_05_BB02",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0x3E7F7C08",
+      "name": "COUNTER_02_04_BB03",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0x42FB3095",
+      "name": "COUNTER_02_03_BB03",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0x4776E522",
+      "name": "COUNTER_02_02_BB03",
+      "class": "EvilHop.Assets.CounterAsset"
+    },
+    {
+      "id": "0x4BF299AF",
+      "name": "COUNTER_02_01_BB03",
+      "class": "EvilHop.Assets.CounterAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "menu.role",
+      "field": "0x00B1D854",
+      "id": "0x4BF299AF",
+      "value": "task-counter",
+      "reason": null
+    }
+  ]
+}

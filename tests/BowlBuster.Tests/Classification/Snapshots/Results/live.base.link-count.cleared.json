@@ -1,0 +1,318 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_4_MANTIME_COUNTER",
+        "element": 145,
+        "id": "0x4DDCDCC1",
+        "name": "baseType",
+        "offset": "0x8",
+        "address": "0x00B1E794",
+        "size": 1,
+        "kind": "BaseType"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.base.type",
+      "outcome": "not-saved",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.type",
+          "outcome": "not-saved"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00",
+        "original": "0x16",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.saved-bits": "0"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_4_MANTIME_COUNTER",
+        "element": 145,
+        "id": "0x4DDCDCC1",
+        "name": "linkCount",
+        "offset": "0x9",
+        "address": "0x00B1E795",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.base.link-count",
+      "outcome": "cleared",
+      "effects": [
+        {
+          "kind": "link-count-changed",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x00",
+        "original": "0x01",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "zero"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_4_MANTIME_COUNTER",
+        "element": 145,
+        "id": "0x4DDCDCC1",
+        "name": "baseFlags",
+        "offset": "0xA",
+        "address": "0x00B1E796",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.base.flags",
+      "outcome": "other-flags",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.flags",
+          "outcome": "other-flags"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x0000",
+        "original": "0x001C",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_3_RINGRACE_COUNTER",
+        "element": 146,
+        "id": "0x20610506",
+        "name": "links",
+        "offset": "0xC",
+        "address": "0x00B1E7B4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.links",
+      "outcome": "unread",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.links": "none"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_3_RINGRACE_COUNTER",
+        "element": 146,
+        "id": "0x20610506",
+        "name": "eventHandler",
+        "offset": "0x10",
+        "address": "0x00B1E7B8",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.event-handler",
+      "outcome": "other-events",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.event-handler",
+          "outcome": "other-events"
+        },
+        "suspect": {
+          "from": "event",
+          "by": "event"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00146B60",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "CNTR",
+        "chain": [
+          "Base",
+          "CNTR"
+        ],
+        "object": "MINDY_3_RINGRACE_COUNTER",
+        "element": 146,
+        "id": "0x20610506",
+        "name": "asset",
+        "offset": "0x14",
+        "address": "0x00B1E7BC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3470
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.asset",
+      "outcome": "lost",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.asset",
+          "outcome": "lost"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x0092C130",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

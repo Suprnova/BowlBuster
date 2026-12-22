@@ -1,0 +1,337 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "unculled-faults",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "suspected-crash",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "unculled-faults"
+      },
+      "suspect": {
+        "from": "play",
+        "by": "play"
+      }
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "unculled-faults"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "SHINY_001",
+        "element": 119,
+        "id": "0x0580DD55",
+        "name": "+0x294",
+        "offset": "0x294",
+        "address": "0x00A22384",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unchanged",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "SHINY_002",
+        "element": 120,
+        "id": "0x0580DD56",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x00A223A4",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "PKUP",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x0580DD56",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "SHINY_002",
+        "element": 120,
+        "id": "0x0580DD56",
+        "name": "baseType",
+        "offset": "0x8",
+        "address": "0x00A223A8",
+        "size": 1,
+        "kind": "BaseType"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.type",
+      "outcome": "left-out-of-save",
+      "effects": [
+        {
+          "kind": "stream-shift",
+          "at": "exit"
+        }
+      ],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.type",
+          "outcome": "left-out-of-save"
+        },
+        "suspect": null
+      },
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x04",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.saved-bits": "11"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "SHINY_002",
+        "element": 120,
+        "id": "0x0580DD56",
+        "name": "linkCount",
+        "offset": "0x9",
+        "address": "0x00A223A9",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.link-count",
+      "outcome": "no-links-to-read",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.link-count",
+          "outcome": "no-links-to-read"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x33",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.links": "overwritten"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "SHINY_002",
+        "element": 120,
+        "id": "0x0580DD56",
+        "name": "baseFlags",
+        "offset": "0xA",
+        "address": "0x00A223AA",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.flags",
+      "outcome": "other-flags",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.flags",
+          "outcome": "other-flags"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x4083",
+        "original": "0x002F",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PKUP",
+        "chain": [
+          "Base",
+          "Entity",
+          "PKUP"
+        ],
+        "object": "SHINY_002",
+        "element": 120,
+        "id": "0x0580DD56",
+        "name": "links",
+        "offset": "0xC",
+        "address": "0x00A223AC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 976
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.links",
+      "outcome": "exit-events",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.links",
+          "outcome": "exit-events"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "leave"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.gets-exit-events": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

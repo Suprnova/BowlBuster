@@ -1,0 +1,232 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "no-original-bytes",
+    "effects": [],
+    "crash": null,
+    "unknown": {
+      "reason": "no-original-bytes",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "no-original-bytes"
+      },
+      "suspect": null
+    },
+    "status": null,
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "no-original-bytes"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "GRUP",
+        "chain": [
+          "Base",
+          "GRUP"
+        ],
+        "object": "OVERPASS_BLOCK_SIMP_GROUP",
+        "element": 189,
+        "id": "0x8CABE115",
+        "name": "flg_group",
+        "offset": "0x20",
+        "address": "0x00B21C04",
+        "size": 4,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3472
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "GRUP",
+          "field": "flg_group"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00000003",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "items",
+        "chain": [
+          "array",
+          "items"
+        ],
+        "object": null,
+        "element": 1,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x00B21C24",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00176466",
+        "position": 1,
+        "op": 3473
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "group-items.entry",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "group-items.entry",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "event",
+          "by": "event"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B2E14C",
+        "source": "capture"
+      },
+      "conditions": {
+        "entry.was-set": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "items",
+        "chain": [
+          "array",
+          "items"
+        ],
+        "object": null,
+        "element": 2,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x00B21C28",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00176466",
+        "position": 1,
+        "op": 3473
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "group-items.entry",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "group-items.entry",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "event",
+          "by": "event"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B2E1C0",
+        "source": "capture"
+      },
+      "conditions": {
+        "entry.was-set": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "pointer-array",
+        "type": "items",
+        "chain": [
+          "array",
+          "items"
+        ],
+        "object": null,
+        "element": 3,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x00B21C2C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "pointer-array",
+        "caller": "0x00176466",
+        "position": 1,
+        "op": 3473
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "group-items.entry",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "group-items.entry",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "event",
+          "by": "event"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B2DF08",
+        "source": "capture"
+      },
+      "conditions": {
+        "entry.was-set": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

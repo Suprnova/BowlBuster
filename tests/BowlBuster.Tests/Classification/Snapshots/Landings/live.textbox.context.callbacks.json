@@ -1,0 +1,153 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00B2C2CC"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3700,
+      "header": "0x00B2C2A0",
+      "address": "0x00B2C2B0",
+      "size": "0x00000FC0",
+      "recorded": "0x00B2BCF0",
+      "requested": "0x00000FC0",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00B2BCF4",
+      "bytes": "7318D66D"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BCF8",
+      "bytes": "33"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD1C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD20",
+      "bytes": "00000064"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD38",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD3C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD40",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD44",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD48",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD58",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD5A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD60",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD64",
+      "bytes": "F0BCB200"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD68",
+      "bytes": "0000000000000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD6C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD70",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD74",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD78",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD7C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD80",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00B2BD84",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x6DD61873",
+      "name": "DIALOG_TEXTBOX",
+      "class": "EvilHop.Assets.TextBoxDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

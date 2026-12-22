@@ -1,0 +1,313 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "culled-writes",
+    "effects": [
+      {
+        "kind": "memory-write",
+        "at": "view"
+      }
+    ],
+    "crash": null,
+    "unknown": {
+      "reason": "untraced-target",
+      "key": {
+        "rule": "render.bucket",
+        "outcome": "culled-writes"
+      },
+      "suspect": null
+    },
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "culled-writes"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "RING_006",
+        "element": 6376,
+        "id": "0x52E9F8E3",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009DC4D4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00B44770",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "Ring",
+            "chain": [
+              "Base",
+              "Ring"
+            ],
+            "object": "RING_006",
+            "element": 4,
+            "id": "0x52E9F8E3",
+            "name": "lookup.unfindable",
+            "offset": null,
+            "address": "0x009DC4D4",
+            "size": 4,
+            "kind": "Address"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "zero",
+          "write": "whole",
+          "rule": "live.base.unfindable",
+          "outcome": "ring",
+          "effects": [
+            {
+              "kind": "lookup-drop",
+              "at": "now"
+            }
+          ],
+          "crash": null,
+          "unknown": {
+            "reason": "suspected-crash",
+            "key": {
+              "rule": "live.base.unfindable",
+              "outcome": "ring"
+            },
+            "suspect": {
+              "from": "reset",
+              "by": "reset"
+            }
+          },
+          "status": "derived",
+          "traced": true,
+          "values": {
+            "value": "0x00000000",
+            "original": "0x00B44770",
+            "source": "capture"
+          },
+          "conditions": {
+            "ring.controlled": "true"
+          },
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": "RING_009",
+        "element": 6380,
+        "id": "0x52E9F8E6",
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009DC4F4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "lookup",
+      "effects": [],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B44980",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": [
+        {
+          "field": {
+            "region": "live",
+            "type": "Ring",
+            "chain": [
+              "Base",
+              "Ring"
+            ],
+            "object": "RING_009",
+            "element": 7,
+            "id": "0x52E9F8E6",
+            "name": "lookup.invalid",
+            "offset": null,
+            "address": "0x009DC4F4",
+            "size": 4,
+            "kind": "Address"
+          },
+          "block": {
+            "kind": "lookup-table",
+            "caller": "0x00074031",
+            "position": 1,
+            "op": 746
+          },
+          "written": "4.1f",
+          "write": "whole",
+          "rule": "live.base.lookup-invalid",
+          "outcome": "ring",
+          "effects": [],
+          "crash": null,
+          "unknown": {
+            "reason": "suspected-crash",
+            "key": {
+              "rule": "live.base.lookup-invalid",
+              "outcome": "ring"
+            },
+            "suspect": {
+              "from": "reset",
+              "by": "reset"
+            }
+          },
+          "status": "derived",
+          "traced": true,
+          "values": {
+            "value": "0x40833333",
+            "original": "0x00B44980",
+            "source": "capture"
+          },
+          "conditions": {
+            "ring.controlled": "true",
+            "object.events": "none"
+          },
+          "hypotheses": [],
+          "affected": []
+        }
+      ]
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": null,
+        "element": 6381,
+        "id": null,
+        "name": "entry",
+        "offset": "0x0",
+        "address": "0x009DC4F8",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "empty-slot",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "lookup",
+        "type": "lookup",
+        "chain": [
+          "lookup"
+        ],
+        "object": null,
+        "element": 6381,
+        "id": null,
+        "name": "entry",
+        "offset": "0x4",
+        "address": "0x009DC4FC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "lookup-table",
+        "caller": "0x00074031",
+        "position": 1,
+        "op": 746
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "empty-slot",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x009CFD3C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 473,
+      "header": "0x0096C97C",
+      "address": "0x0096C990",
+      "size": "0x000002B0",
+      "recorded": "0x0096C3D0",
+      "requested": "0x000002B0",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    },
+    {
+      "position": 1,
+      "op": 544,
+      "header": "0x0096E54C",
+      "address": "0x0096E560",
+      "size": "0x000002B0",
+      "recorded": "0x0096DFA0",
+      "requested": "0x000002B0",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    },
+    {
+      "position": 1,
+      "op": 745,
+      "header": "0x009CC358",
+      "address": "0x009CC370",
+      "size": "0x00003A10",
+      "recorded": "0x009CBDB0",
+      "requested": "0x00003A10",
+      "alignment": "0x00000010",
+      "caller": "0x00074014"
+    },
+    {
+      "position": 1,
+      "op": 746,
+      "header": "0x009CFD80",
+      "address": "0x009CFD90",
+      "size": "0x00010000",
+      "recorded": "0x009CF7D0",
+      "requested": "0x00010000",
+      "alignment": "0x00000010",
+      "caller": "0x00074031"
+    },
+    {
+      "position": 1,
+      "op": 3662,
+      "header": "0x00B251A8",
+      "address": "0x00B251C0",
+      "size": "0x00002958",
+      "recorded": "0x00B24C00",
+      "requested": "0x00002958",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    },
+    {
+      "position": 1,
+      "op": 3727,
+      "header": "0x00B336F4",
+      "address": "0x00B33700",
+      "size": "0x00007C4C",
+      "recorded": "0x00B33140",
+      "requested": "0x00007C4C",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    },
+    {
+      "position": 1,
+      "op": 3732,
+      "header": "0x00B3B434",
+      "address": "0x00B3B440",
+      "size": "0x000022B0",
+      "recorded": "0x00B3AE80",
+      "requested": "0x000022B0",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    },
+    {
+      "position": 1,
+      "op": 4168,
+      "header": "0x00B85210",
+      "address": "0x00B85220",
+      "size": "0x0000029C",
+      "recorded": "0x00B84C60",
+      "requested": "0x0000029C",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    },
+    {
+      "position": 1,
+      "op": 4170,
+      "header": "0x00B85830",
+      "address": "0x00B85840",
+      "size": "0x0000029C",
+      "recorded": "0x00B85280",
+      "requested": "0x0000029C",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    },
+    {
+      "position": 1,
+      "op": 4183,
+      "header": "0x00B89600",
+      "address": "0x00B89610",
+      "size": "0x0000029C",
+      "recorded": "0x00B89050",
+      "requested": "0x0000029C",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    },
+    {
+      "position": 1,
+      "op": 4185,
+      "header": "0x00B89C20",
+      "address": "0x00B89C30",
+      "size": "0x0000029C",
+      "recorded": "0x00B89670",
+      "requested": "0x0000029C",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    },
+    {
+      "position": 1,
+      "op": 4187,
+      "header": "0x00B8A240",
+      "address": "0x00B8A250",
+      "size": "0x0000029C",
+      "recorded": "0x00B89C90",
+      "requested": "0x0000029C",
+      "alignment": "0x00000010",
+      "caller": "0x0018A15A"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x009CFD88",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 746,
+        "header": "0x009CFD80",
+        "address": "0x009CFD90",
+        "size": "0x00010000",
+        "recorded": "0x009CF7D0",
+        "requested": "0x00010000",
+        "alignment": "0x00000010",
+        "caller": "0x00074031"
+      }
+    },
+    {
+      "address": "0x009CFD8A",
+      "kind": "header",
+      "offset": "0x0000000A",
+      "block": {
+        "position": 1,
+        "op": 746,
+        "header": "0x009CFD80",
+        "address": "0x009CFD90",
+        "size": "0x00010000",
+        "recorded": "0x009CF7D0",
+        "requested": "0x00010000",
+        "alignment": "0x00000010",
+        "caller": "0x00074031"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x0096C3D4",
+      "bytes": "49D371C4"
+    },
+    {
+      "position": 1,
+      "address": "0x0096C3D8",
+      "bytes": "2B"
+    },
+    {
+      "position": 1,
+      "address": "0x0096DFA4",
+      "bytes": "D9FFD89A"
+    },
+    {
+      "position": 1,
+      "address": "0x0096DFA8",
+      "bytes": "2B"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF78C",
+      "bytes": "604CB800"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF790",
+      "bytes": "8052B800"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7A8",
+      "bytes": "5090B800"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7AC",
+      "bytes": "7096B800"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7B0",
+      "bytes": "909CB800"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7B4",
+      "bytes": "A0DF9600"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7B8",
+      "bytes": "D0C39600"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7D0",
+      "bytes": "F8BF6F93D47BB300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7D4",
+      "bytes": "D47BB300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7D8",
+      "bytes": "DEDF385978C5B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7DC",
+      "bytes": "78C5B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7E0",
+      "bytes": "DFDF3859"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7E4",
+      "bytes": "F0C5B300"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7E8",
+      "bytes": "03E00366"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7EC",
+      "bytes": "D44FB200"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7F0",
+      "bytes": "E0DF3859"
+    },
+    {
+      "position": 1,
+      "address": "0x009CF7F4",
+      "bytes": "68C6B300"
+    },
+    {
+      "position": 1,
+      "address": "0x00B33148",
+      "bytes": "51"
+    },
+    {
+      "position": 1,
+      "address": "0x00B37BD8",
+      "bytes": "F8BF6F93"
+    },
+    {
+      "position": 1,
+      "address": "0x00B37BDC",
+      "bytes": "51"
+    },
+    {
+      "position": 1,
+      "address": "0x00B3AE88",
+      "bytes": "52"
+    },
+    {
+      "position": 1,
+      "address": "0x00B3C57C",
+      "bytes": "DEDF3859"
+    },
+    {
+      "position": 1,
+      "address": "0x00B3C580",
+      "bytes": "52"
+    },
+    {
+      "position": 1,
+      "address": "0x00B84C64",
+      "bytes": "EB16C98B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B84C68",
+      "bytes": "2B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B85284",
+      "bytes": "EC16C98B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B85288",
+      "bytes": "2B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B89054",
+      "bytes": "6B17C98B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B89058",
+      "bytes": "2B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B89674",
+      "bytes": "6C17C98B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B89678",
+      "bytes": "2B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B89C94",
+      "bytes": "6D17C98B"
+    },
+    {
+      "position": 1,
+      "address": "0x00B89C98",
+      "bytes": "2B"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x5938DFDE",
+      "name": "UIMODEL EXTRA 4 1",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x5938DFDF",
+      "name": "UIMODEL EXTRA 4 2",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x5938DFE0",
+      "name": "UIMODEL EXTRA 4 3",
+      "class": "EvilHop.Assets.UIModelDynamicAsset"
+    },
+    {
+      "id": "0x6603E003",
+      "name": "PU_SELECTABLE_COND BF",
+      "class": "EvilHop.Assets.ConditionalAsset"
+    },
+    {
+      "id": "0x8BC916EB",
+      "name": "CRATE_EXPLODE_078",
+      "class": "EvilHop.Assets.EnemySBSupplyCrateDynamicAsset"
+    },
+    {
+      "id": "0x8BC916EC",
+      "name": "CRATE_EXPLODE_079",
+      "class": "EvilHop.Assets.EnemySBSupplyCrateDynamicAsset"
+    },
+    {
+      "id": "0x8BC9176B",
+      "name": "CRATE_EXPLODE_085",
+      "class": "EvilHop.Assets.EnemySBSupplyCrateDynamicAsset"
+    },
+    {
+      "id": "0x8BC9176C",
+      "name": "CRATE_EXPLODE_086",
+      "class": "EvilHop.Assets.EnemySBSupplyCrateDynamicAsset"
+    },
+    {
+      "id": "0x8BC9176D",
+      "name": "CRATE_EXPLODE_087",
+      "class": "EvilHop.Assets.EnemySBSupplyCrateDynamicAsset"
+    },
+    {
+      "id": "0x936FBFF8",
+      "name": "PU 10 HP 01 UPGRADE UII",
+      "class": "EvilHop.Assets.UIImageDynamicAsset"
+    },
+    {
+      "id": "0x9AD8FFD9",
+      "name": "MINDY_NPC",
+      "class": "EvilHop.Assets.EnemySBMindyDynamicAsset"
+    },
+    {
+      "id": "0xC471D349",
+      "name": "SPONGEBOB_NPC",
+      "class": "EvilHop.Assets.EnemySBMindyDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009CFD94",
+      "id": "0x936FBFF8",
+      "value": "false",
+      "reason": null
+    },
+    {
+      "predicate": "object.events",
+      "field": "0x009CFD94",
+      "id": "0x936FBFF8",
+      "value": "other",
+      "reason": null
+    },
+    {
+      "predicate": "ring.controlled",
+      "field": "0x009CFD98",
+      "id": "0x5938DFDE",
+      "value": "false",
+      "reason": null
+    }
+  ]
+}

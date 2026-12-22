@@ -1,0 +1,184 @@
+{
+  "scene": "PT02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A45B2C"
+  },
+  "heap": {
+    "top": "0x00BEF850",
+    "cursor": "0x00BEF850",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 1296,
+      "header": "0x00A456B0",
+      "address": "0x00A456C0",
+      "size": "0x0004789C",
+      "recorded": "0x00A45100",
+      "requested": "0x0004789C",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 1313,
+      "header": "0x00A8D9E0",
+      "address": "0x00A8D9F0",
+      "size": "0x000000E0",
+      "recorded": "0x00A8D430",
+      "requested": "0x000000E0",
+      "alignment": "0x00000010",
+      "caller": "0x00186603"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "PT\\PT02.HOP",
+      "PT\\PT02",
+      "PT\\PT02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A45108",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A45514",
+      "bytes": "73382C68"
+    },
+    {
+      "position": 1,
+      "address": "0x00A45518",
+      "bytes": "0B"
+    },
+    {
+      "position": 1,
+      "address": "0x00A4557C",
+      "bytes": "05CDE4E4"
+    },
+    {
+      "position": 1,
+      "address": "0x00A45580",
+      "bytes": "06CEE4E4"
+    },
+    {
+      "position": 1,
+      "address": "0x00A45598",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A4559C",
+      "bytes": "04000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455A0",
+      "bytes": "4016C2C2"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455A4",
+      "bytes": "69072441"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455A8",
+      "bytes": "BFA0CCC3"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455B8",
+      "bytes": "36CD"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455BA",
+      "bytes": "EB"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455C0",
+      "bytes": "DB8AADBF"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455C4",
+      "bytes": "30D4A800"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455C8",
+      "bytes": "509C1500"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455CC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455D0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455D4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455D8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455DC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455E0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A455E4",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x682C3873",
+      "name": "BARRIER_SIMP_05",
+      "class": "EvilHop.Assets.SimpleObjectAsset"
+    }
+  ],
+  "directories": [],
+  "answers": [
+    {
+      "predicate": "entity.update",
+      "field": "0x00A45B84",
+      "id": "0x682C3873",
+      "value": "none",
+      "reason": null
+    },
+    {
+      "predicate": "entity.update",
+      "field": "0x00A45B8C",
+      "id": "0x682C3873",
+      "value": "none",
+      "reason": null
+    }
+  ]
+}

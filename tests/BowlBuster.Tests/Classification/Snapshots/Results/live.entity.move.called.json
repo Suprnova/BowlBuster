@@ -1,0 +1,241 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_02_PLAT_01",
+        "element": 1,
+        "id": "0xF7925E97",
+        "name": "+0x24",
+        "offset": "0x24",
+        "address": "0x00AF0224",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "PLAT/FullyManipulable",
+          "field": "+0x24"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00181805",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_02_PLAT_01",
+        "element": 1,
+        "id": "0xF7925E97",
+        "name": "move",
+        "offset": "0x44",
+        "address": "0x00AF0244",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.move",
+      "outcome": "called",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.move",
+          "outcome": "called"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "play"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00058470",
+        "source": "capture"
+      },
+      "conditions": {
+        "entity.update": "shared",
+        "entity.moves": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_02_PLAT_01",
+        "element": 1,
+        "id": "0xF7925E97",
+        "name": "render",
+        "offset": "0x48",
+        "address": "0x00AF0248",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.render",
+      "outcome": "float",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.render",
+          "outcome": "float"
+        },
+        "suspect": {
+          "from": "view",
+          "by": "view"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00058450",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/FullyManipulable",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/FullyManipulable"
+        ],
+        "object": "STATUE_02_PLAT_01",
+        "element": 1,
+        "id": "0xF7925E97",
+        "name": "frame",
+        "offset": "0x4C",
+        "address": "0x00AF024C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 3145
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.entity.frame",
+      "outcome": "read",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.entity.frame",
+          "outcome": "read"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "play"
+        }
+      },
+      "status": "derived",
+      "traced": true,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00B06BB0",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f",
+        "entity.update": "shared",
+        "entity.has-model": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}
