@@ -115,6 +115,43 @@ public class LandingMemoryTests
         Assert.False(memory.IsVolatile(Simulated + PoolMatrixBytes));
     }
 
+    [Theory]
+    [InlineData(Recorded + 0x1000, Simulated + 0x1000)]
+    [InlineData(Recorded + 0x10FF, Simulated + 0x10FF)]
+    [InlineData(Recorded + 0x1100, Recorded + 0x1100)]
+    [InlineData(0x12F9CEu, 0x12F9CEu)]
+    [InlineData(0u, 0u)]
+    public void Follow_APointerInABlock_MovesOnlyWithItsLoadsBlocks(uint value, uint expected)
+    {
+        LandingMemory memory = Memory(null, null, Block(Simulated, 0x100), Block(Simulated + 0x1000, 0x100));
+
+        Assert.Equal(expected, memory.Follow(Simulated + 0x10, value));
+    }
+
+    [Fact]
+    public void Follow_ALayersWordAsOnDisc_StaysAsItIs()
+    {
+        const uint onDisc = ConstantLayers.Value * 0x01010101u;
+        PlacedBlock target = new(0, 1, Simulated + 0xFF4, Simulated + 0x1000, 0x100, new AllocRequest(0x100, 16, onDisc - 0x10, UnnamedCaller));
+        LandingMemory memory = Memory(null, new ConstantLayers(), Block(Simulated, 0x100, Platform.Sites.ArchiveLayer, Layer), target);
+
+        Assert.Equal((onDisc, Simulated + 0x1014), (memory.Follow(Simulated + 0x10, onDisc), memory.Follow(Simulated + 0x10, onDisc + 4)));
+    }
+
+    [Theory]
+    [InlineData(Recorded + 0x1000, null)]
+    [InlineData(0x12F9CEu, 0x12F9CEu)]
+    public void Follow_ALayersWordWithNoDisc_IsKnownOnlyOutsideTheLoadsBlocks(uint value, uint? expected)
+    {
+        LandingMemory memory = Memory(null, null, Block(Simulated, 0x100, Platform.Sites.ArchiveLayer, Layer), Block(Simulated + 0x1000, 0x100));
+
+        Assert.Equal(expected, memory.Follow(Simulated + 0x10, value));
+    }
+
+    [Fact]
+    public void Follow_AWordInAHeader_IsAlreadyTheSimulations() =>
+        Assert.Equal(Recorded, Memory(null, null, Block(Simulated, 0x100)).Follow(Simulated - 0xC, Recorded));
+
     [Fact]
     public void BlockAt_BetweenTwoBlocks_IsNull()
     {

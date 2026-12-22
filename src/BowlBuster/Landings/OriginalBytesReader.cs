@@ -90,6 +90,26 @@ public sealed class OriginalBytesReader(PlatformProfile profile, ILayerSource? l
     }
 
     /// <summary>
+    /// Tells whether a word of a block is still what an archive's file holds, so it is data however much it looks like a
+    /// pointer.
+    /// </summary>
+    /// <param name="block">The block.</param>
+    /// <param name="offset">The offset in the block.</param>
+    /// <param name="value">The word's value, little-endian.</param>
+    /// <returns>
+    /// Whether the block is an archive layer with that word on disc, or <see langword="null"/> when there are no archives
+    /// to compare the layer with.
+    /// </returns>
+    public bool? IsFileData(PlacedBlock block, uint offset, uint value)
+    {
+        if (block.Request.Layer is not { } layer) return false;
+        if (layers is null) return null;
+
+        Span<byte> file = stackalloc byte[sizeof(uint)];
+        return layers.TryRead(layer, block.Size, offset, file) && BinaryPrimitives.ReadUInt32LittleEndian(file) == value;
+    }
+
+    /// <summary>
     /// Tells whether the game rebuilds a block's bytes every frame at an offset, so a capture can't say what a later frame
     /// holds there.
     /// </summary>

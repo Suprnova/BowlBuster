@@ -48,6 +48,32 @@ public sealed class LandingMemory
         .FirstOrDefault();
 
     /// <summary>
+    /// Finds what a word among the original bytes holds in the simulation, when the game reads it as a pointer.
+    /// </summary>
+    /// <remarks>
+    /// A pointer into one of its load's own blocks moves with the block. Every other value stays as the recording's run
+    /// held it: a pointer into the executable or the heap below the load, and a word of an archive layer that is still what
+    /// the file holds, whatever it looks like.
+    /// </remarks>
+    /// <param name="holder">The simulated address of the word.</param>
+    /// <param name="value">The word's original value.</param>
+    /// <returns>
+    /// The value, or <see langword="null"/> when it can't be told from file data because there are no archives on disc to
+    /// compare it with.
+    /// </returns>
+    public uint? Follow(uint holder, uint value)
+    {
+        if (BlockAt(holder) is not { } block || FromRecorded(value, block.Position) is not { } moved) return value;
+
+        return reader.IsFileData(block, holder - block.Address, value) switch
+        {
+            true => value,
+            false => moved,
+            null => null,
+        };
+    }
+
+    /// <summary>
     /// Reads original bytes. The bytes must lie in one live block, in bytes the game doesn't rebuild every frame, or in one
     /// block's header record.
     /// </summary>

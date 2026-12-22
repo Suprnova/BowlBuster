@@ -42,14 +42,14 @@ internal sealed class ReportText(PlatformProfile profile, Landing landing, Detai
     /// </summary>
     public string? PointerTarget(FieldClassification field)
     {
-        if (field.Field is not { Kind: ValueKind.Address, Size: sizeof(uint), Region.Block: { } block } || field.Original.Bytes is not { } bytes) return null;
+        if (field.Field is not { Kind: ValueKind.Address, Size: sizeof(uint), Region.Block: not null } || field.Original.Bytes is not { } bytes) return null;
 
         uint pointer = BinaryPrimitives.ReadUInt32LittleEndian([.. bytes]);
         if (pointer is 0) return null;
         if (profile.Image.IsCode(pointer)) return "points into the executable's code";
         if (profile.Image.IsData(pointer)) return "points into the executable's data";
 
-        return landing.Memory.FromRecorded(pointer, block.Position) is { } address && landing.Memory.Name(address) is { } name
+        return landing.Memory.Follow(field.Field.Address, pointer) is { } address && landing.Memory.Name(address) is { } name
             ? $"points at {Places.Of(name)}"
             : "points outside this load's live blocks";
     }
