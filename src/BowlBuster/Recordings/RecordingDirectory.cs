@@ -14,7 +14,7 @@ public static class RecordingDirectory
 {
     internal const string ManifestFile = "manifest.json";
 
-    private const string EventsFile = "events.jsonl";
+    internal const string EventsFile = "events.jsonl";
 
     /// <summary>
     /// Reads a recording from its directory.
