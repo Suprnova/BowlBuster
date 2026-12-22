@@ -67,7 +67,19 @@ public sealed class PredicateSet
     /// <summary>
     /// The predicates as the library implements them.
     /// </summary>
-    public static PredicateSet Library { get; } = new([new BucketAdd(PlatformProfile.XboxNtscU)]);
+    public static PredicateSet Library { get; } = new(
+    [
+        new BucketAdd(PlatformProfile.XboxNtscU),
+        new GetsExitEvents(PlatformProfile.XboxNtscU),
+        new HasVtable(PlatformProfile.XboxNtscU),
+        new Links(PlatformProfile.XboxNtscU),
+        new SavedBits(PlatformProfile.XboxNtscU),
+        new HandlerReadsVtable(PlatformProfile.XboxNtscU),
+        new FlagEnabled(PlatformProfile.XboxNtscU),
+        new CastsShadow(PlatformProfile.XboxNtscU),
+        new MechMotion(PlatformProfile.XboxNtscU),
+        new DriveUpdate(PlatformProfile.XboxNtscU),
+    ]);
 
     /// <summary>
     /// Evaluates a condition.

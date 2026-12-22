@@ -170,7 +170,7 @@ public class ClassifierTests
     {
         string rule = RuleFile("PLAT", "platforms", $"{Outcome("gained", $"when: {{ {FlagEnabled}: gained }}, unknown: untraced-reader")}\n{Outcome("other")}");
 
-        FieldClassification result = Classify(Catalog([rule]));
+        FieldClassification result = Classify(Catalog([rule]), predicates: new PredicateSet([]));
 
         Assert.Equal(("platforms", (Outcome?)null), (result.Rule?.Id, result.Outcome));
         Assert.Equal(new UnknownResult("no-predicate", new PredicateKey(FlagEnabled, Platform.Platform)), result.Unknown);
@@ -219,7 +219,7 @@ public class ClassifierTests
     {
         string rule = RuleFile("PLAT", "platforms", $"{Outcome("gained", $"when: {{ {FlagEnabled}: gained }}, unknown: untraced-reader")}\n{Outcome("other")}", "shows: [persistence.width]");
 
-        FieldClassification result = Classify(Catalog([rule]));
+        FieldClassification result = Classify(Catalog([rule]), predicates: new PredicateSet([]));
 
         Assert.Equal([FlagEnabled, "persistence.width"], result.Conditions.Select(static condition => condition.Key));
     }
