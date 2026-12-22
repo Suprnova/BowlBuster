@@ -29,3 +29,14 @@ rules:
         evidence:
           - "exe xbox 0xB1A6D: building the pickup copies the asset's flags to live +0x2AC"
           - "exe xbox 0x7F0E0: the pickup's reset leaves them as they are"
+
+  - id: asset.pickup.value
+    fields: [PickupValue]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from a pickup"
+        status: derived
+        evidence:
+          - "exe xbox 0xB1860: building the pickup doesn't read it"
+          - "exe xbox 0x7F0E0: nor does its reset, and no other read at this offset is of a pickup"
