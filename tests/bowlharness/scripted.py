@@ -183,8 +183,8 @@ class ScriptedGame:
         words = (profile.site, 0, size, 0x40, 0, 0, asked_by)
         self._step(self._profile.points.alloc.returns[-1], words, eax=address, memory=memory)
 
-    def grow(self, heap: int, size: int) -> None:
-        self._step(self._profile.points.grow.entry[0], (0x1100, heap, size))
+    def grow(self, heap: int, size: int, **registers: int) -> None:
+        self._step(self._profile.points.grow.entry[0], (0x1100, heap, size), registers=registers)
 
     def push(self, heap: int, depth: int) -> None:
         self._step(self._profile.points.push.returns[0], (0x1200, heap), eax=depth)
@@ -440,6 +440,7 @@ class ScriptedGame:
         *,
         esp: int = STACK,
         eax: int = 0,
+        registers: dict[str, int] | None = None,
         memory: dict[int, bytes] | None = None,
         written: int | None = None,
         seconds: float = 0.0,
@@ -452,7 +453,7 @@ class ScriptedGame:
         self._steps.append(
             Step(
                 pc,
-                {"esp": esp, "eax": eax, "eip": pc},
+                {"esp": esp, "eax": eax, "eip": pc, **(registers or {})},
                 {STACK: stack, **frame, **(memory or {})},
                 written,
                 seconds,

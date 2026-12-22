@@ -234,6 +234,17 @@ def test_a_repeated_stop_is_discarded_and_counted(tmp_path: Path) -> None:
     assert (manifest["duplicates_discarded"], names(events).count("grow")) == (1, 1)
 
 
+def test_a_stop_that_differs_only_in_a_register_no_handler_reads_is_kept(tmp_path: Path) -> None:
+    game = ScriptedGame()
+    game.scene_init("ORIG", 2)
+    game.grow(0, 0x20, ebp=0x853F50)
+    game.grow(0, 0x20, ebp=0x853F84)
+
+    events, manifest, _ = record(game, tmp_path)
+
+    assert (manifest["duplicates_discarded"], names(events).count("grow")) == (0, 2)
+
+
 def test_a_repeated_stop_is_kept_at_an_exempt_address() -> None:
     hit = Hit(0x54380, None, {"esp": 1, "eax": 2}, (3,))
     duplicates = DuplicateFilter(frozenset({0x54380}))
