@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The SIMPs the game updates every frame.
+
+region: pointer-array
+type: simp updates
+rules:
+  - id: simp-updates.entry
+    fields: [entry]
+    outcomes:
+      - id: read
+        crash: { from: play, by: play }
+        report: "the game crashes on the next frame"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x8D583: the update of the listed SIMPs reads the flags of every entry with no null check"]

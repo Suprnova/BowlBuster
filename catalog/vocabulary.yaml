@@ -492,6 +492,8 @@ effectKinds:
   entity-flags: An object's flags, such as whether it moves or is drawn, change at the next reset.
   transform: An object moves, turns or changes size at the next reset.
   update-stopped: An object stops moving or acting on its own.
+  visibility-changed: A model starts or stops being drawn.
+  group-member-lost: A group stops passing events on to one of its objects.
   events-ignored: An object stops reacting to anything sent to it.
   link-dead: One of an object's links never fires.
   link-fires-for-any: A link meant to fire for one object fires for anything.

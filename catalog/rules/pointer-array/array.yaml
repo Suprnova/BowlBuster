@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Arrays of pointers. What holds for every one of them, where the array's own rules don't say more.
+
+region: pointer-array
+type: array
+rules:
+  - id: pointer-array.entry
+    fields: [entry]
+    outcomes:
+      - id: unused
+        when: { entry.was-set: false }
+        effects: [{ kind: none }]
+        report: "{block} was empty, so nothing reads it"
+        status: modelled
+        notes: "The scene's entity arrays have room for the most entities a scene can have."
+      - id: used
+        unknown: untraced-reader
+        report: "{block} no longer points at what it did: what reads it isn't traced"

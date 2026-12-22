@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# A group's items, which it passes its events on to.
+
+region: pointer-array
+type: items
+rules:
+  - id: group-items.entry
+    fields: [entry]
+    outcomes:
+      - id: zeroed
+        when: { entry.was-set: true, written: zero }
+        effects: [{ kind: group-member-lost, at: now }]
+        report: "{block} is lost: the group no longer passes events on to that object"
+        status: derived
+        evidence:
+          - "exe xbox 0x16EB7F: the group's handler skips a null item"
+          - "exe xbox 0x16EBF5: and does so for every other event"
+      - id: float
+        when: { entry.was-set: true }
+        crash: event
+        report: "the game crashes when the group next passes an event on to {block}"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x16EB83: the group's handler reads the flags of any item that isn't null"
+          - "exe xbox 0x16EC08: or sends the event to it, and the dispatch reads the item (0x15E180)"
+    otherwise: inherit

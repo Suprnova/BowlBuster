@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/rules.schema.json
+
+# Model instances: one per model the scene draws, in a pool or in a block of its own. Which object an instance belongs to
+# isn't known.
+
+region: model
+rules:
+  - id: model.flags
+    fields: [flags, boneCount]
+    outcomes:
+      - id: free
+        when: { model.is-free: true }
+        effects: [{ kind: none }]
+        report: "no model uses {block}, and the game fills this in when one does"
+        status: derived
+        evidence: ["exe xbox 0x1866AD: the allocation writes the field"]
+      - id: no-skeleton
+        when: { written: 4.1f, model.has-skeleton: false }
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when the game next works out how big {block} is, at the latest at a reset"
+        notes: "The model now claims bones it doesn't have: 0x182E63 goes on to 0x1B6FB0, which looks for its skeleton and reads through what it finds (0x1B6FEE)."
+      - id: disappears
+        when: { model.visibility: disappears }
+        effects: [{ kind: visibility-changed, at: now }]
+        report: "{block} is no longer drawn"
+        status: derived
+        evidence: ["exe xbox 0x184003: the render skips a model without flag 0x1"]
+      - id: appears
+        when: { model.visibility: appears }
+        effects: [{ kind: visibility-changed, at: now }]
+        report: "{block} starts being drawn"
+        status: derived
+        evidence: ["exe xbox 0x183FFB: the render draws a model with flag 0x1 and without 0x400"]
+      - id: other
+        unknown: untraced-reader
+        report: "{block}'s {field} becomes {value}: what that changes isn't traced"
+
+  - id: model.render-pointers
+    fields: [data, bucket]
+    outcomes:
+      - id: free
+        when: { model.is-free: true }
+        effects: [{ kind: none }]
+        report: "no model uses {block}, and the game fills this in when one does"
+        status: derived
+        evidence:
+          - "exe xbox 0x18669E: the allocation writes data"
+          - "exe xbox 0x186753: the allocation writes bucket"
+      - id: hidden
+        when: { model.visibility: disappears }
+        unknown: untraced-reader
+        report: "the same landing stops {block} being drawn: what else reads this isn't traced"
+      - id: drawn
+        unknown: suspected-crash
+        suspect: view
+        report: "suspected crash as soon as {block} is drawn"
+        notes: "The render reads through both (0x18402A, 0x1840CC)."
+
+  - id: model.matrix
+    fields: [mat]
+    outcomes:
+      - id: free-float
+        when: { model.is-free: true, written: 4.1f }
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash when the game next takes {block} for a new model"
+        notes: "The allocation keeps the pointer and writes the new model's matrices through it (0x186710)."
+      - id: free-zeroed
+        when: { model.is-free: true }
+        unknown: untraced-reader
+        report: "the next model to take {block} has no matrices: what that does isn't traced"
+      - id: hidden
+        when: { model.visibility: disappears }
+        unknown: untraced-reader
+        report: "the same landing stops {block} being drawn: what else reads this isn't traced"
+      - id: drawn
+        unknown: suspected-crash
+        suspect: view
+        report: "suspected crash as soon as {block} is drawn"
+
+  - id: model.bucket-next
+    fields: [bucketNext]
+    outcomes:
+      - id: rebuilt
+        effects: [{ kind: none }]
+        report: "the game writes this again every time it draws the model"
+        status: derived
+        evidence:
+          - "exe xbox 0x183FD2: every render starts by emptying the lists this links"
+          - "exe xbox 0x18416F: a model's link is written as it joins one"
+
+  - id: model.appearance
+    fields: [alpha, scale, colour]
+    outcomes:
+      - id: free
+        when: { model.is-free: true }
+        effects: [{ kind: none }]
+        report: "no model uses {block}, and the game fills this in when one does"
+        status: derived
+        evidence:
+          - "exe xbox 0x186671: the allocation writes scale"
+          - "exe xbox 0x18668F: the allocation writes colour"
+          - "exe xbox 0x1866DF: the allocation writes alpha"
+      - id: changed
+        effects: [{ kind: drawn-differently, at: now }]
+        report: "{block}'s {field} becomes {value}"
+        status: modelled
+
+  - id: model.fade-far
+    fields: [fadeFar]
+    outcomes:
+      - id: free
+        when: { model.is-free: true }
+        effects: [{ kind: none }]
+        report: "no model uses {block}, and the game fills this in when one does"
+        status: derived
+        evidence: ["exe xbox 0x1866FC: the allocation writes the field"]
+      - id: never
+        when: { written: zero }
+        effects: [{ kind: visibility-changed, at: now }]
+        report: "{block} is no longer drawn, however close the camera is"
+        status: derived
+        evidence: ["exe xbox 0x18406E: the render drops a model at or past this distance"]
+      - id: near
+        effects: [{ kind: visibility-changed, at: now }]
+        report: "{block} is only drawn within 4.1 units of the camera"
+        status: derived
+        evidence: ["exe xbox 0x18406E: the render drops a model at or past this distance"]
+
+  - id: model.animation
+    fields: [anim]
+    outcomes:
+      - id: free
+        when: { model.is-free: true }
+        effects: [{ kind: none }]
+        report: "no model uses {block}, and the game fills this in when one does"
+        status: derived
+        evidence: ["exe xbox 0x1866A7: the allocation writes the field"]
+      - id: lost
+        unknown: untraced-reader
+        report: "{block} loses its animation: what that does isn't traced"
+        notes: "A 4.1f here survived play, a reset and a warp."

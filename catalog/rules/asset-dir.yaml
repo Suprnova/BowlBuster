@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/rules.schema.json
+
+# The records of an archive's asset directory: one per asset, read when the game looks an asset up and when the scene is
+# unloaded.
+
+region: asset-dir
+rules:
+  - id: asset-dir.type-info
+    fields: [typeInfo]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: none }]
+        report: "the game skips this asset's own clean-up when the scene is unloaded"
+        status: derived
+        evidence: ["exe xbox 0x194B49: the unload skips a null type record"]
+      - id: float
+        unknown: suspected-crash
+        suspect: { from: exit, by: exit }
+        report: "suspected crash as the scene is unloaded"
+        notes: "The unload reads +0x20 of it for every asset (0x194B4D)."
+
+  - id: asset-dir.data
+    fields: [data]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: leave }
+        report: "suspected crash when the game next looks this asset up, at the latest as the scene is unloaded"
+        notes: "The unload hands it to the asset type's own clean-up, where it has one (0x194B64)."
+      - id: zeroed
+        unknown: untraced-reader
+        report: "the game finds no data for this asset any more: what looks it up isn't traced"
+
+  - id: asset-dir.id
+    fields: [id]
+    outcomes:
+      - id: lost
+        unknown: untraced-reader
+        report: "the game can no longer find this asset by its ID: what looks it up isn't traced"
+        notes: "The records are in order of ID, so a search for another asset can go wrong too."
+
+  - id: asset-dir.package
+    fields: [package]
+    outcomes:
+      - id: lost
+        unknown: untraced-reader
+        report: "this asset no longer points at its archive: what reads that isn't traced"
+
+  - id: asset-dir.name
+    fields: [name]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the name is only a label"
+        status: modelled

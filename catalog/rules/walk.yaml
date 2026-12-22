@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/rules.schema.json
+
+# The walk records, which the game goes through during play.
+
+region: walk
+rules:
+  - id: walk.record.object
+    fields: [object]
+    outcomes:
+      - id: skipped
+        when: { walk.skips-object: true }
+        unknown: untraced-reader
+        report: "the same landing marks the record as already read, so the frame's pass over it skips this: what else reads it isn't traced"
+        notes: "0x189441 skips a record with flag 0x20000."
+      - id: read
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash during play, when the game next goes through these records"
+        notes: "0x18944B reads +0x18 of the object with no null check, for the records in use of a category that changed."
+
+  - id: walk.record.other
+    fields: [prev, flags]
+    outcomes:
+      - id: changed
+        unknown: untraced-reader
+        report: "the record's {field} changes: what that does isn't traced"

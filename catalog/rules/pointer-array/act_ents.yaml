@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The scene's entities, in the order the render walks them.
+
+region: pointer-array
+type: act_ents
+rules:
+  - id: entity-array.entry
+    fields: [entry]
+    outcomes:
+      - id: drawn
+        when: { entry.was-set: true }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on the next frame, when the game goes through what to draw"
+        notes: "The render reads +0x23 of each entry with no null check (0x6EEB8), but passes over the triggers, pickups, SIMPs and NPCs, which come first."
+    otherwise: inherit

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The objects the scene updates every frame.
+
+region: pointer-array
+type: updates
+rules:
+  - id: update-array.entry
+    fields: [entry]
+    outcomes:
+      - id: read
+        crash: { from: play, by: play }
+        report: "the game crashes on the next frame"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x708F0: the scene update reads the flags of every entry with no null check"]

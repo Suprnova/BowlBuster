@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The scene's particles. None is in use when a landing writes: the list is emptied as the scene is set up.
+
+region: record
+type: particles
+rules:
+  - id: particles.record
+    fields: [position, size, velocity, lifetime, frame]
+    outcomes:
+      - id: unused
+        effects: [{ kind: none }]
+        report: "no particle uses this yet, and the game fills it in when one does"
+        status: derived
+        evidence:
+          - "exe xbox 0x73E1D: the scene's setup sets the number of particles to 0"
+          - "exe xbox 0x5772A: a new particle's position, size, velocity, lifetime and frame are all written"
