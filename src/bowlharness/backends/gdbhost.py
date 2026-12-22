@@ -50,6 +50,27 @@ def _register(name: str) -> int:
     return int(gdb.parse_and_eval(f"${name}")) & 0xFFFFFFFF
 
 
+CACHE_LINE = 0x100
+_BYTE = gdb.lookup_type("unsigned char")
+_cached_lines: set[int] = set()
+
+gdb.execute("set max-value-size unlimited")
+gdb.execute(f"set dcache line-size {CACHE_LINE}")
+gdb.execute("set mem inaccessible-by-default off")
+
+
+def _cache_reads(address: int, length: int) -> None:
+    """Has gdb read the memory around a watched range once each time the guest stops.
+
+    gdb reads every watched range again before each step and each continue, so ranges that share a line share a read. It
+    drops what it cached when the guest resumes.
+    """
+    for line in range(address & -CACHE_LINE, address + length, CACHE_LINE):
+        if line not in _cached_lines:
+            gdb.execute(f"mem {line:#x} {line + CACHE_LINE:#x} rw cache", to_string=True)
+            _cached_lines.add(line)
+
+
 _last_stop: list[str] = []
 """What the guest last stopped on, while a :meth:`GdbTarget.run` waits: ``breakpoint``, or the stop event's kind."""
 
@@ -112,6 +133,7 @@ class GdbTarget:
         return self._add(_Point(f"*{address:#x}", gdb.BP_BREAKPOINT, handler, self, pc=address, watched=None))
 
     def set_watchpoint(self, address: int, length: int, handler: Handler) -> Handle:
+        _cache_reads(address, length)
         spec = f"*(unsigned char (*)[{length}]) {address:#x}"
         return self._add(_Point(spec, gdb.BP_WATCHPOINT, handler, self, pc=None, watched=address))
 
@@ -121,8 +143,9 @@ class GdbTarget:
         gdb.post_event(point.delete)
 
     def read(self, address: int, length: int) -> bytes:
+        """Reads through a gdb value, since ``read_memory`` has the stub switch threads and back around each stop."""
         try:
-            return bytes(gdb.selected_inferior().read_memory(address, length))
+            return gdb.Value(address).cast(_BYTE.array(length - 1).pointer()).dereference().bytes
         except gdb.MemoryError as error:
             raise TargetError(str(error)) from error
 
