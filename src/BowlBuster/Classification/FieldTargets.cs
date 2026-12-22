@@ -1,6 +1,6 @@
 using BowlBuster.Catalog;
+using BowlBuster.Discs;
 using BowlBuster.Landings;
-using EvilHop.Assets;
 using System.Buffers.Binary;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -48,7 +48,7 @@ internal static partial class FieldTargets
     {
         LiveObjectName { Field: null } live => new UnnamedFieldTarget(Owner(live, field.Address - live.OffsetInObject, memory, catalog).Owner, live.OffsetInObject),
         LiveObjectName { Field.Name: var named } live => Of(live, field.Address - live.OffsetInObject, named, memory, catalog),
-        LayerAssetName asset => Claim(new FieldOwner("asset", Chain(asset.Asset.Class), asset.Asset.Name, null, asset.Asset.Id), asset.Field is { } named ? Indexless(named.Name) : null, asset.OffsetInAsset),
+        LayerAssetName asset => Claim(new FieldOwner("asset", AssetFormat.ChainOf(asset.Asset.Class), asset.Asset.Name, null, asset.Asset.Id), asset.Field is { } named ? Indexless(named.Name) : null, asset.OffsetInAsset),
         AssetDirectoryName directory => Claim(Single("asset-dir", directory.Asset.Name, directory.Record, directory.Asset.Id), directory.Field?.Name, directory.OffsetInRecord),
         PointerEntryName pointers => new RuleTarget(new FieldOwner("pointer-array", [CatalogNames.AnyArray, pointers.Array], null, pointers.Entry, null), CatalogNames.Entry),
         SceneName scene => Claim(Single("scene"), scene.Field?.Name, scene.OffsetInScene),
@@ -128,8 +128,6 @@ internal static partial class FieldTargets
 
     private static FieldOwner Single(string region, string? objectName = null, int? element = null, uint? id = null) =>
         new(region, [region], objectName, element, id);
-
-    private static string[] Chain(Type? type) => type is null || type == typeof(Asset) ? [] : [.. Chain(type.BaseType), type.Name];
 
     private static string Indexless(string path) => Index().Replace(path, "[]");
 

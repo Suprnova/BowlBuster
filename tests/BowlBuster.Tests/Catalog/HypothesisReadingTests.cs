@@ -79,7 +79,7 @@ public class HypothesisReadingTests
     [Theory]
     [InlineData("id: counter-expiry-links", "id: Counter-Expiry", "An ID is")]
     [InlineData("  region: live\n", "", "names no region")]
-    [InlineData("  region: live\n", "  region: asset\n", "asset fields can't be checked yet")]
+    [InlineData("  region: live\n", "  region: assets\n", "no region 'assets'")]
     [InlineData("  type: CNTR\n", "", "names no type, and region 'live' has several")]
     [InlineData("type: CNTR", "type: COUNTER", "no type 'COUNTER'")]
     [InlineData("fields: [count]", "fields: [counts]", "no field 'counts'")]

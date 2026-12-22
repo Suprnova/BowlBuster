@@ -1,4 +1,7 @@
+using BowlBuster.Discs;
 using BowlBuster.Platforms;
+using EvilHop.Assets;
+using EvilHop.Serialization;
 using System.Diagnostics.CodeAnalysis;
 
 namespace BowlBuster.Catalog;
@@ -70,8 +73,6 @@ public sealed class CatalogNames
     /// <summary>The condition that is the scene of the load the landing is in.</summary>
     public const string Scene = "scene";
 
-    private const string Asset = "asset";
-
     /// <summary>
     /// Builds the names a platform's layouts give.
     /// </summary>
@@ -84,6 +85,7 @@ public sealed class CatalogNames
         CatalogRegion[] regions =
         [
             Single("render", []),
+            Assets(AssetFormat.Of(profile)),
             Live(profile.Live),
             Single("asset-dir", profile.Live.DirectoryRecord.Fields),
             PointerArrays([.. scene.PointerArrays.Select(static array => array.Name), SceneStructures.GroupItems]),
@@ -179,11 +181,16 @@ public sealed class CatalogNames
         return found is not null;
     }
 
-    internal static string NoRegion(string region) => region is Asset
-        ? "asset fields can't be checked yet: EvilHop doesn't expose their paths."
-        : $"there is no region '{region}'.";
+    internal static string NoRegion(string region) => $"there is no region '{region}'.";
 
     internal CatalogNames WithDiscriminators(IReadOnlyList<Discriminator> discriminators) => new(this, discriminators);
+
+    private static CatalogRegion Assets(FormatProfile format) => new("asset", FieldPaths.ClassesOf(format)
+        .Select(assetClass => new CatalogType(
+            assetClass.Name,
+            AssetFormat.ChainOf(assetClass),
+            FieldPaths.Of(assetClass, format).Select(static field => field.Path).ToHashSet(StringComparer.Ordinal)))
+        .ToDictionary(static type => type.Name));
 
     private static CatalogRegion Live(LiveLayouts live)
     {

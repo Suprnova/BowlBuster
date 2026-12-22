@@ -94,7 +94,8 @@ public class SubtypeTests
         Assert.Equal(2, Read(yaml).Discriminators.Count);
 
     [Theory]
-    [InlineData("asset:\n  PickupAsset: { by: Kind }", "asset fields can't be checked yet")]
+    [InlineData("asset:\n  PickupAsset: { by: Kind }", "no field 'Kind'")]
+    [InlineData("assets:\n  PickupAsset: { by: Flags }", "no region 'assets'")]
     [InlineData("live:\n  PLATFORM: { by: platform.type }", "no type 'PLATFORM'")]
     [InlineData("live:\n  PLAT: { by: platform.kind }", "no field 'platform.kind'")]
     [InlineData("live:\n  PLAT: { values: PlatformType }", "'by' names no field")]

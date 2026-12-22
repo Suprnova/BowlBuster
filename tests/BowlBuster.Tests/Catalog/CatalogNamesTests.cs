@@ -12,7 +12,7 @@ public class CatalogNamesTests
     [Fact]
     public void Regions_Xbox_AreTheRegionsRulesClaimFieldsIn() =>
         Assert.Equal(
-            ["asset-dir", "live", "model", "pointer-array", "pool", "record", "render", "scene", "walk"],
+            ["asset", "asset-dir", "live", "model", "pointer-array", "pool", "record", "render", "scene", "walk"],
             names.Regions.Keys.Order(StringComparer.Ordinal));
 
     [Fact]
@@ -38,6 +38,20 @@ public class CatalogNamesTests
     [InlineData("CNTR", "destructible")]
     public void Fields_LiveType_LacksWhatNoTypeInItLaysOut(string type, string field) =>
         Assert.DoesNotContain(field, Live(type).Fields);
+
+    [Theory]
+    [InlineData("CounterAsset", new[] { "BaseAsset", "CounterAsset" })]
+    [InlineData("SimpleObjectAsset", new[] { "BaseAsset", "EntityAsset", "SimpleObjectAsset" })]
+    [InlineData("AnimationAsset", new[] { "AnimationAsset" })]
+    public void Chain_AssetClass_RunsThroughTheClassesItDerivesFrom(string type, string[] chain) =>
+        Assert.Equal(chain, names.Regions["asset"].Types[type].Chain);
+
+    [Theory]
+    [InlineData("BaseAsset", "Links[].CheckAssetId")]
+    [InlineData("EntityAsset", "Position")]
+    [InlineData("CounterAsset", "InitialValue")]
+    public void Fields_AssetClass_HoldsItsFieldMapPaths(string type, string path) =>
+        Assert.Contains(path, names.Regions["asset"].Types[type].Fields);
 
     [Fact]
     public void Fields_EveryLiveType_HaveTheLookupFields() =>
