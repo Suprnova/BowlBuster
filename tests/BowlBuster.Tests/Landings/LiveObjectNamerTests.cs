@@ -112,7 +112,7 @@ public class LiveObjectNamerTests
         Assert.Equal(id is 0x100 ? SceneAsset : BootAsset, name.Asset);
     }
 
-    private sealed class AssetLayers(Dictionary<(string Archive, uint Id), AssetRef> assets) : ILayerSource
+    internal sealed class AssetLayers(Dictionary<(string Archive, uint Id), AssetRef> assets) : ILayerSource
     {
         public bool TryRead(LayerId layer, uint blockSize, uint offset, Span<byte> destination) => false;
 

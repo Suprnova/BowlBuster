@@ -14,6 +14,7 @@ namespace BowlBuster.Platforms;
 /// <param name="Footprint">What the stale write touches.</param>
 /// <param name="Live">The live object types and the sites of their arrays.</param>
 /// <param name="Scene">The scene's own structures beyond its live objects.</param>
+/// <param name="Image">Where the executable lies in memory.</param>
 public sealed record PlatformProfile(
     HeapProfile Heap0,
     uint PlayerEntitySize,
@@ -23,7 +24,8 @@ public sealed record PlatformProfile(
     string Platform,
     FootprintProfile Footprint,
     LiveLayouts Live,
-    SceneStructures Scene)
+    SceneStructures Scene,
+    ExecutableImage Image)
 {
     private const uint ScaleWord = 0x40833333;
 
@@ -83,5 +85,6 @@ public sealed record PlatformProfile(
             new(0x78, 4, null),
         ]),
         LiveLayouts.Xbox,
-        SceneStructures.Xbox);
+        SceneStructures.Xbox,
+        new ExecutableImage(0x11000, 0x28CAA0, 0x4869D8));
 }

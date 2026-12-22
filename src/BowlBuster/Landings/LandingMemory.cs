@@ -82,6 +82,19 @@ public sealed class LandingMemory
     public bool IsVolatile(uint address) => BlockAt(address) is { } block && reader.IsVolatile(block, address - block.Address);
 
     /// <summary>
+    /// Whether the archives on disc are there to find assets in.
+    /// </summary>
+    public bool HasAssets => namer.HasAssets;
+
+    /// <summary>
+    /// Finds an asset by its ID in the archives of a load, then in those the game loaded at boot.
+    /// </summary>
+    /// <param name="id">The asset's ID.</param>
+    /// <param name="position">The position in the chain of the load.</param>
+    /// <returns>The asset, or <see langword="null"/> when none of the archives has it, or there are none to look in.</returns>
+    public AssetRef? FindAsset(uint id, int position) => namer.FindAsset(id, loads[position]);
+
+    /// <summary>
     /// Names what a live block holds at an address.
     /// </summary>
     /// <param name="address">The address.</param>

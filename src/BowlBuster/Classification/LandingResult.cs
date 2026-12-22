@@ -283,9 +283,9 @@ public enum BlockKind
 public sealed record FieldValues(string Value, string Original, ByteSource? Source)
 {
     internal static FieldValues Of(FieldClassification classification) =>
-        new(Words(classification.Value), Words(classification.Original), classification.Original.Source);
+        new(Text(classification.Value), Text(classification.Original), classification.Original.Source);
 
-    private static string Words(FieldBytes bytes) => bytes.Bytes is { } known
-        ? string.Join(' ', known.Chunk(sizeof(uint)).Select(static word => $"0x{Convert.ToHexString([.. Enumerable.Reverse(word)])}"))
+    private static string Text(FieldBytes bytes) => bytes.Bytes is { } known
+        ? ValueText.Words([.. known.Select(static value => (byte?)value)])
         : bytes.Reason!.Value.ReasonName();
 }

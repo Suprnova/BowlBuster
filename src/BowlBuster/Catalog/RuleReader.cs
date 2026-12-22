@@ -258,7 +258,7 @@ internal static partial class RuleReader
     private static partial Regex RuleId();
 
     [GeneratedRegex(@"\{([^{}]*)\}")]
-    private static partial Regex Placeholder();
+    internal static partial Regex Placeholder();
 
     [GeneratedRegex(@"0x[0-9A-Fa-f]+")]
     private static partial Regex Address();

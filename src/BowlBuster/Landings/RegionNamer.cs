@@ -56,6 +56,10 @@ public sealed class RegionNamer
     public RegionName? Name(LandingRegion region, LoadContext? load, IReadOnlyList<PlacedBlock> live) =>
         region is { Kind: RegionKind.Block, Block: { } block } ? Name(block, region.Offset, new NamingContext(layers, load, live, bootArchives)) : null;
 
+    internal bool HasAssets => layers is not null;
+
+    internal AssetRef? FindAsset(uint id, LoadContext load) => new NamingContext(layers, load, [], bootArchives).FindAsset(id);
+
     internal RegionName Name(PlacedBlock block, uint offset, NamingContext context) =>
         namers.TryGetValue(block.Request.Caller, out IBlockNamer? namer) && namer.Name(block, offset, context) is { } name
             ? name
