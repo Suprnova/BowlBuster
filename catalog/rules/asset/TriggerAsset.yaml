@@ -15,3 +15,34 @@ rules:
         report: "{object} has no model to colour"
         status: derived
         evidence: ["exe xbox 0x16B51D: the entity reset copies the colour only to the entity's models, and a trigger has none"]
+
+  - id: asset.trigger.corners
+    fields: [TriggerPosition0, TriggerPosition1]
+    outcomes:
+      - id: box
+        when: { trigger.is-box: true }
+        effects: [{ kind: transform, at: reset }]
+        report: "from the next reset, {object} is somewhere else, and the same size as before"
+        explanation: >
+          The reset puts the middle of the box halfway between its two corners. The box keeps the size it was built with,
+          so it moves by half as much as the corner did.
+        status: derived
+        evidence:
+          - "exe xbox 0x8EB49: the trigger's reset reads both corners from the asset, and puts the box's centre halfway between them"
+          - "exe xbox 0xA8DE0: only building the trigger sets its size"
+      - id: other-shape
+        effects: [{ kind: none }]
+        report: "{object} isn't a box, so a reset doesn't read this"
+        status: derived
+        evidence: ["exe xbox 0x8EB30: the trigger's reset skips the corners of any other shape"]
+
+  - id: asset.trigger.unread
+    fields: [Physical.TriggerPosition2, Physical.TriggerPosition3]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from a trigger"
+        status: derived
+        evidence:
+          - "exe xbox 0xA8DE0: building the trigger reads only the first two positions"
+          - "exe xbox 0x8EB10: and so does its reset"
