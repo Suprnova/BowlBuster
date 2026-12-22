@@ -15,6 +15,7 @@ namespace BowlBuster.Platforms;
 /// <param name="Live">The live object types and the sites of their arrays.</param>
 /// <param name="Scene">The scene's own structures beyond its live objects.</param>
 /// <param name="Image">Where the executable lies in memory.</param>
+/// <param name="Memory">Which memory is mapped while the game runs.</param>
 public sealed record PlatformProfile(
     HeapProfile Heap0,
     uint PlayerEntitySize,
@@ -25,7 +26,8 @@ public sealed record PlatformProfile(
     FootprintProfile Footprint,
     LiveLayouts Live,
     SceneStructures Scene,
-    ExecutableImage Image)
+    ExecutableImage Image,
+    MemoryMap Memory)
 {
     private const uint ScaleWord = 0x40833333;
 
@@ -86,5 +88,25 @@ public sealed record PlatformProfile(
         ]),
         LiveLayouts.Xbox,
         SceneStructures.Xbox,
-        new ExecutableImage(0x11000, 0x28CAA0, 0x4869D8));
+        new ExecutableImage(0x11000, 0x28CAA0, 0x4869D8),
+        new MemoryMap(
+        [
+            new(0x00010000, 0x00011000, MemoryAccess.Writable),
+            new(0x00011000, 0x0021A000, MemoryAccess.ReadOnly),
+            new(0x0021A000, 0x00272000, MemoryAccess.Writable),
+            new(0x00272000, 0x00280000, MemoryAccess.ReadOnly),
+            new(0x00285000, 0x00286000, MemoryAccess.ReadOnly),
+            new(0x00286000, 0x0028D000, MemoryAccess.Writable),
+            new(0x0028D000, 0x002AF000, MemoryAccess.ReadOnly),
+            new(0x002AF000, 0x00487000, MemoryAccess.Writable),
+            new(0x00487000, 0x0048D000, MemoryAccess.ReadOnly),
+            new(0x0048D000, 0x0049C000, MemoryAccess.Writable),
+            new(0x004AC000, 0x004B3000, MemoryAccess.ReadOnly),
+            new(0x004C0000, 0x005C0000, MemoryAccess.Varies),
+            new(0x005C0000, 0x013C1000, MemoryAccess.Writable),
+            new(0x013D0000, 0x04000000, MemoryAccess.Varies),
+            new(0x80000000, 0x84000000, MemoryAccess.Varies),
+            new(0xC0000000, 0xE0000000, MemoryAccess.Varies),
+            new(0xF0000000, 0xFFC00000, MemoryAccess.Writable),
+        ]));
 }
