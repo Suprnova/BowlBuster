@@ -14,6 +14,9 @@ internal static class RecordingInputs
     /// <summary>The environment variable naming the extracted disc when <c>--disc</c> doesn't.</summary>
     public const string DiscVariable = "BOWL_DISC";
 
+    /// <summary>The environment variable naming the folder of recordings when <c>--recordings</c> doesn't.</summary>
+    public const string RecordingsVariable = "BOWL_RECORDINGS";
+
     /// <summary>
     /// The <c>--disc</c> option.
     /// </summary>
@@ -25,7 +28,13 @@ internal static class RecordingInputs
     /// The disc <c>--disc</c> named, else the one <see cref="DiscVariable"/> names, else none.
     /// </summary>
     public static DirectoryInfo? Disc(DirectoryInfo? named) =>
-        named ?? (Environment.GetEnvironmentVariable(DiscVariable) is { Length: > 0 } path ? new DirectoryInfo(path) : null);
+        named ?? Named(DiscVariable);
+
+    /// <summary>
+    /// The directory an environment variable names, or <see langword="null"/> when it isn't set.
+    /// </summary>
+    public static DirectoryInfo? Named(string variable) =>
+        Environment.GetEnvironmentVariable(variable) is { Length: > 0 } path ? new DirectoryInfo(path) : null;
 
     /// <summary>
     /// Reads a recording and replays it.

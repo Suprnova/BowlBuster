@@ -17,7 +17,7 @@ internal static class CatalogCommand
         Schema(output),
     };
 
-    private static Option<DirectoryInfo> CatalogOption() => new("--catalog")
+    internal static Option<DirectoryInfo> CatalogOption() => new("--catalog")
     {
         Description = "The catalog directory. Defaults to ./catalog.",
         DefaultValueFactory = static _ => new DirectoryInfo("catalog"),
@@ -53,7 +53,7 @@ internal static class CatalogCommand
         return command;
     }
 
-    private static int WithCatalog(DirectoryInfo directory, TextWriter error, Action<RuleCatalog> use)
+    internal static int WithCatalog(DirectoryInfo directory, TextWriter error, Func<RuleCatalog, int> use)
     {
         RuleCatalog catalog;
         try
@@ -71,9 +71,14 @@ internal static class CatalogCommand
             return CommandLineApp.Unreadable;
         }
 
+        return use(catalog);
+    }
+
+    private static int WithCatalog(DirectoryInfo directory, TextWriter error, Action<RuleCatalog> use) => WithCatalog(directory, error, catalog =>
+    {
         use(catalog);
         return CommandLineApp.Success;
-    }
+    });
 
     private static void Describe(RuleCatalog catalog, TextWriter output)
     {
