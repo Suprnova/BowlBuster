@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../../schema/rules.schema.json
+
+# Platforms that slide, turn or change size.
+
+region: live
+type: PLAT/Mechanism
+rules:
+  - id: live.platform.mechanism.rotation-pointer
+    fields: [mech.rotptr]
+    covers: mech.motion
+    notes: "The mechanism's next motion reset builds the pointer again (0x16BC60), so the write lasts until then."
+    outcomes:
+      - id: never-turns
+        when: { mech.motion: [slides, scales] }
+        effects: [{ kind: none }]
+        report: "{object} never turns, so nothing reads this"
+        status: derived
+        evidence: ["exe xbox 0x16CA80: only the rotate step 0x15D600 reads the pointer, and types 0, 5 and 6 never reach it"]
+      - id: turns
+        when: { mech.motion: rotates }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on the next frame {object} turns"
+        notes: "The rotate step reads and writes through the pointer (0x15D644)."

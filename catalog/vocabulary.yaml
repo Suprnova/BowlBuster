@@ -487,7 +487,7 @@ worlds:
 
 effectKinds:
   none: Nothing changes.
-  stream-shift: At the next reset the level's saved state is read out of step, so later objects, such as task boxes, load the wrong saved values.
+  stream-shift: The level's saved state is read out of step, at the next reset or on the next visit, so later objects, such as task boxes, load the wrong saved values.
   enabled-changed: An object is switched on or off.
   entity-flags: An object's flags, such as whether it moves or is drawn, change at the next reset.
   transform: An object moves, turns or changes size at the next reset.

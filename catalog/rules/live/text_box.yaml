@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Text boxes.
+
+region: live
+type: text_box
+rules:
+  - id: live.textbox.context
+    fields: [tb.context]
+    outcomes:
+      - id: callbacks
+        unknown: untraced-reader
+        report: "the pointer {object} hands to its text's callbacks changes: what they do with it isn't traced"
+
+  - id: live.textbox.shown
+    fields: [next, prev, bgtex]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: view
+        report: "suspected crash as soon as {object} is shown"
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object}'s {field} is cleared: what that changes isn't traced"
+
+  - id: live.textbox.padding
+    fields: [padding]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "nothing uses these bytes of {object}"
+        status: modelled

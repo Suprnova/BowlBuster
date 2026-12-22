@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Menu and HUD elements.
+
+region: live
+type: UI
+rules:
+  - id: live.ui.custom
+    fields: [custom]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on the next frame {object} is active"
+        notes: "The frame's UI pass (0x131B40) calls through the pointer (0x12E67C), and so does the element's event handler (0x12E739)."
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} loses its custom logic: what that changes isn't traced"
+        notes: "The UI pass (0x12E678) and the event handler (0x12E729) skip a null pointer."
+
+  - id: live.ui.motion
+    fields: [motion]
+    outcomes:
+      - id: stopped
+        when: { written: zero }
+        effects: [{ kind: ui-motion-stopped, at: now }]
+        report: "{object} stops moving"
+        status: derived
+        evidence: ["exe xbox 0x131F97: the element's update runs no motion when the pointer is null"]
+      - id: float
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame it is active, shown or not"
+        explanation: >
+          The game moves its menu and HUD elements every frame, hidden ones too. This element's motion now points nowhere,
+          so the game crashes as soon as it looks it up.
+        status: observed
+        evidence:
+          - "run inject-b101-control-on-uif-a1"
+          - "exe xbox 0x131FAB: the element's update runs a motion that isn't null"
+          - "exe xbox 0x1300A0: reads the motion's length through the pointer, which is 4.1f"

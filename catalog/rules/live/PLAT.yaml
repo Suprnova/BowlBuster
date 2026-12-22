@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Platforms.
+
+region: live
+type: PLAT
+rules:
+  - id: live.platform.asset
+    fields: [asset]
+    outcomes:
+      - id: lost
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on {object}'s next frame, when the game reads its asset"
+
+  - id: live.platform.destructible
+    fields: [destructible]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on {object}'s next frame, when the game updates it as something that can be destroyed"
+        notes: "The platform's update passes the pointer to 0x3AE80 (0x6DF2C), which reads +0x20 of it (0x3AE88)."
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} is no longer updated as something that can be destroyed: what that changes isn't traced"
+        notes: "Its update (0x6DF26) and its event handler (0x65CBF) skip a null pointer."
+
+  - id: live.platform.drive
+    fields: [drv.otm, drv.otmr, drv.os, drv.tm, drv.tmr, drv.s, drv.odriver, drv.driver]
+    covers: drive.update
+    outcomes:
+      - id: idle
+        when: { drive.update: idle }
+        effects: [{ kind: none }]
+        report: "nobody is riding {object}, and stepping on it sets this again"
+        status: derived
+        evidence:
+          - "exe xbox 0x15BDAD: the update returns while neither entity has a share of the motion"
+          - "exe xbox 0x15B804: mounting stores the new entity and its timers without reading the old ones"
+      - id: reads
+        when: { drive.update: reads }
+        unknown: untraced-reader
+        report: "how {object} carries the player changes: by how much isn't traced"
+      - id: faults
+        when: { drive.update: faults }
+        unknown: suspected-crash
+        suspect: { from: play, by: play }
+        report: "suspected crash on the next frame, when {object} looks up who is riding it"
+        notes: "0x15BDD1 and 0x15C28B read +0x2C of the entity riding it, and 0x15C0F3 of the one that just got off."

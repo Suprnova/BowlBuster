@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Counters. One word holds the count and the state, so a landing on one changes both.
+
+region: live
+type: CNTR
+rules:
+  - id: live.counter.count
+    fields: [count]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: counter-expiry, at: event }]
+        report: "{object} is at 0, so the next step down runs it out"
+        status: derived
+        evidence: ["exe xbox 0x146BE4: a Decrement that leaves the count at 0 or below sends Expired"]
+        notes: "An Increment brings it to 1 instead, and sends Count1 (0x146B98)."
+      - id: float
+        effects: [{ kind: counter-set, at: now }]
+        report: "{object}'s count becomes {value}"
+        status: derived
+        evidence: ["exe xbox 0x146B8B: steps start from the live count"]
+        notes: "Above 20, steps change the count and send nothing (0x146B9C, 0x146BF7)."
+
+  - id: live.counter.state
+    fields: [state]
+    outcomes:
+      - id: running
+        effects: [{ kind: counter-set, at: now }]
+        report: "{object} counts, even if it had run out"
+        status: derived
+        evidence: ["exe xbox 0x146B81: a counter ignores steps only while its state is 1"]

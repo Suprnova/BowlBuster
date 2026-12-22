@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Groups, which pass the events they get on to their items.
+
+region: live
+type: GRUP
+rules:
+  - id: live.group.asset
+    fields: [asset]
+    outcomes:
+      - id: lost
+        crash: event
+        report: "{object} crashes the game at the next event that reaches it while it is enabled"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x15E1C8: the event dispatch calls the group's handler"
+          - "exe xbox 0x16EAD8: the handler reads the group's flags through its asset, which is null or 4.1f"
+        notes: "A Group gets no exit or reset events, so only a link or another group can send it one."
+
+  - id: live.group.items
+    fields: [items]
+    outcomes:
+      - id: lost
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash at the next event {object} passes on to its items"
+        notes: "The handler reads each item through the pointer with no null check (0x16EBF2); a Group with no items never does."

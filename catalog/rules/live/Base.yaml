@@ -1,0 +1,169 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The header every live object starts with. One word holds the type, the link count and the flags, so a landing on one
+# changes all three.
+
+region: live
+type: Base
+rules:
+  - id: live.base.vtable
+    fields: [vtable]
+    outcomes:
+      - id: unused
+        when: { object.has-vtable: false }
+        effects: [{ kind: none }]
+        report: "nothing uses this word of {object}"
+        status: modelled
+        notes: "The word is null in an object of a class with no virtual methods, so no code calls through it."
+      - id: handler-exit-events
+        when: { handler.reads-vtable: true, object.gets-exit-events: true }
+        unknown: suspected-crash
+        suspect: { from: play, by: leave }
+        report: "suspected crash at {object}'s next event, at the latest when the scene is left"
+        notes: "The handler 0x12E710 calls [vtable+0x20] on every event its custom logic doesn't take (0x12E754)."
+      - id: handler
+        when: { handler.reads-vtable: true }
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash at {object}'s next event"
+      - id: other
+        unknown: untraced-reader
+        report: "{object} loses its virtual methods: what calls them isn't traced"
+
+  - id: live.base.type
+    fields: [baseType]
+    shows: [object.saved-bits]
+    outcomes:
+      - id: not-saved
+        when: { object.saved-bits: 0 }
+        unknown: untraced-reader
+        report: "{object} is taken for a {value}: what the game does with it then isn't traced"
+      - id: left-out-of-save
+        effects: [{ kind: stream-shift, at: exit }]
+        unknown: untraced-reader
+        report: "{object} is left out of the level's save, so on the next visit it and everything saved after it read the wrong values, {object.saved-bits} bits early"
+        explanation: >
+          The level saves its objects one after another with nothing to mark where each begins. With its type changed, this
+          object isn't saved when the level is left. The next visit expects it to be there, takes the next object's values
+          for it, and reads every later object out of step.
+        status: derived
+        evidence:
+          - "exe xbox 0x6973A: the save picks what to write by the live type, and writes nothing for types 0 and 0x33"
+          - "exe xbox 0x69BD0: the load picks what to read by the live type, which the next visit builds again from the asset"
+        notes: >
+          A reset in the same visit saves and loads without the object, so it shifts nothing. The visit after the next one
+          is saved in step again.
+
+  - id: live.base.link-count
+    fields: [linkCount]
+    outcomes:
+      - id: cleared
+        when: { written: zero }
+        effects: [{ kind: link-count-changed, at: now }]
+        report: "none of {object}'s links fire"
+        status: derived
+        evidence: ["exe xbox 0x15E20A: the event dispatch walks no links when the count is 0"]
+      - id: no-links-to-read
+        when: { object.links: [unset, overwritten] }
+        crash: { from: play, by: leave }
+        report: "{object} crashes the game at its next event, at the latest when the scene is left"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x7B2E0: sends RoomEnd and SceneEnd to every object but Groups at every exit and reset"
+          - "exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"
+        notes: "The word that raises the count also sets Enabled and changes the type, so the object gets every exit event."
+      - id: raised
+        effects: [{ kind: link-count-changed, at: now }]
+        report: "the game takes {object} to have {value} links: its own, then whatever follows them in its asset"
+        status: derived
+        evidence: ["exe xbox 0x15E291: the event dispatch walks as many links as the live count says"]
+
+  - id: live.base.flags
+    fields: [baseFlags]
+    notes: "The next reset puts the asset's flags back, but for 0x10 (0x13A310)."
+    outcomes:
+      - id: enabled
+        when: { flag.enabled: gained }
+        effects: [{ kind: enabled-changed, at: now }]
+        report: "{object} is switched on"
+        status: derived
+        evidence: ["exe xbox 0x15E1A4: the event dispatch calls the handler of an enabled object"]
+      - id: disabled
+        when: { flag.enabled: lost }
+        effects: [{ kind: enabled-changed, at: now }]
+        report: "{object} is switched off: it ignores what links and groups send it, and none of its own links fire"
+        status: derived
+        evidence:
+          - "exe xbox 0x15E1A4: the event dispatch skips the handler of a disabled object for an event from a link or a group"
+          - "exe xbox 0x15E200: and never walks its links"
+      - id: other-flags
+        unknown: untraced-reader
+        report: "{object}'s flags become {value}: what the ones that change do isn't traced"
+
+  - id: live.base.links
+    fields: [links]
+    outcomes:
+      - id: unread
+        when: { object.links: none }
+        effects: [{ kind: none }]
+        report: "{object} has no links, so nothing reads the pointer to them"
+        status: derived
+        evidence: ["exe xbox 0x15E20A: the event dispatch never reads the link pointer when the count is 0"]
+      - id: exit-events
+        when: { object.gets-exit-events: true }
+        crash: { from: play, by: leave }
+        report: "{object} crashes the game at its next event, at the latest when the scene is left"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x7B2E0: sends RoomEnd and SceneEnd to every object but Groups at every exit and reset"
+          - "exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"
+      - id: other-events
+        crash: event
+        report: "{object} crashes the game at the next event that reaches it while it is enabled"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"]
+        notes: "A Group or a disabled object gets no exit or reset events."
+
+  - id: live.base.event-handler
+    fields: [eventHandler]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: events-ignored, at: now }]
+        report: "{object} ignores every event, a reset's included, while its own links still fire"
+        status: derived
+        evidence: ["exe xbox 0x15E1A0: the event dispatch skips an object whose handler is null"]
+        notes: >
+          A Group with a null handler stops passing events to its items, and Groups skip the RoomEnd and SceneEnd every
+          other object gets when a scene is left, so the load can still warp out. Runners' terms: one case, a menu
+          group's handler, is the Knucklehead ghost warp.
+      - id: exit-events
+        when: { object.gets-exit-events: true }
+        crash: { from: play, by: leave }
+        report: "{object} crashes the game at its next event, at the latest when the scene is left"
+        status: derived
+        traced: full
+        evidence:
+          - "exe xbox 0x7B2E0: sends RoomEnd and SceneEnd to every object but Groups at every exit and reset"
+          - "exe xbox 0x15E1C8: calls the handler, which is 4.1f"
+      - id: other-events
+        crash: event
+        report: "{object} crashes the game at the next event that reaches it while it is enabled"
+        status: derived
+        traced: full
+        evidence: ["exe xbox 0x15E1C8: calls the handler, which is 4.1f"]
+        notes: "A Group or a disabled object gets no exit or reset events."
+
+  - id: live.base.asset
+    fields: [asset]
+    outcomes:
+      - id: lost
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "{object} loses its asset: suspected crash when the game next reads it, at the latest at a reset"
+        notes: "The reset reads the asset's flags through the pointer (0x13A31A), and the type's own code reads the rest."

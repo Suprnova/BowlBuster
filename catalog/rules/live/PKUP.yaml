@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Pickups.
+
+region: live
+type: PKUP
+rules:
+  - id: live.pickup.effects
+    fields: [ffx]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from a pickup"
+        status: derived
+        evidence: ["exe xbox 0xB0880: a pickup's update never reads the pointer, unlike the entity update 0x17AF60"]

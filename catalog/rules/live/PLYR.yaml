@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The player.
+
+region: live
+type: PLYR
+rules:
+  - id: live.player.vtable
+    fields: [vtable]
+    outcomes:
+      - id: reset
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash, at the latest when the scene resets the player"
+        notes: "The reset calls [vtable+0x34] of an object of the player's type (0x702D8)."

@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# The fields every entity has: an object with a model, a bound and the per-frame callbacks.
+
+region: live
+type: Entity
+rules:
+  - id: live.entity.vis-update
+    fields: [visUpdate]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash: the game jumps to {object}'s visUpdate, which is now 4.1f"
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} loses its visUpdate: what that changes isn't traced"
+
+  - id: live.entity.render
+    fields: [render]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: view
+        report: "suspected crash as soon as {object} is drawn"
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} loses the code that draws it: what the game does without it isn't traced"
+
+  - id: live.entity.grid-state
+    fields: [gridb]
+    outcomes:
+      - id: bookkeeping
+        effects: [{ kind: none }]
+        report: "only where the game files {object} in its collision grid changes"
+        status: modelled
+
+  - id: live.entity.grid-links
+    fields: [gridb.grid, gridb.head, gridb.next]
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        unknown: suspected-crash
+        suspect: { from: play, by: reset }
+        report: "suspected crash when the game next moves {object} in its collision grid, at the latest at a reset"
+      - id: zeroed
+        unknown: untraced-reader
+        report: "{object} is cut out of the collision grid's lists: what that changes isn't traced"
+
+  - id: live.entity.driven
+    fields: [driven]
+    outcomes:
+      - id: dismount
+        unknown: untraced-reader
+        report: "{object}'s link to the entity it carries changes: the game reads it when that entity gets off"
+        notes: "0x159780 reads it, skipping a null pointer."
+
+  - id: live.entity.simple-shadow
+    fields: [simpShadow]
+    outcomes:
+      - id: unread
+        when: { entity.casts-shadow: false }
+        effects: [{ kind: none }]
+        report: "{object} doesn't draw this kind of shadow, so nothing reads its pointer"
+        status: derived
+        evidence: ["exe xbox 0x15B373: the shadow render reads the pointer only for an entity with flag 0x8"]
+      - id: drawn
+        unknown: suspected-crash
+        suspect: view
+        report: "suspected crash as soon as {object}'s shadow is drawn"
+        notes: "0x1AA38F reads through the pointer with no null check."
+
+  - id: live.boulder-vehicle.simple-shadow
+    object: BOULDER_VEHICLE
+    fields: [simpShadow]
+    notes: "The shadow render draws this object's shadow whatever its flags: 0xAF9B0 finds it by name, and 0x15B36B tests for it."
+    outcomes:
+      - id: drawn
+        unknown: suspected-crash
+        suspect: view
+        report: "suspected crash as soon as {object}'s shadow is drawn"
