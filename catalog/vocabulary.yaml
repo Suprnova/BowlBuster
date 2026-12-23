@@ -500,7 +500,7 @@ effectKinds:
   link-changed: A link fires on a different event, sends a different event, or goes to a different object.
   link-count-changed: The game runs more or fewer of an object's links than it has.
   lookup-drop: The game can no longer find an object by its ID, so anything sent to it that way is lost.
-  player-disable: Triggers and events can no longer find the player.
+  player-disable: Events sent to the player by its ID no longer reach it.
   menu-slots-kept: The pause menu stops clearing task slots when another world is chosen, so every slot stays selectable.
   condition-changed: A condition check gives a different answer.
   timer-duration: A timer runs for a different length of time.

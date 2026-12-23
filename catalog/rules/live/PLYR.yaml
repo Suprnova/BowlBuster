@@ -22,9 +22,13 @@ rules:
     outcomes:
       - id: disabled
         effects: [{ kind: lookup-drop, at: now }, { kind: player-disable, at: now }]
-        report: "triggers and events can't find the player: the out-of-bounds hands don't grab, and cutscenes don't play"
+        report: "events sent to the player are lost: the out-of-bounds triggers don't grab, and cutscenes don't play"
         explanation: >
-          Whatever looks the player up by ID finds nothing. Only checks that don't look anything up still work, such as the
-          hand's own distance check.
+          Links and scripts look the player up by ID and find nothing, so scripts can't take control away or give it back.
+          Checks that don't look anything up still work: triggers still notice the player and send their events to other
+          objects, and the hand still has its own distance check.
         status: derived
-        evidence: ["exe xbox 0x5CC80: the lookup by ID that links and triggers use returns null"]
+        evidence:
+          - "exe xbox 0x5CC80: the lookup by ID that links use returns null"
+          - "exe xbox 0x5CC30: the lookup by ID that scripts use returns null"
+          - "exe xbox 0x66FB0: a trigger's test for the player takes the player directly, with no lookup"
