@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Scripts. A running script reads its steps from its asset as it reaches them, in the order they are listed.
+
+region: asset
+type: ScriptAsset
+rules:
+  - id: asset.script.time
+    fields: ["Events[].Time"]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: script-changed, at: now }]
+        report: "one of {object}'s steps never happens, unless the script reaches it on its first frame"
+        status: derived
+        evidence:
+          - "exe xbox 0x5D333: a running script reads the time of its next step from the asset"
+          - "exe xbox 0x5D33C: and skips a step timed before its clock"
+      - id: retimed
+        effects: [{ kind: script-changed, at: now }]
+        report: "one of {object}'s steps waits until 4.1 on the script's clock, and any listed after it that was due sooner never happens"
+        status: derived
+        evidence:
+          - "exe xbox 0x5D347: a running script stops at a step timed after its clock, and looks no further"
+          - "exe xbox 0x5D33C: and skips a step timed before its clock"
+        notes: "A step the clock has already passed 4.1 for is skipped too."
+
+  - id: asset.script.target
+    fields: ["Events[].WidgetId"]
+    outcomes:
+      - id: another-object
+        when: { value-names-object: true }
+        effects: [{ kind: script-changed, at: now }]
+        report: "one of {object}'s steps acts on {value} instead"
+        status: derived
+        evidence: ["exe xbox 0x5D356: a running script looks up the object of each step by the asset's ID"]
+      - id: lost
+        effects: [{ kind: script-changed, at: now }]
+        report: "one of {object}'s steps never happens, because no object has the ID it now names"
+        status: derived
+        evidence:
+          - "exe xbox 0x5D356: a running script looks up the object of each step by the asset's ID"
+          - "exe xbox 0x5D362: and skips the step when it finds none"
+
+  - id: asset.script.event
+    fields: ["Events[].ParamEvent"]
+    outcomes:
+      - id: changed
+        effects: [{ kind: script-changed, at: now }]
+        report: "one of {object}'s steps sends event {value} instead"
+        status: derived
+        evidence: ["exe xbox 0x5D391: a running script sends the event the asset gives for the step"]

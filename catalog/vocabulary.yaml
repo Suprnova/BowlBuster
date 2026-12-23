@@ -515,6 +515,7 @@ effectKinds:
   path-changed: Something that follows a path goes a different way, or waits for a different time.
   carry-lost: The player can no longer pick an object up.
   conversation-changed: What the player can do while a character is talking changes.
+  script-changed: One of a script's steps happens at another time, does something else, or never happens.
   drawn-stale: An old copy of a model is drawn where nothing should be.
   memory-write: Every frame the object is on screen, the game writes into another part of memory; what that does depends on what is there.
 
