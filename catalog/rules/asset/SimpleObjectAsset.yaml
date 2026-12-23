@@ -52,6 +52,30 @@ rules:
           - "exe xbox 0x17C913: setting it up looks up the surface and hands it to each of its models"
           - "exe xbox 0x16B370: the entity reset reads none of them"
 
+  - id: asset.simp.behavior
+    fields: [Physical.SimpleFlags]
+    outcomes:
+      - id: zeroed
+        when: { written: zero }
+        effects: [{ kind: none }]
+        report: "{object} keeps the behaviour it has: a reset only ever adds to it"
+        status: derived
+        evidence: ["exe xbox 0x8DBB5: a simple object's reset only sets bits of live +0xE4 for the flags its asset has"]
+      - id: static
+        when: { entity.update: none }
+        effects: [{ kind: none }]
+        report: "{object} is told to face the camera, but nothing ever updates it"
+        status: derived
+        evidence: ["exe xbox 0x8D869: only the simple object's update turns it to the camera"]
+      - id: faces-camera
+        effects: [{ kind: drawn-differently, at: reset }]
+        report: "from the next reset, {object} always turns to face the camera"
+        status: derived
+        evidence:
+          - "exe xbox 0x8DBCA: a simple object's reset takes the flag to face the camera from its asset"
+          - "exe xbox 0x8D869: and its update turns it to the camera every frame when the flag is set"
+        notes: "An object that already faces the player goes on facing the player (0x8D889)."
+
   - id: asset.simp.animation
     fields: [Physical.AnimListId]
     outcomes:
