@@ -1,0 +1,312 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": null,
+        "type": null,
+        "chain": [],
+        "object": null,
+        "element": null,
+        "id": null,
+        "name": null,
+        "offset": "0x154",
+        "address": "0x0095D594",
+        "size": 4,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "unknown",
+        "caller": "0x00036AC2",
+        "position": 1,
+        "op": 677
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unknown-region",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unknown-region",
+        "key": {
+          "caller": "0x00036AC2"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x3FAEDACA",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "CYCLOPS_TRIG_02",
+        "element": 0,
+        "id": "0xFDF1F4B5",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x0095D5B4",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 678
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "TRIG",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0xFDF1F4B5",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "CYCLOPS_TRIG_02",
+        "element": 0,
+        "id": "0xFDF1F4B5",
+        "name": "baseType",
+        "offset": "0x8",
+        "address": "0x0095D5B8",
+        "size": 1,
+        "kind": "BaseType"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 678
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.type",
+      "outcome": "not-saved",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.type",
+          "outcome": "not-saved"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x01",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.saved-bits": "0"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "CYCLOPS_TRIG_02",
+        "element": 0,
+        "id": "0xFDF1F4B5",
+        "name": "linkCount",
+        "offset": "0x9",
+        "address": "0x0095D5B9",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 678
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.trigger.links",
+      "outcome": "camera-scan",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "play"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x01",
+        "source": "capture"
+      },
+      "conditions": {
+        "trigger.is-scanned": "true",
+        "object.links": "overwritten"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "CYCLOPS_TRIG_02",
+        "element": 0,
+        "id": "0xFDF1F4B5",
+        "name": "baseFlags",
+        "offset": "0xA",
+        "address": "0x0095D5BA",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 678
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.flags",
+      "outcome": "other-flags",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.flags",
+          "outcome": "other-flags"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x4083",
+        "original": "0x003D",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "TRIG",
+        "chain": [
+          "Base",
+          "Entity",
+          "TRIG"
+        ],
+        "object": "CYCLOPS_TRIG_02",
+        "element": 0,
+        "id": "0xFDF1F4B5",
+        "name": "links",
+        "offset": "0xC",
+        "address": "0x0095D5BC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 678
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.trigger.links",
+      "outcome": "camera-scan",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "play"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x008A6E10",
+        "source": "capture"
+      },
+      "conditions": {
+        "trigger.is-scanned": "true",
+        "object.links": "overwritten"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Triggers.
+
+region: live
+type: TRIG
+rules:
+  - id: live.trigger.links
+    fields: [linkCount, links]
+    outcomes:
+      - id: camera-scan
+        when: { trigger.is-scanned: true, object.links: [unset, overwritten] }
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame"
+        explanation: >
+          Every frame, the game looks through the links of every trigger that is switched on, to find the ones that move the
+          camera. This trigger's links now point nowhere, so the game crashes without anything touching the trigger.
+        status: observed
+        evidence:
+          - "run landing-sc02-win-trig"
+          - "exe xbox 0x2B582: reads the event of each link through the link pointer, which is null or 4.1f"
+        notes: "The scan skips a trigger with the direction gate (0x2B55F), so that one crashes at its next event instead."
+    otherwise: inherit

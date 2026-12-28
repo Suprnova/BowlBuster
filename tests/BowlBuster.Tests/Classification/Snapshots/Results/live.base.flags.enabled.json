@@ -192,29 +192,23 @@
       },
       "written": "4.1f",
       "write": "whole",
-      "rule": "live.base.link-count",
-      "outcome": "no-links-to-read",
+      "rule": "live.trigger.links",
+      "outcome": "camera-scan",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.base.link-count",
-          "outcome": "no-links-to-read"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "leave"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x33",
         "original": "0x00",
         "source": "capture"
       },
       "conditions": {
+        "trigger.is-scanned": "true",
         "object.links": "overwritten"
       },
       "hypotheses": [],
@@ -295,30 +289,24 @@
       },
       "written": "4.1f",
       "write": "whole",
-      "rule": "live.base.links",
-      "outcome": "exit-events",
+      "rule": "live.trigger.links",
+      "outcome": "camera-scan",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.base.links",
-          "outcome": "exit-events"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "leave"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00000000",
         "source": "capture"
       },
       "conditions": {
-        "object.gets-exit-events": "true"
+        "trigger.is-scanned": "true",
+        "object.links": "overwritten"
       },
       "hypotheses": [],
       "affected": []

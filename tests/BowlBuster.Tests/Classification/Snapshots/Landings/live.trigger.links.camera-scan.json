@@ -1,0 +1,203 @@
+{
+  "scene": "SC02",
+  "sphere": {
+    "position": 0,
+    "address": "0x0095D55C"
+  },
+  "heap": {
+    "top": "0x00B0D2B1",
+    "cursor": "0x00B0D2B4",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 327,
+      "header": "0x008A44A0",
+      "address": "0x008A44C0",
+      "size": "0x00033800",
+      "recorded": "0x008A3F00",
+      "requested": "0x00033800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 677,
+      "header": "0x0095D428",
+      "address": "0x0095D440",
+      "size": "0x00000160",
+      "recorded": "0x0095CE80",
+      "requested": "0x00000160",
+      "alignment": "0x00000010",
+      "caller": "0x00036AC2"
+    },
+    {
+      "position": 1,
+      "op": 678,
+      "header": "0x0095D5A0",
+      "address": "0x0095D5B0",
+      "size": "0x00009F40",
+      "recorded": "0x0095CFF0",
+      "requested": "0x00009F40",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x0095D5A8",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 678,
+        "header": "0x0095D5A0",
+        "address": "0x0095D5B0",
+        "size": "0x00009F40",
+        "recorded": "0x0095CFF0",
+        "requested": "0x00009F40",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    },
+    {
+      "address": "0x0095D5AA",
+      "kind": "header",
+      "offset": "0x0000000A",
+      "block": {
+        "position": 1,
+        "op": 678,
+        "header": "0x0095D5A0",
+        "address": "0x0095D5B0",
+        "size": "0x00009F40",
+        "recorded": "0x0095CFF0",
+        "requested": "0x00009F40",
+        "alignment": "0x00000010",
+        "caller": "0x00068E71"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLD2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "SC\\SC02.HOP",
+      "SC\\SC02",
+      "SC\\SC02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x008A6E0C",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFAC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFB0",
+      "bytes": "93D0BFBD"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFC8",
+      "bytes": "807AF5BE"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFCC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFD0",
+      "bytes": "9F3C0EC3"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFD4",
+      "bytes": "CADAAE3F"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFD8",
+      "bytes": "89438AC3"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFF0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFF4",
+      "bytes": "B5F4F1FD"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFF8",
+      "bytes": "01013D00"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFF9",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFFA",
+      "bytes": "3D00"
+    },
+    {
+      "position": 1,
+      "address": "0x0095CFFC",
+      "bytes": "106E8A00"
+    },
+    {
+      "position": 1,
+      "address": "0x0095D000",
+      "bytes": "70AE0900"
+    },
+    {
+      "position": 1,
+      "address": "0x0095D004",
+      "bytes": "806D8A00"
+    },
+    {
+      "position": 1,
+      "address": "0x0095D008",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x0095D00C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x0095D010",
+      "bytes": "00000001"
+    },
+    {
+      "position": 1,
+      "address": "0x0095D014",
+      "bytes": "00180000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xFDF1F4B5",
+      "name": "CYCLOPS_TRIG_02",
+      "class": "EvilHop.Assets.TriggerAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

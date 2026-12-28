@@ -20,6 +20,8 @@ public class LiveObjectPredicateTests
     private const uint Handler = 0x10;
     private const uint MotionAsset = 0xF0;
     private const uint Drives = 0x1E4;
+    private const uint Asset = 0x14;
+    private const byte Triggers = 0x01;
     private const byte Platforms = 0x06;
     private const byte Groups = 0x11;
     private const byte Counters = 0x16;
@@ -99,6 +101,18 @@ public class LiveObjectPredicateTests
     [InlineData(LinksWord, 0u, "unset")]
     public void Links_WrittenOver_IsWhatTheLandingLeaves(uint offset, uint written, string expected) =>
         Assert.Equal(expected, Value("object.links", Context(Counters, [(Header, 0x300), (LinksWord, Pointer)], (offset, written))));
+
+    [Theory]
+    [InlineData(EnabledFlag, 0u, "true")]
+    [InlineData(EnabledFlag, 0xFEu, "true")]
+    [InlineData(EnabledFlag, 1u, "false")]
+    [InlineData(0u, 0u, "false")]
+    public void TriggerIsScanned_IsAnEnabledTriggerWithoutTheDirectionGate(uint flags, uint assetFlags, string expected) =>
+        Assert.Equal(expected, Value("trigger.is-scanned", Context(Triggers, [(Header, flags), (Asset, Recorded + 0x800), (0x88C, assetFlags)])));
+
+    [Fact]
+    public void TriggerIsScanned_TheLandingEnablesTheTrigger_IsScanned() =>
+        Assert.Equal("true", Value("trigger.is-scanned", Context(Triggers, [(Header, 0), (Asset, Recorded + 0x800), (0x88C, 0)], (Header, Float))));
 
     [Theory]
     [InlineData(Platforms, PersistentFlag, "2")]
