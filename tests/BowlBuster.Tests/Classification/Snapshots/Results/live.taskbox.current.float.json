@@ -1,0 +1,214 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_1_MAINCHAL_TASKBOX",
+        "element": 0,
+        "id": "0xED7B5152",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x00AD65A4",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "task_box",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0xED7B5152",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_1_MAINCHAL_TASKBOX",
+        "element": 0,
+        "id": "0xED7B5152",
+        "name": "talkBox",
+        "offset": "0x24",
+        "address": "0x00AD65C4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "task_box",
+          "field": "talkBox"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_1_MAINCHAL_TASKBOX",
+        "element": 0,
+        "id": "0xED7B5152",
+        "name": "current",
+        "offset": "0x28",
+        "address": "0x00AD65C8",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.taskbox.current",
+      "outcome": "float",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "reset"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00AD5D20",
+        "source": "capture"
+      },
+      "conditions": {
+        "written": "4.1f"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_2_TIMERACE_TASKBOX",
+        "element": 1,
+        "id": "0xDEEE1692",
+        "name": "vtable",
+        "offset": "0x0",
+        "address": "0x00AD65CC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.vtable",
+      "outcome": "unused",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "modelled",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.has-vtable": "false"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

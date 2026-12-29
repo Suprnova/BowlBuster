@@ -1,0 +1,217 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_2_TIMERACE_TASKBOX",
+        "element": 1,
+        "id": "0xDEEE1692",
+        "name": "current",
+        "offset": "0x28",
+        "address": "0x00AD65F4",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.taskbox.current",
+      "outcome": "zeroed",
+      "effects": [
+        {
+          "kind": "events-ignored",
+          "at": "now"
+        }
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "derived",
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00AD5D4C",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_3_RINGRACE_TASKBOX",
+        "element": 2,
+        "id": "0x3B7A3734",
+        "name": "asset",
+        "offset": "0x1C",
+        "address": "0x00AD6614",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.asset",
+      "outcome": "lost",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "suspected-crash",
+        "key": {
+          "rule": "live.base.asset",
+          "outcome": "lost"
+        },
+        "suspect": {
+          "from": "play",
+          "by": "reset"
+        }
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x009445F0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_3_RINGRACE_TASKBOX",
+        "element": 2,
+        "id": "0x3B7A3734",
+        "name": "state",
+        "offset": "0x20",
+        "address": "0x00AD6618",
+        "size": 4,
+        "kind": "U32"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "task_box",
+          "field": "state"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000001",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "task_box",
+        "chain": [
+          "Base",
+          "task_box"
+        ],
+        "object": "MINDY_3_RINGRACE_TASKBOX",
+        "element": 2,
+        "id": "0x3B7A3734",
+        "name": "talkBox",
+        "offset": "0x24",
+        "address": "0x00AD661C",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068D28",
+        "position": 1,
+        "op": 3242
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "task_box",
+          "field": "talkBox"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

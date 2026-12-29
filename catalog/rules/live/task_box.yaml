@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Task boxes, which hold one task of a conversation each, such as Mindy's challenges.
+
+region: live
+type: task_box
+rules:
+  - id: live.taskbox.current
+    fields: [current]
+    notes: "A task box points at itself until its task is complete, then at the next task's box."
+    outcomes:
+      - id: float
+        when: { written: 4.1f }
+        crash: { from: play, by: reset }
+        report: "the game crashes when a conversation next reaches {object}, at the latest at a reset"
+        status: observed
+        evidence:
+          - "run inject-sc02-time-taskbox"
+          - "exe xbox 0x70336: every reset sends eEventReset to every task box, a disabled one included"
+          - "exe xbox 0x286DD: a task box still in play then follows the pointer, which is 4.1f"
+          - "exe xbox 0x2899A: a conversation that reaches the task box writes through the pointer"
+        notes: "The reset skips a task box whose task is complete (0x28A36)."
+      - id: zeroed
+        effects: [{ kind: events-ignored, at: now }]
+        report: "conversations that reach {object} do nothing until the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x28986: a conversation stops at a null pointer"
+          - "exe xbox 0x2875D: the reset points the task box at itself again as it loads its state"

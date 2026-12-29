@@ -1,0 +1,184 @@
+{
+  "scene": "GG02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00AD65BC"
+  },
+  "heap": {
+    "top": "0x00B61630",
+    "cursor": "0x00B61630",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 434,
+      "header": "0x0090F6F8",
+      "address": "0x0090F740",
+      "size": "0x00041800",
+      "recorded": "0x0090EEC0",
+      "requested": "0x00041800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 3242,
+      "header": "0x00AD6590",
+      "address": "0x00AD65A0",
+      "size": "0x000000DC",
+      "recorded": "0x00AD5D20",
+      "requested": "0x000000DC",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "GG\\GG02.HOP",
+      "GG\\GG02",
+      "GG\\GG02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00AD5D28",
+      "bytes": "35"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D4C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D50",
+      "bytes": "9216EEDE"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D54",
+      "bytes": "35"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D68",
+      "bytes": "B0459400"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D6C",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D70",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D74",
+      "bytes": "4C5DAD00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D78",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D7C",
+      "bytes": "34377A3B"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D80",
+      "bytes": "35"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D88",
+      "bytes": "508B"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D8A",
+      "bytes": "02"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D90",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D94",
+      "bytes": "F0459400"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D98",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D9C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5DA0",
+      "bytes": "785DAD00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5DA4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5DA8",
+      "bytes": "EF0EF668"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5DAC",
+      "bytes": "35001F00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5DB0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5DB4",
+      "bytes": "508B0200"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x3B7A3734",
+      "name": "MINDY_3_RINGRACE_TASKBOX",
+      "class": "EvilHop.Assets.TaskBoxDynamicAsset"
+    },
+    {
+      "id": "0x68F60EEF",
+      "name": "MINDY_4_MANTIME_TASKBOX",
+      "class": "EvilHop.Assets.TaskBoxDynamicAsset"
+    },
+    {
+      "id": "0xDEEE1692",
+      "name": "MINDY_2_TIMERACE_TASKBOX",
+      "class": "EvilHop.Assets.TaskBoxDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

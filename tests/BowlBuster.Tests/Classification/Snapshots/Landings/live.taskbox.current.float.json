@@ -1,0 +1,202 @@
+{
+  "scene": "GG02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00AD656C"
+  },
+  "heap": {
+    "top": "0x00B61630",
+    "cursor": "0x00B61630",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3241,
+      "header": "0x00AD6360",
+      "address": "0x00AD6370",
+      "size": "0x00000220",
+      "recorded": "0x00AD5AF0",
+      "requested": "0x00000220",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    },
+    {
+      "position": 1,
+      "op": 3242,
+      "header": "0x00AD6590",
+      "address": "0x00AD65A0",
+      "size": "0x000000DC",
+      "recorded": "0x00AD5D20",
+      "requested": "0x000000DC",
+      "alignment": "0x00000010",
+      "caller": "0x00068D28"
+    }
+  ],
+  "outside": [
+    {
+      "address": "0x00AD6598",
+      "kind": "header",
+      "offset": "0x00000008",
+      "block": {
+        "position": 1,
+        "op": 3242,
+        "header": "0x00AD6590",
+        "address": "0x00AD65A0",
+        "size": "0x000000DC",
+        "recorded": "0x00AD5D20",
+        "requested": "0x000000DC",
+        "alignment": "0x00000010",
+        "caller": "0x00068D28"
+      }
+    },
+    {
+      "address": "0x00AD659C",
+      "kind": "padding",
+      "offset": "0x00000004",
+      "block": {
+        "position": 1,
+        "op": 3242,
+        "header": "0x00AD6590",
+        "address": "0x00AD65A0",
+        "size": "0x000000DC",
+        "recorded": "0x00AD5D20",
+        "requested": "0x000000DC",
+        "alignment": "0x00000010",
+        "caller": "0x00068D28"
+      }
+    }
+  ],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "GG\\GG02.HOP",
+      "GG\\GG02",
+      "GG\\GG02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00AD5AF8",
+      "bytes": "34"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5CD0",
+      "bytes": "DA9FC6C8"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5CD4",
+      "bytes": "34"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5CFC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D00",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D20",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D24",
+      "bytes": "52517BED"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D28",
+      "bytes": "35001F00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D38",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D3A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D40",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D44",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D48",
+      "bytes": "205DAD00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D4C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D50",
+      "bytes": "9216EEDE"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D54",
+      "bytes": "35001F00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D58",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D5C",
+      "bytes": "508B0200"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D60",
+      "bytes": "01000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD5D64",
+      "bytes": "00000000"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0xC8C69FDA",
+      "name": "FLYTHROUGH_TALKBOX_01",
+      "class": "EvilHop.Assets.TalkBoxDynamicAsset"
+    },
+    {
+      "id": "0xDEEE1692",
+      "name": "MINDY_2_TIMERACE_TASKBOX",
+      "class": "EvilHop.Assets.TaskBoxDynamicAsset"
+    },
+    {
+      "id": "0xED7B5152",
+      "name": "MINDY_1_MAINCHAL_TASKBOX",
+      "class": "EvilHop.Assets.TaskBoxDynamicAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}
