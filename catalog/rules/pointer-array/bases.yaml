@@ -13,18 +13,20 @@ rules:
       - id: zeroed
         when: { written: zero }
         crash: { from: play, by: reset }
-        report: "the game crashes at the next reset; if the level is left first, its save misses the object {block} held"
-        status: derived
-        traced: full
+        report: "the game crashes at the next reset, or as a flythrough ends if its camera is a later entry; if the level is left first, its save misses the object {block} held"
+        status: observed
         evidence:
           - "exe xbox 0x703DE: every reset loads the scene's saved state again"
           - "exe xbox 0x69BC6: which reads the flags of every entry with no null check"
+          - "exe xbox 0x2D033: the end of a flythrough reads the type of every entry up to its camera, with no null check"
+          - "run landing-pt02-base-array-2"
         notes: "The save (0x69728), the event broadcast (0x7B30A) and the reset's own walk (0x702AB) skip a null entry."
       - id: float
         crash: { from: play, by: leave }
-        report: "the game crashes at the next reset, or when the level is left"
+        report: "the game crashes at the next reset, when the level is left, or as a flythrough ends if its camera is a later entry"
         status: derived
         traced: full
         evidence:
           - "exe xbox 0x70267: every reset sends RoomEnd to every entry, and 0x6EB58 does as the scene is left"
           - "exe xbox 0x7B30E: the broadcast reads the type through any entry that isn't null"
+          - "exe xbox 0x2D033: the end of a flythrough reads the type of every entry up to its camera"

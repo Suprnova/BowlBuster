@@ -48,13 +48,17 @@ rules:
           The level saves its objects one after another with nothing to mark where each begins. With its type changed, this
           object isn't saved when the level is left. The next visit expects it to be there, takes the next object's values
           for it, and reads every later object out of step.
-        status: derived
+        status: observed
         evidence:
           - "exe xbox 0x6973A: the save picks what to write by the live type, and writes nothing for types 0 and 0x33"
           - "exe xbox 0x69BD0: the load picks what to read by the live type, which the next visit builds again from the asset"
+          - "run inject-tt02-stack"
+          - "run inject-sc02-faucet-stack"
+          - "run inject-gg02-mindy5-stack"
         notes: >
           A reset in the same visit saves and loads without the object, so it shifts nothing. The visit after the next one
-          is saved in step again.
+          is saved in step again, unless the same landing is repeated at every visit: then the shift grows by as many bits
+          each time.
 
   - id: live.base.link-count
     fields: [linkCount]
@@ -116,11 +120,12 @@ rules:
         when: { object.gets-exit-events: true }
         crash: { from: play, by: leave }
         report: "{object} crashes the game at its next event, at the latest when the scene is left"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x7B2E0: sends RoomEnd and SceneEnd to every object but Groups at every exit and reset"
           - "exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"
+          - "run landing-fb01-manpoint-exit"
+          - "run landing-de02-manpoint"
       - id: other-events
         crash: event
         report: "{object} crashes the game at the next event that reaches it while it is enabled"
@@ -146,11 +151,12 @@ rules:
         when: { object.gets-exit-events: true }
         crash: { from: play, by: leave }
         report: "{object} crashes the game at its next event, at the latest when the scene is left"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x7B2E0: sends RoomEnd and SceneEnd to every object but Groups at every exit and reset"
           - "exe xbox 0x15E1C8: calls the handler, which is 4.1f"
+          - "run landing-sc02-handler"
+        notes: "A Dispatcher also gets an event each time the game's state changes (0x3F7B0), so it crashes sooner."
       - id: other-events
         crash: event
         report: "{object} crashes the game at the next event that reaches it while it is enabled"

@@ -46,20 +46,13 @@
       "rule": "base-array.entry",
       "outcome": "zeroed",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "base-array.entry",
-          "outcome": "zeroed"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x00000000",
         "original": "0x0096DFA0",
