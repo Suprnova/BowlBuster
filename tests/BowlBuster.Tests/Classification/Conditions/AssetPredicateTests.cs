@@ -29,6 +29,7 @@ public class AssetPredicateTests
     private const uint Persistent = 0x2;
     private const uint Suppressed = 0x40;
     private const uint SimpUpdate = 0x8D840;
+    private const uint MechMovement = 0x90;
 
     private const byte Triggers = 0x01;
     private const byte Simps = 0x0B;
@@ -47,6 +48,10 @@ public class AssetPredicateTests
     private static readonly LiveField ModelId = new("Physical.ModelId", 0x48, 4, ValueKind.AssetId);
 
     private readonly Dictionary<uint, byte> recorded = [];
+
+    private static LiveField MotionField(uint offset) => new("Motion", offset, 4, ValueKind.F32);
+
+    private string? MechField(uint offset) => Evaluate("mech.field", MotionField(offset), (offset, Float)).Value;
 
     private void Word(uint address, uint value)
     {
@@ -240,6 +245,49 @@ public class AssetPredicateTests
 
         Assert.Equal("false", Evaluate("sound.is-attached", AttachId, (AttachId.Offset, Float), (0x1C, Float)).Value);
     }
+
+    [Theory]
+    [InlineData(0x9Cu, 0u, "read")]
+    [InlineData(0x9Cu, 1u, "unread")]
+    [InlineData(0x9Cu, 4u, "read")]
+    [InlineData(0x9Cu, 5u, "unread")]
+    [InlineData(0x9Cu, 6u, "read")]
+    [InlineData(0x9Cu, 7u, "unread")]
+    [InlineData(0xACu, 0u, "unread")]
+    [InlineData(0xACu, 1u, "read")]
+    [InlineData(0xACu, 2u, "read")]
+    [InlineData(0xACu, 6u, "unread")]
+    [InlineData(0xACu, 255u, "read")]
+    [InlineData(0x94u, 4u, "unread")]
+    [InlineData(0x94u, 5u, "read")]
+    [InlineData(0xC4u, 6u, "read")]
+    public void MechField_OfAMovement_GoesByTheTypesThatRunItsStep(uint offset, uint movement, string expected)
+    {
+        Word(AssetRecorded + MechMovement, movement);
+
+        Assert.Equal(expected, MechField(offset));
+    }
+
+    [Theory]
+    [InlineData(0xB8u, 0u, "unread")]
+    [InlineData(0xB8u, 1u, "read")]
+    [InlineData(0xB8u, 3u, "read")]
+    [InlineData(0xBCu, 0u, "read")]
+    [InlineData(0xBCu, 1u, "read")]
+    [InlineData(0xBCu, 2u, "unread")]
+    public void MechField_OfADelay_GoesByTheLoopFlags(uint offset, uint loop, string expected)
+    {
+        Word(AssetRecorded + MechMovement, loop << 8);
+
+        Assert.Equal(expected, MechField(offset));
+    }
+
+    [Fact]
+    public void MechField_BeforeTheMotionAsset_IsNotAMechanisms() => Assert.Equal("not-a-mechanism", MechField(0x5C));
+
+    [Fact]
+    public void MechField_BytesNothingHolds_HasNoOriginalBytes() =>
+        Assert.Equal(Unavailable.NoOriginalBytes, Evaluate("mech.field", MotionField(0x9C), (0x9C, Float)).Reason);
 
     [Theory]
     [InlineData(0xC48EEA37u, "carried")]

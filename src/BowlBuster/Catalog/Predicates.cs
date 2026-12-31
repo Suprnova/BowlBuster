@@ -28,6 +28,7 @@ public static class Predicates
         new("ring.controlled", FlagValues.Instance),
         new("menu.role", new NamedValues(["icon-group-all", "pad-counters-all", "eval-group", "warp-visible-cond", "icon-group", "task-counter", "none"])),
         new("mech.motion", new NamedValues(["slides", "rotates", "scales"])),
+        new("mech.field", new NamedValues(["read", "unread", "not-a-mechanism"])),
         new("drive.update", new NamedValues(["idle", "reads", "faults"])),
         new("entity.casts-shadow", FlagValues.Instance),
         new("entity.update", new NamedValues(["shared", "own", "none"])),

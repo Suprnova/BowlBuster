@@ -89,6 +89,7 @@ public sealed class PredicateSet
         new ModelSpecialCase(PlatformProfile.XboxNtscU),
         new CastsShadow(PlatformProfile.XboxNtscU),
         new MechMotion(PlatformProfile.XboxNtscU),
+        new MechField(PlatformProfile.XboxNtscU),
         new DriveUpdate(PlatformProfile.XboxNtscU),
         new EntityUpdate(PlatformProfile.XboxNtscU),
         new EntityMoves(PlatformProfile.XboxNtscU),
