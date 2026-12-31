@@ -26,7 +26,7 @@
           "array",
           "items"
         ],
-        "object": null,
+        "object": "CONTROL GROUP ALL",
         "element": 1,
         "id": null,
         "name": "entry",
@@ -75,7 +75,7 @@
           "array",
           "items"
         ],
-        "object": null,
+        "object": "CONTROL GROUP ALL",
         "element": 9,
         "id": null,
         "name": "entry",
@@ -128,7 +128,7 @@
           "array",
           "items"
         ],
-        "object": null,
+        "object": "CONTROL GROUP ALL",
         "element": 10,
         "id": null,
         "name": "entry",
@@ -181,7 +181,7 @@
           "array",
           "items"
         ],
-        "object": null,
+        "object": "CONTROL GROUP ALL",
         "element": 11,
         "id": null,
         "name": "entry",

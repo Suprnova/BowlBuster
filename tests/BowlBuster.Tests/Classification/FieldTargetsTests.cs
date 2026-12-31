@@ -190,6 +190,16 @@ public class FieldTargetsTests
     }
 
     [Fact]
+    public void Of_AnEntryOfAnOwnedArray_IsItsOwners()
+    {
+        LiveObjectName group = new(Platform.Live.Types.First(static type => type.Name == "GRUP"), 0, 7, new AssetRef(7, "a group", typeof(GroupAsset)), 0, null);
+
+        RuleTarget target = Assert.IsType<RuleTarget>(Target(Named(new PointerEntryName("items", 3, null, group))));
+
+        Assert.Equal("a group", target.Owner.ObjectName);
+    }
+
+    [Fact]
     public void Of_ARecord_IsItsArraysField()
     {
         LiveField velocity = new("velocity", 0x10, 0xC, ValueKind.Vector3);

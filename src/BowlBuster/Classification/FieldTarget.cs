@@ -17,7 +17,7 @@ public abstract record FieldTarget;
 /// The object's type chain, most general first, ending with its most specific type: a subtype when the object's
 /// discriminators were read (<c>Base</c>, <c>Entity</c>, <c>PLAT</c>, <c>PLAT/Mechanism</c>).
 /// </param>
-/// <param name="ObjectName">The asset name of the object, or <see langword="null"/> when it has none or none is known.</param>
+/// <param name="ObjectName">The asset name of the object, or for a pointer array of the object that owns it; <see langword="null"/> when it has none or none is known.</param>
 /// <param name="Element">Which object, record or entry of its block it is, or <see langword="null"/> when the block holds one.</param>
 /// <param name="Id">The object's asset ID, or <see langword="null"/> when it has none or none is known.</param>
 public sealed record FieldOwner(string Region, IReadOnlyList<string> Chain, string? ObjectName, int? Element, uint? Id)
