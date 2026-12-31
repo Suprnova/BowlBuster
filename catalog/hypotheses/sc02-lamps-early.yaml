@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: sc02-lamps-early
+match:
+  region: asset
+  type: DispatcherAsset
+  fields: [Physical.LinkCount]
+  when: { scene: SC02, written: 4.1f }
+idea: >
+  The next reset drops some of the lamps before their targets are hit, so Main reaches the exit sooner.
+basis:
+  - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
+  - "exe xbox 0x13A290: which copies the type, the flags and the link count"
+  - "exe xbox 0x15E291: the event dispatch walks as many links as the live count says"
+result: open
+notes: >
+  Each lamp has a dispatcher, LAMP_DISP_21 to LAMP_DISP_24, that drops it at every reset once it is switched on, and
+  hitting the lamp's target switches it on. With 51 links, a dispatcher ahead of them fires the links of every other one:
+  FAUCET_DISP_1 and FAUCET_DISP_3 drop lamps 22 and 24, FAUCET_DISP_2 drops 21 and 23, LAMP_DISP_21 drops 23, and
+  LAMP_DISP_22 drops 24. LAMP_DISP_23 and every dispatcher after it reach no lamp. The same landing has everything saved
+  after the dispatcher read 1 bit late, which completes Main without its token once Mindy has described it.
