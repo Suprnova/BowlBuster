@@ -35,6 +35,15 @@ rules:
           - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
           - "exe xbox 0x13A290: which copies the type, the flags and the link count"
         notes: "The word also gives it Persistent, but its new type (0x33) has no saved state, so nothing shifts."
+      - id: still-unsaved
+        when: { written: 4.1f }
+        effects: [{ kind: none }]
+        report: "{object} stays on and unsaved"
+        status: derived
+        evidence:
+          - "exe xbox 0x13A290: a dispatcher's reset copies the asset's type with its flags"
+          - "exe xbox 0x69BD0: the load reads nothing for type 0x33"
+        notes: "The word gives it Persistent, but its new type (0x33) has no saved state, so nothing shifts."
 
   - id: asset.dispatcher.type
     fields: [Physical.BaseType]
