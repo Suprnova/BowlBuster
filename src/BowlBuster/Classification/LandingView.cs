@@ -35,7 +35,7 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
         ArgumentNullException.ThrowIfNull(output);
 
         ReportText text = new(profile, classification.Landing, detail);
-        output.WriteLine(Counts(classification));
+        output.WriteLine(Summary(classification));
         output.WriteLine();
         WriteLines(output, "  render", Indent, [.. Body(classification.Render, text.Report(classification.Render), Indent), .. Details(classification.Render, text)]);
 
@@ -49,16 +49,15 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
         }
     }
 
-    private static void WriteLines(TextWriter output, string head, int indent, IEnumerable<string> lines)
+    /// <summary>
+    /// Counts what a landing does, in a line.
+    /// </summary>
+    /// <param name="classification">The landing's classification.</param>
+    /// <returns>Its effects, crashes and unknowns, as <c>2 effects · 1 suspected crash</c>, or <c>no effects</c>.</returns>
+    public static string Summary(LandingClassification classification)
     {
-        foreach ((int index, string line) in lines.Index())
-            output.WriteLine((index is 0 ? head.PadRight(Indent) : new string(' ', indent)) + line);
-    }
+        ArgumentNullException.ThrowIfNull(classification);
 
-    private static uint FirstWritten(LandingField field) => field.Address + field.Writes.Min(static write => write.FieldOffset);
-
-    private static string Counts(LandingClassification classification)
-    {
         Ruling[] rulings = [classification.Render, .. classification.Fields, .. classification.Fields.SelectMany(static field => field.Affected)];
         string[] counts =
         [
@@ -71,6 +70,25 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
 
         static string[] Count(int count, string one, string several) => count is 0 ? [] : [$"{count} {(count is 1 ? one : several)}"];
     }
+
+    /// <summary>
+    /// Says where a field is: its object, and its name in it.
+    /// </summary>
+    /// <param name="field">The field.</param>
+    /// <returns>The place, as <see cref="Write"/> prints it.</returns>
+    public string Place(FieldClassification field)
+    {
+        ArgumentNullException.ThrowIfNull(field);
+        return Where(field, new PlaceText(profile));
+    }
+
+    private static void WriteLines(TextWriter output, string head, int indent, IEnumerable<string> lines)
+    {
+        foreach ((int index, string line) in lines.Index())
+            output.WriteLine((index is 0 ? head.PadRight(Indent) : new string(' ', indent)) + line);
+    }
+
+    private static uint FirstWritten(LandingField field) => field.Address + field.Writes.Min(static write => write.FieldOffset);
 
     private static IEnumerable<Effect> Kinds(Ruling ruling) => ruling.Effects.Where(static effect => effect.Kind is not Effect.NoneKind);
 

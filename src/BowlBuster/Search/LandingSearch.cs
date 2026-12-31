@@ -1,0 +1,127 @@
+using BowlBuster.Catalog;
+using BowlBuster.Chains;
+using BowlBuster.Classification;
+using BowlBuster.Loads;
+using BowlBuster.Platforms;
+using BowlBuster.Recordings;
+using BowlBuster.Simulation;
+
+namespace BowlBuster.Search;
+
+/// <summary>
+/// Finds the chains whose target landing matches a hypothesis, by simulating every recorded origin into every recorded
+/// target at every length and on every phase.
+/// </summary>
+/// <remarks>
+/// The loads between the origin and the target are simulated as unnamed fillers, so a chain found says nothing of what
+/// its fillers' own landings do.
+/// </remarks>
+/// <param name="profile">The platform's constants.</param>
+/// <param name="library">The recordings, which give the origins and the targets.</param>
+/// <param name="simulator">Makes a simulator over <paramref name="library"/>. Each thread searches with its own, since the disc's archives are read as they are needed.</param>
+/// <param name="classifier">Classifies the landings and matches them with its catalog's hypotheses.</param>
+public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary library, Func<ChainSimulator> simulator, Classifier classifier)
+{
+    /// <summary>
+    /// The loads a chain can start from: those that set the sphere.
+    /// </summary>
+    public IReadOnlyList<LoadKey> Origins => field ??= [.. library.Keys.Where(SetsSphere)];
+
+    /// <summary>
+    /// Finds the loads that hypotheses can be tested in: those with a landing, in a scene one of the hypotheses is about.
+    /// </summary>
+    /// <param name="hypotheses">The hypotheses.</param>
+    /// <returns>The loads.</returns>
+    public IReadOnlyList<LoadKey> Targets(IReadOnlyCollection<Hypothesis> hypotheses)
+    {
+        ArgumentNullException.ThrowIfNull(hypotheses);
+        return
+        [
+            .. library.Keys.Where(key => !SetsSphere(key)
+                && library.Find(key).Any(static source => source.Load.Heap.Cutoff is not null)
+                && hypotheses.Any(hypothesis => !hypothesis.When.TryGetValue(CatalogNames.Scene, out IReadOnlyList<string>? scenes) || scenes.Contains(key.Scene))),
+        ];
+    }
+
+    /// <summary>
+    /// Searches every chain up to a length.
+    /// </summary>
+    /// <param name="hypotheses">The hypotheses, from the classifier's catalog. A chain that matches any of them is found.</param>
+    /// <param name="maxLoads">The most loads from the origin to the target: the greatest <see cref="Chain.K"/>.</param>
+    /// <returns>The chains found, shortest first.</returns>
+    public IReadOnlyList<FoundChain> Find(IReadOnlyCollection<Hypothesis> hypotheses, int maxLoads)
+    {
+        ArgumentNullException.ThrowIfNull(hypotheses);
+        ArgumentOutOfRangeException.ThrowIfLessThan(maxLoads, 1);
+
+        using ThreadLocal<ChainSimulator> simulators = new(simulator);
+        return
+        [
+            .. Origins
+                .SelectMany(origin => Targets(hypotheses).SelectMany(target => Enumerable.Range(1, maxLoads).Select(k => (Origin: origin, Target: target, K: k))))
+                .AsParallel()
+                .AsOrdered()
+                .Select(chain => Find(simulators.Value!, chain.Origin, chain.Target, chain.K, hypotheses))
+                .OfType<FoundChain>()
+                .AsEnumerable()
+                .OrderBy(static found => found.Chain.K),
+        ];
+    }
+
+    private FoundChain? Find(ChainSimulator worker, LoadKey origin, LoadKey target, int k, IReadOnlyCollection<Hypothesis> wanted)
+    {
+        FillerStep[] fillers = k is 1 ? [] : [new FillerStep(null, k - 1)];
+        Chain shape = new(null, new LevelStep(origin.Scene, origin.Costumes), fillers, new LevelStep(target.Scene, target.Costumes));
+
+        FoundLanding[] landings =
+        [
+            .. worker.SimulatePhases(shape, static scene => scene)
+                .Where(static phase => phase.Result is { IsComplete: true, Loads: [.., { Landing: not null }] })
+                .Select(phase => Match(phase.TargetPhase, classifier.Classify(phase.Result.Loads[^1].Landing!, target.Scene), wanted))
+                .Where(static landing => landing.Matches.Count > 0),
+        ];
+
+        return landings is []
+            ? null
+            : new FoundChain(new Chain(null, shape.Origin, fillers, shape.Target, new PhaseSet([.. landings.Select(static landing => landing.Phase)])), landings);
+    }
+
+    private static FoundLanding Match(Phase phase, LandingClassification classification, IReadOnlyCollection<Hypothesis> wanted)
+    {
+        return new(
+            phase,
+            classification,
+            [
+                .. Wanted(classification.Render).Select(static hypothesis => new HypothesisMatch(hypothesis, null)),
+                .. classification.Fields
+                    .SelectMany(static field => field.Affected.Prepend(field))
+                    .SelectMany(field => Wanted(field).Select(hypothesis => new HypothesisMatch(hypothesis, field))),
+            ]);
+
+        IEnumerable<Hypothesis> Wanted(Ruling ruling) => ruling.Hypotheses.Where(hypothesis => wanted.Contains(hypothesis));
+    }
+
+    private bool SetsSphere(LoadKey key) => library.Find(key).Any(source => source.Load.Heap.Requests.OfType<PoolAllocRequest>().Any(request => request.Caller == profile.Sites.Sphere));
+}
+
+/// <summary>
+/// A chain a <see cref="LandingSearch"/> found.
+/// </summary>
+/// <param name="Chain">The chain, whose <see cref="Chain.TargetPhases"/> are those it was found on. Its levels are scenes.</param>
+/// <param name="Landings">The target's landing on each of those phases.</param>
+public sealed record FoundChain(Chain Chain, IReadOnlyList<FoundLanding> Landings);
+
+/// <summary>
+/// A landing that matches a hypothesis searched for.
+/// </summary>
+/// <param name="Phase">The target's phase.</param>
+/// <param name="Classification">Everything the landing does.</param>
+/// <param name="Matches">What it matches.</param>
+public sealed record FoundLanding(Phase Phase, LandingClassification Classification, IReadOnlyList<HypothesisMatch> Matches);
+
+/// <summary>
+/// What of a landing matches a hypothesis.
+/// </summary>
+/// <param name="Hypothesis">The hypothesis.</param>
+/// <param name="Field">The field, or for a lookup entry the object that loses it; <see langword="null"/> for the render path.</param>
+public readonly record struct HypothesisMatch(Hypothesis Hypothesis, FieldClassification? Field);

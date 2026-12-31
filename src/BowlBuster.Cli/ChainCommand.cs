@@ -22,7 +22,7 @@ internal static class ChainCommand
     public static Command Build(TextWriter output, TextWriter error)
     {
         Argument<string> chain = new("chain") { Description = "The chain as runners write it, in quotes: \"[load] > BB02 > B101 x3 > PT02\", or a shape such as \"BB02 > PT02 [target: 3rd or 4th]\". \"non-SB x34\" stands for fillers whose own landings don't matter." };
-        Option<DirectoryInfo?> recordings = new("--recordings") { Description = $"The folder of recordings to simulate from; else {RecordingInputs.RecordingsVariable}." };
+        Option<DirectoryInfo?> recordings = RecordingInputs.RecordingsOption();
         Option<DirectoryInfo?> disc = RecordingInputs.DiscOption("to name assets from");
         Option<DirectoryInfo> catalog = CatalogCommand.CatalogOption();
         Option<bool> full = new("--full") { Description = "Also print each field's memory, rule, explanation and evidence." };
@@ -36,7 +36,7 @@ internal static class ChainCommand
         });
         command.SetAction(parsed => CatalogCommand.WithCatalog(parsed.GetRequiredValue(catalog), error, rules => Run(
             parsed.GetRequiredValue(chain),
-            parsed.GetValue(recordings) ?? RecordingInputs.Named(RecordingInputs.RecordingsVariable),
+            parsed.GetValue(recordings),
             RecordingInputs.Disc(parsed.GetValue(disc)),
             rules,
             parsed.GetValue(json) ? null : parsed.GetValue(full) ? Detail.Full : parsed.GetValue(hex) ? Detail.Hex : Detail.Brief,
@@ -45,7 +45,7 @@ internal static class ChainCommand
         return command;
     }
 
-    private static int Run(string text, DirectoryInfo? recordings, DirectoryInfo? disc, RuleCatalog rules, Detail? detail, TextWriter output, TextWriter error)
+    private static int Run(string text, DirectoryInfo? named, DirectoryInfo? disc, RuleCatalog rules, Detail? detail, TextWriter output, TextWriter error)
     {
         PlatformProfile profile = PlatformProfile.XboxNtscU;
         Chain chain;
@@ -59,28 +59,18 @@ internal static class ChainCommand
             return CommandLineApp.Usage;
         }
 
-        if (recordings is null)
+        return RecordingInputs.WithFolder(named, disc, rules.Vocabulary, error, (folder, recordings) =>
         {
-            error.WriteLine($"Name the folder of recordings with --recordings or {RecordingInputs.RecordingsVariable}.");
-            return CommandLineApp.Usage;
-        }
+            ChainSimulator simulator = new(profile, folder.Library, folder, disc is null ? null : new DiscLayers(disc.FullName, profile));
+            IReadOnlyList<PhaseResult> phases = Simulate(simulator, chain, rules.Vocabulary);
+            Classifier classifier = new(rules, profile);
 
-        if (new[] { recordings, disc }.FirstOrDefault(static directory => directory is { Exists: false }) is { } missing)
-        {
-            error.WriteLine($"{missing.FullName} isn't a directory.");
-            return CommandLineApp.Unreadable;
-        }
+            if (detail is { } wanted) new ChainView(profile, rules, classifier, wanted, output).Write(chain, phases, folder, recordings, disc);
+            else output.WriteLine(JsonSerializer.Serialize(ChainOutput.Of(chain, phases, folder, rules, classifier), LandingResult.JsonOptions));
 
-        RecordingFolder folder = RecordingFolder.Read(recordings.FullName, profile, rules.Vocabulary);
-        ChainSimulator simulator = new(profile, folder.Library, folder, disc is null ? null : new DiscLayers(disc.FullName, profile));
-        IReadOnlyList<PhaseResult> phases = Simulate(simulator, chain, rules.Vocabulary);
-        Classifier classifier = new(rules, profile);
-
-        if (detail is { } wanted) new ChainView(profile, rules, classifier, wanted, output).Write(chain, phases, folder, recordings, disc);
-        else output.WriteLine(JsonSerializer.Serialize(ChainOutput.Of(chain, phases, folder, rules, classifier), LandingResult.JsonOptions));
-
-        foreach (string problem in phases.SelectMany(static phase => Problems(phase)).Distinct()) error.WriteLine(problem);
-        return phases.All(static phase => phase.Result.IsComplete) ? CommandLineApp.Success : CommandLineApp.Rejected;
+            foreach (string problem in phases.SelectMany(static phase => Problems(phase)).Distinct()) error.WriteLine(problem);
+            return phases.All(static phase => phase.Result.IsComplete) ? CommandLineApp.Success : CommandLineApp.Rejected;
+        });
     }
 
     private static IReadOnlyList<PhaseResult> Simulate(ChainSimulator simulator, Chain chain, Vocabulary vocabulary) => chain.Timing is { } timing

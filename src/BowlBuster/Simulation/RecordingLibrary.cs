@@ -24,6 +24,13 @@ public sealed class RecordingLibrary(IEnumerable<ValidatedRecording> recordings)
         .ToDictionary(static group => group.Key, static group => group.ToArray());
 
     /// <summary>
+    /// Every recorded key, by scene and then costumes.
+    /// </summary>
+    public IReadOnlyList<LoadKey> Keys => field ??= [.. sources.Keys
+        .OrderBy(static key => key.Scene, StringComparer.Ordinal)
+        .ThenBy(static key => key.Costumes.ToString(), StringComparer.Ordinal)];
+
+    /// <summary>
     /// Finds the recorded loads of a key.
     /// </summary>
     /// <param name="key">The key.</param>

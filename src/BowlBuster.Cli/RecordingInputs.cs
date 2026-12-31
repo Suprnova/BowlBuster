@@ -2,12 +2,13 @@ using BowlBuster.Catalog;
 using BowlBuster.Platforms;
 using BowlBuster.Recordings;
 using BowlBuster.Replay;
+using BowlBuster.Simulation;
 using System.CommandLine;
 
 namespace BowlBuster.Cli;
 
 /// <summary>
-/// What the <c>recordings</c> commands share: the extracted disc, and reading and validating a recording.
+/// What the commands that read recordings share: the extracted disc, a folder of recordings, and reading and validating one.
 /// </summary>
 internal static class RecordingInputs
 {
@@ -23,6 +24,38 @@ internal static class RecordingInputs
     /// <param name="purpose">What the command reads the disc for, completing "The extracted disc, ...".</param>
     public static Option<DirectoryInfo?> DiscOption(string purpose) =>
         new("--disc") { Description = $"The extracted disc, {purpose}; else {DiscVariable}." };
+
+    /// <summary>
+    /// The <c>--recordings</c> option.
+    /// </summary>
+    public static Option<DirectoryInfo?> RecordingsOption() =>
+        new("--recordings") { Description = $"The folder of recordings to simulate from; else {RecordingsVariable}." };
+
+    /// <summary>
+    /// Reads every recording under a folder and uses them.
+    /// </summary>
+    /// <param name="named">The folder <c>--recordings</c> named, else the one <see cref="RecordingsVariable"/> names.</param>
+    /// <param name="disc">The disc the command will read, checked to be a directory.</param>
+    /// <param name="vocabulary">The names to read the recordings with.</param>
+    /// <param name="error">Where problems go.</param>
+    /// <param name="use">Uses the recordings and their folder, and gives the exit code.</param>
+    /// <returns>The exit code.</returns>
+    public static int WithFolder(DirectoryInfo? named, DirectoryInfo? disc, Vocabulary vocabulary, TextWriter error, Func<RecordingFolder, DirectoryInfo, int> use)
+    {
+        if ((named ?? Named(RecordingsVariable)) is not { } recordings)
+        {
+            error.WriteLine($"Name the folder of recordings with --recordings or {RecordingsVariable}.");
+            return CommandLineApp.Usage;
+        }
+
+        if (new[] { recordings, disc }.FirstOrDefault(static directory => directory is { Exists: false }) is { } missing)
+        {
+            error.WriteLine($"{missing.FullName} isn't a directory.");
+            return CommandLineApp.Unreadable;
+        }
+
+        return use(RecordingFolder.Read(recordings.FullName, PlatformProfile.XboxNtscU, vocabulary), recordings);
+    }
 
     /// <summary>
     /// The disc <c>--disc</c> named, else the one <see cref="DiscVariable"/> names, else none.

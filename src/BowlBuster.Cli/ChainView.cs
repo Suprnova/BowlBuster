@@ -18,9 +18,7 @@ internal sealed class ChainView(PlatformProfile profile, RuleCatalog rules, Clas
     public void Write(Chain chain, IReadOnlyList<PhaseResult> phases, RecordingFolder folder, DirectoryInfo recordings, DirectoryInfo? disc)
     {
         output.WriteLine(chain);
-        output.WriteLine($"catalog     {rules.Hash}");
-        output.WriteLine($"recordings  {folder.RecordingIds.Count} from {recordings.FullName}{LeftOut(folder.LeftOut)}");
-        output.WriteLine($"disc        {disc?.FullName ?? "none, so assets print by their IDs"}");
+        RunInputs.Write(rules, folder, recordings, disc, output);
 
         foreach (PhaseResult phase in phases.Where(static phase => phase.Result.Loads.Count > 0))
         {
@@ -78,19 +76,4 @@ internal sealed class ChainView(PlatformProfile profile, RuleCatalog rules, Clas
             },
         ];
     }
-
-    private static string LeftOut(IReadOnlyList<LeftOutRecording> recordings) => recordings is [] ? "" : $"; left out {string.Join(", ", recordings
-        .GroupBy(static recording => recording.Reason)
-        .OrderBy(static group => group.Key)
-        .Select(static group => $"{group.Count()} {Describe(group.Key)}"))}";
-
-    private static string Describe(LeftOutReason reason) => reason switch
-    {
-        LeftOutReason.Unreadable => "unreadable or incomplete",
-        LeftOutReason.NoHeapLog => "with no heap log",
-        LeftOutReason.OtherDisc => "from another disc",
-        LeftOutReason.Rejected => "rejected by replay",
-        LeftOutReason.Duplicate => "with an ID already used",
-        _ => throw new ArgumentOutOfRangeException(nameof(reason)),
-    };
 }
