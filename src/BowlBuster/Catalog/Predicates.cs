@@ -52,6 +52,6 @@ public static class Predicates
         new("trigger.is-box", FlagValues.Instance),
         new("trigger.is-scanned", FlagValues.Instance),
         new("sound.is-attached", FlagValues.Instance),
-        new("model.special-case", new NamedValues(["carried", "boxed", "gathered", "none"])),
+        new("model.special-case", new NamedValues(["carried", "thrown", "boxed", "gathered", "none"])),
     ];
 }

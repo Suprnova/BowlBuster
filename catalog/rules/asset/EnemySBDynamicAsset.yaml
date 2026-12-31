@@ -1,0 +1,130 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Enemies, supply crates and the characters built like them. An enemy's asset is a dynamic asset with a whole entity asset
+# inside it, 0x10 bytes in. The live enemy points at that inner asset, header included, so the outer header does nothing
+# once the enemy is built. Every reset runs the entity reset on each enemy.
+
+region: asset
+type: EnemySBDynamicAsset
+rules:
+  - id: asset.enemy.outer-header
+    fields: [Physical.BaseType, Physical.LinkCount, Physical.BaseFlags, Physical.Kind, Physical.Version, Physical.Handle]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "nothing reads this once the level is built: {object} goes by the second header inside its asset"
+        status: derived
+        evidence:
+          - "exe xbox 0x17C6A4: building an enemy points it at the entity asset inside its own, and copies the header there"
+          - "exe xbox 0x16B384: the reset copies the flags from that header too"
+          - "exe xbox 0xBFE25: the dynamic assets' own headers are read as the scene's objects are made (0x74100)"
+
+  - id: asset.enemy.flags
+    fields: [Physical.EntityBaseFlags]
+    outcomes:
+      - id: enabled
+        when: { flag.enabled: gained }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched on at the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x703A5: a reset resets every enemy, and each class's reset starts with the entity reset"
+          - "exe xbox 0x13A310: which copies the asset's flags to the object"
+      - id: disabled
+        when: { flag.enabled: lost }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched off at the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x703A5: a reset resets every enemy, and each class's reset starts with the entity reset"
+          - "exe xbox 0x13A310: which copies the asset's flags to the object"
+      - id: other-flags
+        unknown: untraced-reader
+        report: "{object}'s flags become {value} at the next reset: what the ones that change do isn't traced"
+        notes: "Persistent does nothing here: an enemy has no saved state to load (0x69BDE)."
+
+  - id: asset.enemy.built
+    fields:
+      - Physical.EntityBaseType
+      - Physical.EntityLinkCount
+      - Physical.Subtype
+      - Physical.PFlags
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} took this when the level was built, and a reset doesn't read it again"
+        status: derived
+        evidence:
+          - "exe xbox 0x13A290: building the enemy copies its type and link count to the object"
+          - "exe xbox 0x17C6DB: and its subtype and physics flags"
+          - "exe xbox 0x16B370: the entity reset reads none of them"
+        notes: "Each reset sets the live physics flags from the enemy's class (0xBFA95), not from its asset."
+
+  - id: asset.enemy.entity-flags
+    fields: [EntityFlags, Physical.CollisionFlags]
+    outcomes:
+      - id: copied-at-reset
+        effects: [{ kind: entity-flags, at: reset }]
+        report: "{object}'s {field} becomes {value} at the next reset (was {original})"
+        status: derived
+        evidence:
+          - "exe xbox 0x703A5: a reset resets every enemy, and each class's reset starts with the entity reset"
+          - "exe xbox 0x16B390: which copies the entity asset's +0x8 to live +0x1A and its +0xB to +0x1E"
+
+  - id: asset.enemy.transform
+    fields: [Position, Angle, Scale]
+    outcomes:
+      - id: applied-at-reset
+        effects: [{ kind: transform, at: reset }]
+        report: "{object}'s {field} becomes {value} at the next reset (was {original})"
+        status: derived
+        evidence:
+          - "exe xbox 0x703A5: a reset resets every enemy, and each class's reset starts with the entity reset"
+          - "exe xbox 0x16B3B1: which builds the entity's matrix from the asset's angle, scale and position"
+        notes: "A spawner that brings an enemy back runs the same reset, then puts the enemy where the spawner wants it (0xF865B)."
+
+  - id: asset.enemy.color
+    fields: [ColorMultiplier]
+    outcomes:
+      - id: applied-at-reset
+        effects: [{ kind: drawn-differently, at: reset }]
+        report: "{object} is drawn in a different colour from the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x703A5: a reset resets every enemy, and each class's reset starts with the entity reset"
+          - "exe xbox 0x16B530: which copies the asset's red, green and blue to each of the entity's models"
+        notes: "Alpha isn't copied: the reset takes it from the model's material (0x16B551)."
+
+  - id: asset.enemy.model
+    fields: [Physical.ModelId]
+    outcomes:
+      - id: lands-differently
+        when: { model.special-case: thrown }
+        unknown: untraced-reader
+        report: "when thrown, {object} no longer lands the way its kind of crate does: what it does instead isn't traced"
+        notes: >
+          Throwing an object looks its asset's model up in a table for what to do when it hits something (0x74F8B). A model
+          the table lacks gets the default (0x74FAA). That sends no Destroy event to an enemy (0x6C6E9), which the wooden
+          and the exploding crate's own does (0x6C74A), and the steel crate's own does other things (0x6C760).
+      - id: unread
+        effects: [{ kind: none }]
+        report: "{object} found its model when the level was built, and the game looks at this again only for a few other models"
+        status: derived
+        evidence:
+          - "exe xbox 0xE6F2F: building the enemy looks its model up"
+          - "exe xbox 0xD49DD: Mindy's setup keeps the ID, and runs once, as the level is set up (0x74535)"
+          - "exe xbox 0x74FAA: throwing it does the same for any model without a function of its own"
+          - "exe xbox 0x1594E1: a reset only compares the ID with 15 models that no archive on the disc has"
+
+  - id: asset.enemy.unread
+    fields: [Physical.SurfaceId, Physical.SeeThroughSpeed, Physical.AnimListId]
+    outcomes:
+      - id: unread
+        effects: [{ kind: none }]
+        report: "the game never reads this from an enemy once the level is built"
+        status: derived
+        evidence:
+          - "exe xbox 0x16B370: the entity reset doesn't read it"
+          - "exe xbox 0xF51F0: nor does the reset that every enemy shares, nor the class's own"
