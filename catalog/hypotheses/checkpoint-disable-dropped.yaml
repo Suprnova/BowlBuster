@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: checkpoint-disable-dropped
+match:
+  region: asset
+  type: ScriptAsset
+  object: MINDY_3_START_SCRIPT
+  fields: ["Events[].WidgetId", "Events[].ParamEvent"]
+  when: { scene: [TR01, SC02] }
+idea: >
+  If the step written is the one that turns the checkpoints off, Ring leaves them on, so Macho Time starts from the last
+  checkpoint Ring passed.
+basis:
+  - "exe xbox 0x5D356: a running script looks up the object of each step by the asset's ID"
+  - "exe xbox 0x5D391: a running script sends the event the asset gives for the step"
+result: open
+notes: >
+  The step is Events[1] in TR01 and Events[2] in SC02. In DE02 a dispatcher turns the checkpoints off too, so losing the
+  script's step changes nothing. The write has to be in place before Ring starts, so the landing load is the one Time is
+  played in.

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: checkpoint-item-dropped
+match:
+  region: pointer-array
+  type: items
+  object: CHECKPOINT_TRIG_GRP
+  fields: [entry]
+  when: { scene: [TR01, SC02, DE02], written: zero }
+idea: >
+  The Ring challenge turns off every checkpoint but one, so Macho Time starts from that one once Ring has passed it.
+basis:
+  - "exe xbox 0x16EC08: the group goes through its cached items and passes each event to those that aren't null"
+result: open
+notes: >
+  The write has to be in place before Ring starts, so the landing load is the one Time is played in.
