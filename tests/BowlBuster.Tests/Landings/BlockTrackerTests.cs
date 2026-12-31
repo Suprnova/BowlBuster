@@ -371,4 +371,21 @@ public class BlockTrackerTests
 
         Assert.Null(tracker.Locate(0x6E8000, origin).Block);
     }
+
+    [Fact]
+    public void Copy_FollowingAnotherLoad_LeavesTheOriginalAsItWas()
+    {
+        Run(Alloc(EntitySize, 0), Alloc(0x100, 0));
+        PlacedBlock[] live = [.. tracker.Live];
+        uint heapTop = tracker.HeapTop;
+
+        BlockTracker copy = tracker.Copy();
+        copy.BeginLoad();
+        copy.Apply(replayer, 0, Alloc(0x200, 0));
+
+        Assert.Equal(live, tracker.Live);
+        Assert.Equal(heapTop, tracker.HeapTop);
+        Assert.Equal(live, copy.Live.Take(live.Length));
+        Assert.Equal(1, copy.Live[^1].Position);
+    }
 }

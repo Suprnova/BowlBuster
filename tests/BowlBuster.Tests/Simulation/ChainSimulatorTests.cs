@@ -21,6 +21,11 @@ public class ChainSimulatorTests
     private static readonly LoadKey TargetKey = new("TARG", Costumes.None);
     private static readonly LoadKey SecondOriginKey = new("ORI2", Costumes.None);
 
+    private static readonly LoadKey PlayKey = new("FILL", Costumes.None);
+
+    private static readonly LoadKey[] Origins = [OriginKey, SecondOriginKey];
+    private static readonly LoadKey[] Targets = [TargetKey, PlayKey];
+
     private static readonly Scene SecondOrigin = ScriptedScenes.Origin with { Name = "ORI2" };
 
     private readonly ChainSimulator simulator;
@@ -329,4 +334,40 @@ public class ChainSimulatorTests
     [Fact]
     public void SimulatePhases_FullChain_Throws() =>
         Assert.Throws<ArgumentException>(() => simulator.SimulatePhases(Chain.Parse("[load] > ORIG > TARG"), Same));
+
+    [Theory]
+    [InlineData(0x3000000u, 7, null, null)]
+    [InlineData(0x160000u, 7, 0, 5)]
+    [InlineData(0x18C000u, 700, 575, 0)]
+    [InlineData(0x1A0000u, 7, 8, 3)]
+    public void Simulate_ASimulatorAlreadyUsed_GivesWhatAFreshOneDoes(uint heapSize, int fillers, int? exhaustedAt, int? exhaustedOp)
+    {
+        PlatformProfile platform = Platform with { Heap0 = Platform.Heap0 with { Size = heapSize } };
+        ValidatedRecording[] recordings = [.. Standard(), Recorded(ScriptedScenes.Filler, TargetRecordedAt, ScriptedScenes.TargetStart), Recorded(ScriptedScenes.Origin, 4, ScriptedScenes.StartAfterLeaks(2), run: "later")];
+        ChainSimulator used = Simulator(recordings, platform);
+        ChainPlan[] plans =
+        [
+            .. from round in Enumerable.Range(0, 2)
+               from origin in Origins
+               from target in Targets
+               from firstLoad in Enumerable.Range(OriginRecordedAt, 4)
+               from count in new[] { 0, 1, fillers }
+               select Plan(firstLoad, [origin, .. Enumerable.Repeat<LoadKey?>(null, count), target]),
+        ];
+
+        HeapExhaustion? exhausted = used.Simulate(Plan(OriginRecordedAt, [OriginKey, .. Enumerable.Repeat<LoadKey?>(null, fillers), PlayKey])).Exhausted;
+
+        Assert.Equal(exhaustedAt is { } position ? new HeapExhaustion(position, exhaustedOp!.Value) : null, exhausted);
+        Assert.All(plans, plan => AssertSame(Simulator(recordings, platform).Simulate(plan), used.Simulate(plan)));
+    }
+
+    private static void AssertSame(ChainResult expected, ChainResult actual)
+    {
+        Assert.Equal(expected.Exhausted, actual.Exhausted);
+        Assert.Equal(expected.Loads.Select(WithoutLanding), actual.Loads.Select(WithoutLanding));
+        Assert.Equal(expected.Loads.Select(static load => load.Landing?.Heap), actual.Loads.Select(static load => load.Landing?.Heap));
+        Assert.Equal(expected.Loads.SelectMany(static load => load.Landing?.Words ?? []), actual.Loads.SelectMany(static load => load.Landing?.Words ?? []));
+
+        static SimulatedLoad WithoutLanding(SimulatedLoad load) => load with { Landing = null };
+    }
 }

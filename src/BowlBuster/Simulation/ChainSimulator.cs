@@ -16,6 +16,10 @@ namespace BowlBuster.Simulation;
 /// behind. Whether a load sets the sphere comes from its recording alone: the requests either hold the allocation or
 /// they don't. A chain's named origin isn't checked against this, so a filler that sets the sphere simply takes over.
 /// An unnamed filler is simulated as its leak alone, which places every later load where any filler would.
+/// <para>
+/// The state after the last origin simulated is kept for each load it started on, so simulating many chains from one
+/// origin before moving to the next replays each origin once per load. A simulator isn't thread-safe.
+/// </para>
 /// </remarks>
 /// <param name="profile">The platform's constants.</param>
 /// <param name="library">The recordings to draw on.</param>
@@ -27,9 +31,15 @@ public sealed class ChainSimulator(
     ICaptureSource? captures = null,
     ILayerSource? layers = null)
 {
+    private static readonly LoadContext UnnamedContext = new(null, []);
+
     private readonly OriginalBytesReader originals = new(profile, layers);
     private readonly RegionNamer namer = new(profile, layers);
     private readonly AllocRequest leakedEntity = new(profile.PlayerEntitySize, 0, 0, profile.Sites.PlayerEntity);
+    private readonly Dictionary<LoadSource, LoadContext> contextOf = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<LoadNumber, ReplayState> afterOrigin = [];
+
+    private LoadKey? originKey;
 
     /// <summary>
     /// Simulates a chain.
@@ -54,7 +64,7 @@ public sealed class ChainSimulator(
 
         return missing.Length > 0
             ? new ChainResult([], missing, null)
-            : Replay(plan, sources[0]!, sources);
+            : Replay(plan, sources);
     }
 
     /// <summary>
@@ -94,65 +104,102 @@ public sealed class ChainSimulator(
             ?? (position > 0 && candidates.Count > 0 ? candidates[0] : null);
     }
 
-    private ChainResult Replay(ChainPlan plan, LoadSource first, LoadSource?[] sources)
+    private ChainResult Replay(ChainPlan plan, LoadSource?[] sources)
+    {
+        LoadContext[] contexts = [.. sources.Select(ContextOf)];
+
+        if (originKey != plan.Loads[0])
+        {
+            afterOrigin.Clear();
+            originKey = plan.Loads[0];
+        }
+
+        if (!afterOrigin.TryGetValue(plan.FirstLoad, out ReplayState? origin))
+        {
+            origin = Start(sources[0]!, plan.FirstLoad);
+            if (Replay(origin, sources[0], plan.FirstLoad, contexts) is { } exhausted) return new ChainResult([], [], exhausted);
+
+            origin.Tracker.BeginLoad();
+            afterOrigin[plan.FirstLoad] = origin;
+        }
+
+        ReplayState state = origin.Copy();
+
+        for (int position = 1; position < sources.Length; position++)
+        {
+            if (position > 1) state.Tracker.BeginLoad();
+            if (Replay(state, sources[position], LoadAt(plan, position), contexts) is { } exhausted) return new ChainResult(state.Loads, [], exhausted);
+        }
+
+        return new ChainResult(state.Loads, [], null);
+    }
+
+    private ReplayState Start(LoadSource first, LoadNumber firstLoad)
     {
         GameHeap heap = first.Load.Heap.Start.ToHeap(profile.Heap0);
-        for (int leak = first.Number.Value; leak < plan.FirstLoad.Value; leak++)
+        for (int leak = first.Number.Value; leak < firstLoad.Value; leak++)
         {
             heap.Allocate(profile.PlayerEntitySize, 0);
         }
 
-        LoadContext[] contexts = [.. sources.Select(source => source is null ? new LoadContext(null, []) : LoadContext.Of(source.Load.Heap, CaptureOf(source)))];
         BlockTracker tracker = new(profile.Heap0);
-        List<SimulatedLoad> loads = [];
-        SphereAssignment? sphere = null;
+        tracker.BeginLoad();
+        return new ReplayState(heap, tracker, []);
+    }
 
-        for (int position = 0; position < sources.Length; position++)
+    private HeapExhaustion? Replay(ReplayState state, LoadSource? source, LoadNumber number, LoadContext[] contexts)
+    {
+        (GameHeap heap, BlockTracker tracker, List<SimulatedLoad> loads) = state;
+        int position = loads.Count;
+        HeapReplayer replayer = new(profile, heap);
+
+        if (source is null)
         {
-            if (sources[position] is not { } source)
-            {
-                tracker.BeginLoad();
-                if (tracker.Apply(new HeapReplayer(profile, heap), 0, leakedEntity) is 0) return new ChainResult(loads, [], new HeapExhaustion(position, 0));
+            if (tracker.Apply(replayer, 0, leakedEntity) is 0) return new HeapExhaustion(position, 0);
 
-                loads.Add(new SimulatedLoad(position, LoadAt(plan, position), null, LoadStatus.Unnamed, sphere, null));
-                continue;
-            }
-
-            HeapLog log = source.Load.Heap;
-            int depth = heap.Depth;
-
-            if (depth != log.Start.Depth)
-                throw new InvalidOperationException($"A load that starts at depth {log.Start.Depth} can't follow one that ended at depth {depth}.");
-
-            bool setsSphere = log.Requests.Any(IsSphere);
-            HeapReplayer replayer = new(profile, heap);
-            Landing? landing = null;
-            tracker.BeginLoad();
-
-            for (int op = 0; op <= log.Requests.Count; op++)
-            {
-                if (op == log.Cutoff?.RequestCount && !setsSphere && sphere is { } stale)
-                    landing = Resolve(stale, tracker, heap, contexts);
-
-                if (op == log.Requests.Count) break;
-
-                uint? result = tracker.Apply(replayer, op, log.Requests[op]);
-
-                if (result is 0) return new ChainResult(loads, [], new HeapExhaustion(position, op));
-                if (result is { } instance && IsSphere(log.Requests[op])) sphere = new SphereAssignment(position, instance);
-            }
-
-            tracker.PopTo(heap, depth);
-
-            LoadStatus status = setsSphere ? LoadStatus.SetsSphere
-                : sphere is null ? LoadStatus.BeforeSphere
-                : log.Cutoff is null ? LoadStatus.NoCutoff
-                : LoadStatus.Landed;
-
-            loads.Add(new SimulatedLoad(position, LoadAt(plan, position), source, status, sphere, landing));
+            loads.Add(new SimulatedLoad(position, number, null, LoadStatus.Unnamed, state.Sphere, null));
+            return null;
         }
 
-        return new ChainResult(loads, [], null);
+        HeapLog log = source.Load.Heap;
+        int depth = heap.Depth;
+
+        if (depth != log.Start.Depth)
+            throw new InvalidOperationException($"A load that starts at depth {log.Start.Depth} can't follow one that ended at depth {depth}.");
+
+        bool setsSphere = log.Requests.Any(IsSphere);
+        Landing? landing = null;
+
+        for (int op = 0; op <= log.Requests.Count; op++)
+        {
+            if (op == log.Cutoff?.RequestCount && !setsSphere && state.Sphere is { } stale)
+                landing = Resolve(stale, tracker, heap, contexts);
+
+            if (op == log.Requests.Count) break;
+
+            uint? result = tracker.Apply(replayer, op, log.Requests[op]);
+
+            if (result is 0) return new HeapExhaustion(position, op);
+            if (result is { } instance && IsSphere(log.Requests[op])) state.Sphere = new SphereAssignment(position, instance);
+        }
+
+        tracker.PopTo(heap, depth);
+
+        LoadStatus status = setsSphere ? LoadStatus.SetsSphere
+            : state.Sphere is null ? LoadStatus.BeforeSphere
+            : log.Cutoff is null ? LoadStatus.NoCutoff
+            : LoadStatus.Landed;
+
+        loads.Add(new SimulatedLoad(position, number, source, status, state.Sphere, landing));
+        return null;
+    }
+
+    private LoadContext ContextOf(LoadSource? source)
+    {
+        if (source is null) return UnnamedContext;
+        if (contextOf.TryGetValue(source, out LoadContext? known)) return known;
+
+        return contextOf[source] = LoadContext.Of(source.Load.Heap, CaptureOf(source));
     }
 
     private ILoadCapture? CaptureOf(LoadSource source) =>
@@ -185,4 +232,11 @@ public sealed class ChainSimulator(
     }
 
     private bool IsSphere(HeapRequest request) => request is PoolAllocRequest instance && instance.Caller == profile.Sites.Sphere;
+
+    private sealed record ReplayState(GameHeap Heap, BlockTracker Tracker, List<SimulatedLoad> Loads)
+    {
+        public SphereAssignment? Sphere { get; set; }
+
+        public ReplayState Copy() => new(Heap.Copy(), Tracker.Copy(), [.. Loads]) { Sphere = Sphere };
+    }
 }

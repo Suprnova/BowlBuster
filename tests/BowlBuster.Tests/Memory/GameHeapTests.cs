@@ -430,4 +430,20 @@ public class GameHeapTests
         uint third = heap.Allocate(40, 0);
         return [grown, first, second, third];
     }
+
+    [Fact]
+    public void Copy_ReplayedOn_LeavesTheOriginalAsItWas()
+    {
+        GameHeap heap = CreateHeap(LeakCursor);
+        heap.Allocate(PlayerEntitySize, 0);
+        HeapState state = heap.Current;
+        HeapBlock? lastBlock = heap.LastBlock;
+
+        GameHeap copy = heap.Copy();
+        copy.Push();
+        copy.Allocate(0x20, 0);
+
+        Assert.Equal((0, state, lastBlock), (heap.Depth, heap.Current, heap.LastBlock));
+        Assert.Equal((1, state), (copy.Depth, copy.States[0]));
+    }
 }

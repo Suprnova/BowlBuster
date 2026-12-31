@@ -18,7 +18,7 @@ namespace BowlBuster.Search;
 /// </remarks>
 /// <param name="profile">The platform's constants.</param>
 /// <param name="library">The recordings, which give the origins and the targets.</param>
-/// <param name="simulator">Makes a simulator over <paramref name="library"/>. Each thread searches with its own, since the disc's archives are read as they are needed.</param>
+/// <param name="simulator">Makes a simulator over <paramref name="library"/>. Each thread searches with its own, since a simulator isn't thread-safe.</param>
 /// <param name="classifier">Classifies the landings and matches them with its catalog's hypotheses.</param>
 public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary library, Func<ChainSimulator> simulator, Classifier classifier)
 {
@@ -54,11 +54,12 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
         ArgumentNullException.ThrowIfNull(hypotheses);
         ArgumentOutOfRangeException.ThrowIfLessThan(maxLoads, 1);
 
+        IReadOnlyList<LoadKey> targets = Targets(hypotheses);
         using ThreadLocal<ChainSimulator> simulators = new(simulator);
         return
         [
             .. Origins
-                .SelectMany(origin => Targets(hypotheses).SelectMany(target => Enumerable.Range(1, maxLoads).Select(k => (Origin: origin, Target: target, K: k))))
+                .SelectMany(origin => targets.SelectMany(target => Enumerable.Range(1, maxLoads).Select(k => (Origin: origin, Target: target, K: k))))
                 .AsParallel()
                 .AsOrdered()
                 .Select(chain => Find(simulators.Value!, chain.Origin, chain.Target, chain.K, hypotheses))

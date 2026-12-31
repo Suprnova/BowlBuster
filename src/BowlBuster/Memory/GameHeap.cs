@@ -63,6 +63,12 @@ public sealed class GameHeap
     public HeapBlock? LastBlock { get; private set; }
 
     /// <summary>
+    /// Copies the heap, so that each copy can be replayed on without the other.
+    /// </summary>
+    /// <returns>A heap in the same state.</returns>
+    public GameHeap Copy() => new(profile, states, LastBlock);
+
+    /// <summary>
     /// Allocates a block in the current state.
     /// </summary>
     /// <param name="size">The size in bytes.</param>

@@ -48,6 +48,19 @@ public sealed class BlockTracker(HeapProfile profile)
     }
 
     /// <summary>
+    /// Copies the tracker, so that each copy can follow a replay without the other.
+    /// </summary>
+    /// <returns>A tracker with the same blocks.</returns>
+    public BlockTracker Copy()
+    {
+        BlockTracker copy = new(profile) { position = position, lastBlock = lastBlock, HeapTop = HeapTop };
+        copy.live.AddRange(live);
+        copy.popped.AddRange(popped);
+        copy.earlierLoads.AddRange(earlierLoads);
+        return copy;
+    }
+
+    /// <summary>
     /// Applies a request and follows what it does to the blocks. A zero-size or failed allocation places no block.
     /// </summary>
     /// <param name="replayer">The load's replayer.</param>
