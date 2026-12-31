@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: CC0-1.0
 # yaml-language-server: $schema=../../schema/rules.schema.json
 
-# Counters. A counter takes its count from its asset when the scene is built and at every reset.
+# Counters. A reset builds a counter again from its asset: its count, and the whole header, type and link count included,
+# where most objects only take their asset's flags.
 
 region: asset
 type: CounterAsset
@@ -10,16 +11,77 @@ rules:
   - id: asset.counter.initial
     fields: [InitialValue]
     outcomes:
-      - id: saved
-        when: { asset.is-saved: true }
-        effects: [{ kind: none }]
-        report: "a reset gives {object} its saved count back, so its starting count is never used"
-        status: derived
-        evidence:
-          - "exe xbox 0x146BBB: the counter's reset copies the asset's count, which nothing else reads"
-          - "exe xbox 0x146B10: the scene's load then reads the saved count over it"
       - id: changed
         effects: [{ kind: counter-start, at: reset }]
         report: "{object} starts from {value} after the next reset (was {original})"
         status: derived
-        evidence: ["exe xbox 0x146BBB: the counter's reset copies the asset's count, which nothing else reads"]
+        evidence:
+          - "exe xbox 0x146AA9: the scene reset copies the asset's count to the counter"
+          - "exe xbox 0x146A7F: and the asset's type, which a landing on the count changes too"
+          - "exe xbox 0x69BD0: the load picks what to read by the live type, and reads nothing for type 0x33"
+        notes: >
+          The three 4.1f words fall on +0x4, +0x8 and +0xC of the asset together. The first makes the type 0x33, so a
+          counter that is saved doesn't get its saved count back.
+
+  - id: asset.counter.flags
+    fields: [Physical.BaseFlags]
+    shows: [persistence.width, stream.downstream]
+    otherwise: inherit
+    outcomes:
+      - id: out-of-save
+        when: { written: 4.1f, flag.persistent: same }
+        effects: [{ kind: enabled-changed, at: reset }, { kind: stream-shift, at: reset }]
+        report: "at the next reset, {object} is switched on whatever its saved state says, and everything saved after it reads the wrong values, {persistence.width} bits late"
+        explanation: >
+          The same word changes the counter's type, which the reset copies too. The reset saves the counter before that,
+          but reading the save back skips an object of the new type, so the next object takes the values saved for it.
+        status: derived
+        evidence:
+          - "exe xbox 0x702CE: the scene reset builds a counter again from its asset"
+          - "exe xbox 0x146A7F: copying the type, the flags and the link count"
+          - "exe xbox 0x69BD0: the load picks what to read by the live type, and reads nothing for type 0x33"
+      - id: enabled
+        when: { written: 4.1f, flag.enabled: gained }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched on at the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x702CE: the scene reset builds a counter again from its asset"
+          - "exe xbox 0x146A7F: copying the type, the flags and the link count"
+        notes: "The word also gives it Persistent, but its new type (0x33) has no saved state, so nothing shifts."
+      - id: still-unsaved
+        when: { written: 4.1f }
+        effects: [{ kind: none }]
+        report: "{object} stays on and unsaved"
+        status: derived
+        evidence:
+          - "exe xbox 0x146A7F: the scene reset copies the asset's type with its flags"
+          - "exe xbox 0x69BD0: the load reads nothing for type 0x33"
+        notes: "The word gives it Persistent, but its new type (0x33) has no saved state, so nothing shifts."
+
+  - id: asset.counter.type
+    fields: [Physical.BaseType]
+    outcomes:
+      - id: copied
+        unknown: untraced-reader
+        report: "{object} is taken for a {value} from the next reset: past its saved state, what the game does with it then isn't traced"
+
+  - id: asset.counter.link-count
+    fields: [Physical.LinkCount]
+    outcomes:
+      - id: cleared
+        when: { written: zero }
+        effects: [{ kind: link-count-changed, at: reset }]
+        report: "from the next reset, none of {object}'s links fire"
+        status: derived
+        evidence:
+          - "exe xbox 0x146A92: the scene reset copies the asset's link count to the counter"
+          - "exe xbox 0x15E20A: the event dispatch walks no links when the count is 0"
+      - id: raised
+        effects: [{ kind: link-count-changed, at: reset }]
+        report: "from the next reset, the game takes {object} to have {value} links: its own, then whatever follows them"
+        status: derived
+        evidence:
+          - "exe xbox 0x146A92: the scene reset copies the asset's link count to the counter"
+          - "exe xbox 0x15E291: the event dispatch walks as many links as the live count says"
+        notes: "The last of the three words lands on the counter's first link, so that link is lost."
