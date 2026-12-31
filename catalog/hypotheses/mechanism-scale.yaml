@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: mechanism-scale
+match:
+  region: asset
+  type: PlatformAsset
+  fields: [Motion.ScaleAxis, Motion.ScaleDuration]
+  when: { mech.field: read }
+idea: >
+  A platform that changes size at once, or along other axes, does something to the player standing on it or beside it.
+basis:
+  - "exe xbox 0x15CF49: how far the change of size has got is the time over the duration, and stops at the whole"
+  - "exe xbox 0x15CF9D: the axis picks which directions it changes size in"
+result: open

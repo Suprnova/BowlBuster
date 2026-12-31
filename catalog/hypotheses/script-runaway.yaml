@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: script-runaway
+match:
+  region: asset
+  type: ScriptAsset
+  fields: [Physical.EventCount]
+  when: { written: 4.1f }
+idea: >
+  The next time the script runs, it goes on past its own steps and plays whatever follows it in the level's data as more
+  steps: conversations, completed tasks, tokens and scene resets among them.
+basis:
+  - "exe xbox 0x5D308: a running script reads its step count from the asset every frame, and stops only at the end it gives"
+  - "play by hand: MINDY_2_START_SCRIPT in TT02 ran on into the other challenges' scripts"
+result: open
+notes: >
+  What runs the script, and so when, decides what it pays. A script that has already run for the last time does nothing.

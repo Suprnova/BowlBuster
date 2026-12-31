@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: group-item-count
+match:
+  region: asset
+  type: GroupAsset
+  fields: [Physical.ItemCount, GroupFlags]
+  when: { written: 4.1f }
+idea: >
+  The group hands its next event to something that isn't one of its members, and the game crashes or the event is lost.
+basis:
+  - "exe xbox 0x16EAE7: the group picks one item at random out of the asset's count, which is now 13,107"
+  - "exe xbox 0x176461: its array is only as long as the count the level was built with"
+result: open

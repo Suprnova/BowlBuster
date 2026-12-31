@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: shift-shows-on-reload
+match:
+  region: asset
+  type: BaseAsset
+  fields: [Physical.BaseFlags]
+  when: { flag.persistent: gained, stream.downstream: [task-boxes, both] }
+idea: >
+  Even when the next reset changes no task, the next visit to the level reads the tasks out of step and completes some.
+basis:
+  - "exe xbox 0x69730: the save writes the objects whose live flags have Persistent"
+  - "exe xbox 0x69BC0: the load reads those that have it then, and an asset loaded afresh no longer gives it to this one"
+result: open
+notes: >
+  A recording of the visit after the reset settles it.

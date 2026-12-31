@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: script-speed
+match:
+  region: asset
+  type: ScriptAsset
+  fields: [ScaleFactor]
+  when: { written: 4.1f }
+idea: >
+  From the next reset, the script takes 4.1 times as long as it was made to at a speed of 1.
+basis:
+  - "exe xbox 0x5D2FA: the script's reset copies this from the asset to live +0x24"
+  - "exe xbox 0x5D442: the update divides the frame time by it to advance the script's clock"
+result: open

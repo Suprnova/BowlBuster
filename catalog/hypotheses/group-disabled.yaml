@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: group-disabled
+match:
+  region: asset
+  type: GroupAsset
+  fields: [Physical.BaseFlags]
+  when: { flag.enabled: lost }
+idea: >
+  Once an event has told the group to reset, it stops passing events on to its members.
+basis:
+  - "exe xbox 0x16EACD: a Reset event has the group copy its asset's flags"
+  - "exe xbox 0x70347: a scene reset does nothing to a group"
+result: open
+notes: >
+  Whether an event that a script sends still reaches a group that is switched off isn't traced.

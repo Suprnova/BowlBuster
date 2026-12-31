@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: checkpoint-disable-misdirected
+match:
+  region: asset
+  type: GroupAsset
+  object: CHECKPOINT_TRIG_GRP
+  fields: [Physical.ItemCount, GroupFlags]
+  when: { scene: [TR01, SC02, DE02], written: 4.1f }
+idea: >
+  The Ring challenge's order to turn the checkpoints off goes to something that isn't one of them, so Macho Time starts
+  from the last checkpoint Ring passed, unless the order crashes the game.
+basis:
+  - "exe xbox 0x16EAE7: the group passes each event to one item picked at random out of the asset's count, now 13,107"
+  - "exe xbox 0x176461: its array is only as long as the count the level was built with"
+result: open
+notes: >
+  The write has to be in place before Ring starts, so the landing load is the one Time is played in.

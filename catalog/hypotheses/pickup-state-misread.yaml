@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: pickup-state-misread
+match:
+  region: asset
+  type: BaseAsset
+  fields: [Physical.BaseFlags]
+  when: { flag.persistent: gained, persistence.width: 11 }
+idea: >
+  At the next reset, each token saved after this pickup takes the saved state of its neighbour, which can make one that
+  was collected collectable again.
+basis:
+  - "exe xbox 0x69BC0: the load reads the objects whose live flags have Persistent, by their types"
+  - "exe xbox 0x921B0: a pickup's state is read whole from wherever the stream has got to"
+result: open
+notes: >
+  Needs a token saved after this one. A shift among uncollected tokens alone can't do it.

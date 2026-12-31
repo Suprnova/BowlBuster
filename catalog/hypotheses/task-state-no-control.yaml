@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: task-state-no-control
+match:
+  region: asset
+  type: BaseAsset
+  fields: [Physical.BaseFlags]
+  when: { scene: TR01, flag.persistent: gained, stream.downstream: [task-boxes, both] }
+idea: >
+  If this completes all five tasks, the next visit leaves the player without control and the camera stuck, for good.
+basis:
+  - "exe xbox 0x69BC0: the load reads the objects whose live flags have Persistent, so one more shifts all that follow"
+  - "play by hand: TR01 with all five tasks complete never gave control"
+result: open
+notes: >
+  The player is never drawn there, so no later landing can happen in that level.

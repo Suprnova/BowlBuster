@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: entity-moving
+match:
+  region: asset
+  type: EntityAsset
+  fields: [EntityFlags]
+  when: { flag.moving: gained }
+idea: >
+  From the next reset, the object is treated as a moving one, and either falls or crashes the game.
+basis:
+  - "exe xbox 0x16B390: the entity reset copies the asset's flags to the entity"
+  - "exe xbox 0x15A2DA: the movement step reads through the entity's physics pointer, which a simple object doesn't have"
+result: open
+notes: >
+  Simple objects have a rule for this already. Which other types have the physics the step reads isn't traced.

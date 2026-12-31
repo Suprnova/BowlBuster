@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../schema/hypothesis.schema.json
+
+id: mechanism-snap
+match:
+  region: asset
+  type: PlatformAsset
+  fields: [Motion.SlideTime, Motion.SlideDecelTime]
+  when: { mech.field: read, written: 4.1f }
+idea: >
+  The platform slides far off its path, then snaps to the end of it in one frame. A player riding it when it snaps
+  upwards and jumping on the next frame is thrown very high.
+basis:
+  - "exe xbox 0x16C10A: a cycle's slide speed is the distance over the time less half the easing, with no limit"
+  - "exe xbox 0x15D38F: the slide's last step moves the platform straight to its end point"
+result: open
+notes: >
+  The speed runs away as half the easing comes close to the slide's time, and turns round once it is past it. How the
+  player's jump takes up the platform's speed isn't traced on Xbox.
