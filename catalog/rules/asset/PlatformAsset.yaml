@@ -15,6 +15,6 @@ rules:
         report: "{object} is drawn in a different colour from the next reset"
         status: derived
         evidence:
-          - "exe xbox 0xA867D: a platform's reset runs the entity reset"
+          - "exe xbox 0x64952: a platform's reset runs the entity reset"
           - "exe xbox 0x16B530: which copies the asset's red, green and blue to each of the entity's models"
         notes: "Alpha isn't copied: the reset takes it from the model's material (0x16B551)."
