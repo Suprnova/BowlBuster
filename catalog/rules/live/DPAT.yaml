@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Dispatchers. A reset builds a dispatcher's header again from its asset, so what a landing did to it lasts only until
+# then.
+
+region: live
+type: DPAT
+rules:
+  - id: live.dispatcher.type
+    fields: [baseType]
+    shows: [object.saved-bits]
+    outcomes:
+      - id: not-saved
+        when: { object.saved-bits: 0 }
+        unknown: untraced-reader
+        report: "until the next reset, {object} is taken for a {value}: what the game does with it then isn't traced"
+      - id: left-out-of-save
+        effects: [{ kind: stream-shift, at: reset }, { kind: stream-shift, at: exit }]
+        unknown: untraced-reader
+        report: "{object} is left out of the level's save, so at the next reset, or on the next visit if none comes first, it and everything saved after it read the wrong values, {object.saved-bits} bits early"
+        explanation: >
+          The level saves its objects one after another with nothing to mark where each begins. With its type changed, the
+          dispatcher isn't saved. A reset saves the level first and then gives the dispatcher its own type back, so reading
+          the save expects it to be there. It takes the next object's values for its own, and every later object is read
+          out of step. Leaving the level does the same, since the next visit builds the dispatcher afresh.
+        status: derived
+        evidence:
+          - "exe xbox 0x6973A: the save picks what to write by the live type, and writes nothing for types 0 and 0x33"
+          - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
+          - "exe xbox 0x13A290: which copies the type, the flags and the link count"
+          - "exe xbox 0x69BD0: the load picks what to read by the live type"

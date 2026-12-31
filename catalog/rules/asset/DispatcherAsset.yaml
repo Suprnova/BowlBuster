@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Suprnova
+# SPDX-License-Identifier: CC0-1.0
+# yaml-language-server: $schema=../../schema/rules.schema.json
+
+# Dispatchers. A reset builds a dispatcher's header again from its asset, type and link count included, where most
+# objects only take their asset's flags.
+
+region: asset
+type: DispatcherAsset
+rules:
+  - id: asset.dispatcher.flags
+    fields: [Physical.BaseFlags]
+    shows: [persistence.width, stream.downstream]
+    otherwise: inherit
+    outcomes:
+      - id: on-and-out-of-save
+        when: { written: 4.1f, flag.persistent: same }
+        effects: [{ kind: enabled-changed, at: reset }, { kind: stream-shift, at: reset }]
+        report: "at the next reset, {object} is switched on whatever its saved state says, and everything saved after it reads the wrong values, {persistence.width} bits late"
+        explanation: >
+          The same word changes the dispatcher's type, which the reset copies too. The reset saves the dispatcher before
+          that, but reading the save back skips an object of the new type. So nothing switches the dispatcher off again,
+          and the next object takes the value saved for it.
+        status: derived
+        evidence:
+          - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
+          - "exe xbox 0x13A290: which copies the type, the flags and the link count"
+          - "exe xbox 0x69BD0: the load picks what to read by the live type, and reads nothing for type 0x33"
+      - id: enabled
+        when: { written: 4.1f, flag.enabled: gained }
+        effects: [{ kind: enabled-changed, at: reset }]
+        report: "{object} is switched on at the next reset"
+        status: derived
+        evidence:
+          - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
+          - "exe xbox 0x13A290: which copies the type, the flags and the link count"
+        notes: "The word also gives it Persistent, but its new type (0x33) has no saved state, so nothing shifts."
+
+  - id: asset.dispatcher.type
+    fields: [Physical.BaseType]
+    outcomes:
+      - id: copied
+        unknown: untraced-reader
+        report: "{object} is taken for a {value} from the next reset: past its saved state, what the game does with it then isn't traced"
+
+  - id: asset.dispatcher.link-count
+    fields: [Physical.LinkCount]
+    outcomes:
+      - id: cleared
+        when: { written: zero }
+        effects: [{ kind: link-count-changed, at: reset }]
+        report: "from the next reset, none of {object}'s links fire"
+        status: derived
+        evidence:
+          - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
+          - "exe xbox 0x13A290: which copies the type, the flags and the link count"
+          - "exe xbox 0x15E20A: the event dispatch walks no links when the count is 0"
+      - id: raised
+        effects: [{ kind: link-count-changed, at: reset }]
+        report: "from the next reset, the game takes {object} to have {value} links: its own, then whatever follows them"
+        status: derived
+        evidence:
+          - "exe xbox 0x3C919: a dispatcher answers a reset by building its header again from its asset"
+          - "exe xbox 0x13A290: which copies the type, the flags and the link count"
+          - "exe xbox 0x15E291: the event dispatch walks as many links as the live count says"
+        notes: >
+          The words after this one land on the dispatcher's first link, so that link is lost. The dispatchers that follow it
+          in the level's data are close enough for some of their links to line up and fire.
