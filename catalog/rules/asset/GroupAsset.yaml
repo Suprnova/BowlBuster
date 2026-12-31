@@ -37,3 +37,27 @@ rules:
         report: "{object} found its members when the level was built, and never looks them up again"
         status: derived
         evidence: ["exe xbox 0x16EA25: a group that has looked its members up skips the lookup, the only code that reads their IDs"]
+
+  - id: asset.group.flags
+    fields: [Physical.BaseFlags]
+    outcomes:
+      - id: enabled
+        when: { flag.enabled: gained }
+        effects: [{ kind: enabled-changed, at: event }]
+        report: "{object} is switched on the next time an event tells it to reset: a scene reset leaves groups alone"
+        status: derived
+        evidence:
+          - "exe xbox 0x70347: a scene reset does nothing to a group"
+          - "exe xbox 0x16EACD: a Reset event has the group copy its asset's flags"
+      - id: disabled
+        when: { flag.enabled: lost }
+        effects: [{ kind: enabled-changed, at: event }]
+        report: "{object} is switched off the next time an event tells it to reset: a scene reset leaves groups alone"
+        status: derived
+        evidence:
+          - "exe xbox 0x70347: a scene reset does nothing to a group"
+          - "exe xbox 0x16EACD: a Reset event has the group copy its asset's flags"
+      - id: other-flags
+        unknown: untraced-reader
+        report: "{object}'s flags become {value} the next time an event tells it to reset: what the ones that change do isn't traced"
+        notes: "The group's saved state is one bit, which its Persistent flag decides. A scene reset leaves that flag alone too (0x70347)."
