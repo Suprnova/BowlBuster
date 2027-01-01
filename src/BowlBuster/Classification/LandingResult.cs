@@ -82,9 +82,12 @@ public abstract record RulingResult
             Unknown = ruling.Unknown,
             Status = ruling.Status,
             Traced = ruling.Traced,
-            Conditions = new(ruling.Conditions.Select(static condition => KeyValuePair.Create(condition.Key, condition.Value.Value ?? condition.Value.Reason!.Value.ReasonName()))),
+            Conditions = ConditionsOf(ruling),
             Hypotheses = [.. ruling.Hypotheses.Select(static hypothesis => hypothesis.Id)],
         });
+
+    internal static OrderedDictionary<string, string> ConditionsOf(Ruling ruling) =>
+        new(ruling.Conditions.Select(static condition => KeyValuePair.Create(condition.Key, condition.Value.Value ?? condition.Value.Reason!.Value.ReasonName())));
 }
 
 /// <summary>

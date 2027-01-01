@@ -68,10 +68,15 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
         ];
     }
 
+    /// <summary>
+    /// The chain from an origin to a target <paramref name="k"/> loads later, with unnamed fillers between them.
+    /// </summary>
+    internal static Chain Shape(LoadKey origin, LoadKey target, int k) =>
+        new(null, new LevelStep(origin.Scene, origin.Costumes), k is 1 ? [] : [new FillerStep(null, k - 1)], new LevelStep(target.Scene, target.Costumes));
+
     private FoundChain? Find(ChainSimulator worker, LoadKey origin, LoadKey target, int k, IReadOnlyCollection<Hypothesis> wanted)
     {
-        FillerStep[] fillers = k is 1 ? [] : [new FillerStep(null, k - 1)];
-        Chain shape = new(null, new LevelStep(origin.Scene, origin.Costumes), fillers, new LevelStep(target.Scene, target.Costumes));
+        Chain shape = Shape(origin, target, k);
 
         FoundLanding[] landings =
         [
@@ -83,7 +88,7 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
 
         return landings is []
             ? null
-            : new FoundChain(new Chain(null, shape.Origin, fillers, shape.Target, new PhaseSet([.. landings.Select(static landing => landing.Phase)])), landings);
+            : new FoundChain(new Chain(null, shape.Origin, shape.Fillers, shape.Target, new PhaseSet([.. landings.Select(static landing => landing.Phase)])), landings);
     }
 
     private static FoundLanding Match(Phase phase, LandingClassification classification, IReadOnlyCollection<Hypothesis> wanted)
