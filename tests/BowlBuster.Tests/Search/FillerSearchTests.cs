@@ -68,5 +68,17 @@ public class FillerSearchTests
         Assert.Equal(Phase.First, Assert.Single(Rate("[load] > burn x1 > ORIG > non-SB x1 > TARG")).TargetPhase);
 
     [Fact]
+    public void Plan_TheFinishedChain_IsRatedAsSimulated()
+    {
+        Chain chain = Chain.Parse("ORIG > FILL > non-SB x1 > TARG [target: 1st]");
+
+        FillerPlan plan = Assert.Single(search.Plan(chain, static scene => scene, search.Rate(chain, static scene => scene)));
+
+        Assert.Equal("ORIG > FILL x2 > TARG [target: 1st]", plan.Chain?.ToString());
+        Assert.Equal([(1, LandingRating.Clean), (2, LandingRating.Unknown)], plan.Fillers.Select(static filler => (filler.Position, filler.Rating)));
+        Assert.Equal(0, plan.Switches);
+    }
+
+    [Fact]
     public void Rate_NothingToFill_Throws() => Assert.Throws<ArgumentException>(() => Rate("ORIG > FILL > TARG"));
 }

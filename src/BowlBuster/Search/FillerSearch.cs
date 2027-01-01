@@ -50,25 +50,81 @@ public sealed class FillerSearch(PlatformProfile profile, RecordingLibrary libra
                 .SelectMany(phase => Candidates.Select(scene => (Phase: phase, Scene: scene)))
                 .AsParallel()
                 .AsOrdered()
-                .SelectMany(job => Rate(simulators.Value!, Filled(chain, job.Scene, job.Phase), job.Scene, sceneOf, positions)),
+                .SelectMany(job => Rate(simulators.Value!, Filled(chain, job.Scene, job.Phase), sceneOf, positions)),
         ];
 
         ILookup<(Phase, int), RatedFiller> byPlace = rated.ToLookup(static filler => (filler.TargetPhase, filler.Position));
         return [.. phases.Phases.Select(phase => new FillerPhase(phase, [.. positions.Select(position => new FillerPosition(position, [.. byPlace[(phase, position)]]))]))];
     }
 
-    private static Chain Filled(Chain chain, string scene, Phase phase) => new(
-        chain.Burns,
-        chain.Origin,
-        chain.Fillers.Select(filler => filler.Level is null ? new FillerStep(scene, filler.Count) : filler),
-        chain.Target,
-        chain.IsFull ? null : new PhaseSet(phase));
+    /// <summary>
+    /// Chooses a level for every unnamed position, switching levels as rarely as it can, and rates the finished chain by
+    /// simulating it.
+    /// </summary>
+    /// <param name="chain">The chain.</param>
+    /// <param name="sceneOf">Maps a level as the chain writes it to its scene.</param>
+    /// <param name="rated">What <see cref="Rate(Chain, Func{string, string})"/> gave for the chain.</param>
+    /// <returns>A plan per phase, in the order of <paramref name="rated"/>.</returns>
+    /// <remarks>
+    /// A clean level comes before an unknown one, then the level already in use, then the one that stays as good for the
+    /// longest, then one that doesn't shift its saved state. An unsafe level is never chosen, and neither is one whose
+    /// saved state an earlier choice may have shifted.
+    /// </remarks>
+    public IReadOnlyList<FillerPlan> Plan(Chain chain, Func<string, string> sceneOf, IReadOnlyList<FillerPhase> rated)
+    {
+        ArgumentNullException.ThrowIfNull(chain);
+        ArgumentNullException.ThrowIfNull(sceneOf);
+        ArgumentNullException.ThrowIfNull(rated);
 
-    private RatedFiller[] Rate(ChainSimulator worker, Chain filled, string scene, Func<string, string> sceneOf, int[] positions) =>
+        ChainSimulator worker = simulator();
+        return [.. rated.Select(phase => Plan(worker, chain, sceneOf, phase))];
+    }
+
+    private FillerPlan Plan(ChainSimulator worker, Chain chain, Func<string, string> sceneOf, FillerPhase rated)
+    {
+        IReadOnlyList<SimulatedLoad> unfilled = LoadsOf(worker.Simulate(OnPhase(chain, chain.Fillers, rated.TargetPhase), sceneOf));
+        FillerChoice choice = FillerPlanner.Choose(
+            [.. chain.Fillers.SelectMany(filler => Enumerable.Repeat(filler.Level is { } level ? sceneOf(level) : null, filler.Count))],
+            sceneOf(chain.Target.Level),
+            unfilled,
+            rated.Positions);
+        if (choice.StoppedAt is { } position) return new FillerPlan(rated.TargetPhase, null, [], position);
+
+        Chain planned = OnPhase(chain, Runs(choice.Scenes), rated.TargetPhase);
+        return new FillerPlan(
+            rated.TargetPhase,
+            planned,
+            [
+                .. LoadsOf(worker.Simulate(planned, sceneOf))
+                    .Where(load => load.Landing is not null && load.Position < chain.K)
+                    .Select(load => RatedFiller.Of(rated.TargetPhase, load, classifier)),
+            ],
+            null);
+    }
+
+    private static IReadOnlyList<SimulatedLoad> LoadsOf(IReadOnlyList<PhaseResult> phases) => phases.Single().Result.Loads;
+
+    private static IEnumerable<FillerStep> Runs(IReadOnlyList<string> scenes)
+    {
+        for (int start = 0; start < scenes.Count;)
+        {
+            int count = scenes.Skip(start).TakeWhile(scene => scene == scenes[start]).Count();
+            yield return new FillerStep(scenes[start], count);
+            start += count;
+        }
+    }
+
+    private static Chain Filled(Chain chain, string scene, Phase phase) =>
+        OnPhase(chain, chain.Fillers.Select(filler => filler.Level is null ? new FillerStep(scene, filler.Count) : filler), phase);
+
+    private static Chain OnPhase(Chain chain, IEnumerable<FillerStep> fillers, Phase phase) =>
+        new(chain.Burns, chain.Origin, fillers, chain.Target, chain.IsFull ? null : new PhaseSet(phase));
+
+    private RatedFiller[] Rate(ChainSimulator worker, Chain filled, Func<string, string> sceneOf, int[] positions) =>
     [
         .. worker.Simulate(filled, sceneOf).SelectMany(phase => phase.Result.Loads
             .Where(load => load.Landing is not null && positions.Contains(load.Position))
-            .Select(load => RatedFiller.Of(phase.TargetPhase, load.Position, scene, classifier.Classify(load.Landing!, scene)))),
+            .Select(load => RatedFiller.Of(phase.TargetPhase, load, classifier))),
     ];
 }
 
@@ -94,20 +150,50 @@ public sealed record FillerPosition(int Position, IReadOnlyList<RatedFiller> Lev
 /// <param name="Scene">The level's scene.</param>
 /// <param name="Rating">Whether the level can fill the position.</param>
 /// <param name="ShiftsSave">Whether the level's saved state is read out of step if the load resets.</param>
+/// <param name="IsAboveHeap">Whether the stale write falls above the level's heap, so the render reads what an earlier load left there.</param>
+/// <param name="CoversStaleSphere">Whether the level leaves its own bytes there for later loads.</param>
 /// <param name="Landing">What the level's landing does.</param>
 /// <param name="Reasons">The rulings that give the rating; none when it is <see cref="LandingRating.Clean"/>.</param>
-public sealed record RatedFiller(Phase TargetPhase, int Position, string Scene, LandingRating Rating, bool ShiftsSave, LandingResult Landing, IReadOnlyList<Ruling> Reasons)
+public sealed record RatedFiller(
+    Phase TargetPhase,
+    int Position,
+    string Scene,
+    LandingRating Rating,
+    bool ShiftsSave,
+    bool IsAboveHeap,
+    bool CoversStaleSphere,
+    LandingResult Landing,
+    IReadOnlyList<Ruling> Reasons)
 {
-    internal static RatedFiller Of(Phase phase, int position, string scene, LandingClassification classification)
+    internal static RatedFiller Of(Phase phase, SimulatedLoad load, Classifier classifier)
     {
+        string scene = load.Source!.Load.Key.Scene;
+        LandingClassification classification = classifier.Classify(load.Landing!, scene);
         LandingRating rating = classification.Rating;
         return new(
             phase,
-            position,
+            load.Position,
             scene,
             rating,
             classification.ShiftsSave,
+            load.Landing!.Sphere.Address >= load.Landing.Heap.Top,
+            load.CoversStaleSphere,
             LandingResult.Of(classification),
             rating is LandingRating.Clean ? [] : [.. classification.Rulings.Where(ruling => ruling.Rating == rating)]);
     }
+}
+
+/// <summary>
+/// Levels chosen for a chain's unnamed positions, with its target on one phase.
+/// </summary>
+/// <param name="TargetPhase">The target's phase.</param>
+/// <param name="Chain">The chain with every filler named, by scene where it was chosen, or <see langword="null"/> when a position can't be filled.</param>
+/// <param name="Fillers">Every filler of the finished chain that has a landing, named ones included, rated by simulating it.</param>
+/// <param name="StoppedAt">The first position no level can fill, or <see langword="null"/>.</param>
+public sealed record FillerPlan(Phase TargetPhase, Chain? Chain, IReadOnlyList<RatedFiller> Fillers, int? StoppedAt)
+{
+    /// <summary>
+    /// How many times the fillers change from one level to another.
+    /// </summary>
+    public int Switches => Chain is null ? 0 : Chain.Fillers.Count - 1;
 }

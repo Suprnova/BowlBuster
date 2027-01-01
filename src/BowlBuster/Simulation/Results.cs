@@ -35,7 +35,15 @@ public sealed record PhaseResult(Phase TargetPhase, LoadNumber? OriginLoad, Chai
 /// <param name="Status">What the stale write did at this load.</param>
 /// <param name="Sphere">The sphere pointer in force once the load has run, if any load has set one.</param>
 /// <param name="Landing">Where the load's stale write fell, when <paramref name="Status"/> is <see cref="LoadStatus.Landed"/>.</param>
-public sealed record SimulatedLoad(int Position, LoadNumber Load, LoadSource? Source, LoadStatus Status, SphereAssignment? Sphere, Landing? Landing);
+/// <param name="HeapTop">The highest end of anything the load allocated, play after the cutoff included.</param>
+public sealed record SimulatedLoad(int Position, LoadNumber Load, LoadSource? Source, LoadStatus Status, SphereAssignment? Sphere, Landing? Landing, uint HeapTop)
+{
+    /// <summary>
+    /// Whether the load left its own bytes where the sphere pointer points, for the render of a later load whose heap ends
+    /// below it to read.
+    /// </summary>
+    public bool CoversStaleSphere => Status is not LoadStatus.SetsSphere && HeapTop > Sphere?.Address;
+}
 
 /// <summary>
 /// What the stale write did at a load.

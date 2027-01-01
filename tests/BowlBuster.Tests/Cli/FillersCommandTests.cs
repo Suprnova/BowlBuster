@@ -44,6 +44,24 @@ public sealed class FillersCommandTests : IDisposable
         Assert.Equal("above-heap", level["landing"]!["render"]!["outcome"]!.GetValue<string>());
     }
 
+    [Fact]
+    public void Fillers_WithAPlan_PrintsTheFinishedChainAndItsCheck()
+    {
+        Run("ORIG > non-SB x1 > TARG [target: 1st]", "--plan");
+
+        Assert.Matches(@"Target on the 1st load\r?\n  plan       ORIG > FILL > TARG \[target: 1st\]\r?\n             clean throughout · 0 level switch\(es\)\r?\n", output.ToString());
+    }
+
+    [Fact]
+    public void Fillers_WithAPlanAsJson_HoldsTheFinishedChain()
+    {
+        Run("ORIG > non-SB x1 > TARG [target: 1st]", "--plan", "--json");
+
+        JsonNode plan = JsonNode.Parse(output.ToString())!["phases"]![0]!["plan"]!;
+        Assert.Equal("ORIG > FILL > TARG [target: 1st]", plan["chain"]!.GetValue<string>());
+        Assert.Equal("clean", plan["positions"]![0]!["levels"]![0]!["rating"]!.GetValue<string>());
+    }
+
     [Theory]
     [InlineData("ORIG", CommandLineApp.Usage)]
     [InlineData("ORIG > FILL > TARG", CommandLineApp.Usage)]

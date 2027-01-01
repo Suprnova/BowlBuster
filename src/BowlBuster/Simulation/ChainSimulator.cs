@@ -172,7 +172,7 @@ public sealed class ChainSimulator(
         {
             if (tracker.Apply(replayer, 0, leakedEntity) is 0) return new HeapExhaustion(position, 0);
 
-            loads.Add(new SimulatedLoad(position, number, null, LoadStatus.Unnamed, state.Sphere, null));
+            loads.Add(new SimulatedLoad(position, number, null, LoadStatus.Unnamed, state.Sphere, null, tracker.HeapTop));
             return null;
         }
 
@@ -205,7 +205,7 @@ public sealed class ChainSimulator(
             : log.Cutoff is null ? LoadStatus.NoCutoff
             : LoadStatus.Landed;
 
-        loads.Add(new SimulatedLoad(position, number, source, status, state.Sphere, landing));
+        loads.Add(new SimulatedLoad(position, number, source, status, state.Sphere, landing, tracker.HeapTop));
         return null;
     }
 
