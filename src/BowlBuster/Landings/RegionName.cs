@@ -1,5 +1,6 @@
 using BowlBuster.Platforms;
 using BowlBuster.Recordings;
+using System.Text;
 
 namespace BowlBuster.Landings;
 
@@ -30,6 +31,19 @@ public abstract record RegionName
     /// The field the named byte lies in and its offset in it, or <see langword="null"/> where no field is named.
     /// </summary>
     public virtual FieldPosition? InField => null;
+
+    /// <summary>
+    /// Prints the members every name has, for <see cref="object.ToString"/>. <see cref="Piece"/> is left out, since it is
+    /// a name with a piece of its own.
+    /// </summary>
+    /// <param name="builder">Where to print them.</param>
+    /// <returns><see langword="true"/>, since there is always one to print.</returns>
+    protected virtual bool PrintMembers(StringBuilder builder)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        builder.Append(nameof(Depth)).Append(" = ").Append(Depth);
+        return true;
+    }
 
     private protected static FieldPosition? Position(LiveField? field, uint offset) => field is null ? null : new(field, offset - field.Offset);
 }

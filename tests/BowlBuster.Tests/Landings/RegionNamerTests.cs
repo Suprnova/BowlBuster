@@ -44,6 +44,16 @@ public class RegionNamerTests
     public void Name_OutsideALiveBlock_IsNull(RegionKind kind) =>
         Assert.Null(Name(new NamingLayers(Named), new LandingRegion(kind, Block(Platform.Sites.ArchiveLayer, Layer), 4)));
 
+    [Fact]
+    public void ToString_AName_PrintsItsMembersWithoutItsPiece()
+    {
+        string text = Named.ToString();
+
+        Assert.StartsWith($"{nameof(LayerAssetName)} {{ Depth = {NamingDepth.Identity}, ", text, StringComparison.Ordinal);
+        Assert.Contains("OffsetInAsset = 4", text, StringComparison.Ordinal);
+        Assert.DoesNotContain(nameof(RegionName.Piece), text, StringComparison.Ordinal);
+    }
+
     internal sealed class NamingLayers(RegionName? name) : ILayerSource
     {
         public bool TryRead(LayerId layer, uint blockSize, uint offset, Span<byte> destination) => false;
