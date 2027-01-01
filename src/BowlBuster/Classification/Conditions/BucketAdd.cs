@@ -1,3 +1,4 @@
+using BowlBuster.Landings;
 using BowlBuster.Platforms;
 
 namespace BowlBuster.Classification.Conditions;
@@ -17,6 +18,10 @@ namespace BowlBuster.Classification.Conditions;
 /// <para>
 /// A bone count of zero sends it to <c>0x1B57E0</c>, which reads the sphere at <c>data + 0x1C</c>, transforms it by the
 /// matrix at <c>mat</c> and writes the result at <c>data + 0x2C</c>, in view or not.
+/// </para>
+/// <para>
+/// Above the load's heap the instance is the origin's own, until an earlier filler's heap reaches it. From then on the
+/// render reads what that filler left there, which no capture of this load holds.
 /// </para>
 /// </remarks>
 /// <param name="profile">The platform.</param>
@@ -48,7 +53,7 @@ public sealed class BucketAdd(PlatformProfile profile) : IPredicate
 
     private string ValueOf(ConditionContext context)
     {
-        if (context.Landing.Sphere.Address >= context.Landing.Heap.Top) return "above-heap";
+        if (context.Landing.Sphere.Address >= context.Landing.Heap.Top) return ReadsLeftovers(context.Landing) ? "no-original-bytes" : "above-heap";
 
         StaleInstance instance = new(context.Landing, profile);
 
@@ -65,6 +70,8 @@ public sealed class BucketAdd(PlatformProfile profile) : IPredicate
         bool?[] steps = [profile.Memory.CanRead(unchecked(data + LocalSphere), SphereSize), profile.Memory.CanRead(matrix, MatrixSize), writes];
         return Named("unculled", steps.Contains(false) ? false : steps.Contains(null) ? null : true);
     }
+
+    private static bool ReadsLeftovers(Landing landing) => landing.Words.Any(static word => word is { Word.Written: null, Region.Block: not null });
 
     private static string Named(string path, bool? succeeds) => succeeds switch
     {

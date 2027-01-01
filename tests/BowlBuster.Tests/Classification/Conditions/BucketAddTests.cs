@@ -21,7 +21,7 @@ public class BucketAddTests
     private readonly BucketAdd predicate = new(Platform);
 
     /// <summary>A landing on a stale instance that holds these values, each at its recorded address.</summary>
-    private static ConditionContext Context(IEnumerable<(uint Offset, uint Value, int Size)> fields, uint size = 0x1000, uint caller = 0x123456, uint top = HeapTop)
+    private static ConditionContext Context(IEnumerable<(uint Offset, uint Value, int Size)> fields, uint size = 0x1000, uint caller = 0x123456, uint top = HeapTop, IReadOnlyList<LandingWord>? words = null)
     {
         Dictionary<uint, byte> bytes = fields
             .SelectMany(static field => BitConverter.GetBytes(field.Value).Take(field.Size).Select((value, index) => (Address: Recorded + field.Offset + (uint)index, Value: value)))
@@ -29,7 +29,7 @@ public class BucketAddTests
         PlacedBlock block = new(0, 0, Sphere - 0xC, Sphere, size, new AllocRequest(size, 16, Recorded, caller));
         LandingMemory memory = new(new OriginalBytesReader(Platform, null), new RegionNamer(Platform, null), [block], [new LoadContext(new PresetCapture(bytes), [])]);
 
-        return new(new Landing(new SphereAssignment(0, Sphere), null, new LandingHeap(top, top, 0), [], [], memory), Platform.Platform, "TEST");
+        return new(new Landing(new SphereAssignment(0, Sphere), null, new LandingHeap(top, top, 0), words ?? [], [], memory), Platform.Platform, "TEST");
     }
 
     private static ConditionContext Instance(uint flags, uint bones, uint data, uint matrix) =>
@@ -67,6 +67,17 @@ public class BucketAddTests
     [Fact]
     public void Evaluate_AboveTheHeap_IsAboveHeap() =>
         Assert.Equal("above-heap", predicate.Evaluate(Context([], top: Sphere)).Value);
+
+    [Theory]
+    [InlineData(null, "no-original-bytes")]
+    [InlineData(0u, "above-heap")]
+    public void Evaluate_AboveTheHeapOnAnEarlierFillersBlock_DependsOnWhetherTheRenderReadsIt(uint? written, string expected)
+    {
+        PlacedBlock leftover = new(1, 0, Sphere - 0xC, Sphere, 0x1000, new AllocRequest(0x1000, 16, Recorded, 0x123456));
+        LandingWord word = new(new FootprintWord(0x4C, 2, written), Sphere + 0x4C, new LandingRegion(RegionKind.AboveHeap, leftover, 0x4C), null, false, null);
+
+        Assert.Equal(expected, predicate.Evaluate(Context([], top: Sphere, words: [word])).Value);
+    }
 
     [Fact]
     public void Evaluate_NoFlags_HasNoOriginalBytes() =>
