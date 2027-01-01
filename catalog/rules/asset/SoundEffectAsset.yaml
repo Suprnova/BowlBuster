@@ -13,11 +13,11 @@ rules:
       - id: followed
         crash: { from: play, by: play }
         report: "{object} crashes the game as soon as the level is played"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x1AC253: every frame loads the pointer of each of the scene's sound effects, and skips only -1"
           - "exe xbox 0x1AC262: and reads through it"
+          - "run c43-sound-pointer-a1"
 
   - id: asset.sound.attached
     fields: [AttachId]

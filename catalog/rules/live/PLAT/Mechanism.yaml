@@ -20,7 +20,9 @@ rules:
         evidence: ["exe xbox 0x16CA80: only the rotate step 0x15D600 reads the pointer, and types 0, 5 and 6 never reach it"]
       - id: turns
         when: { mech.motion: rotates }
-        unknown: suspected-crash
-        suspect: { from: play, by: play }
-        report: "suspected crash on the next frame {object} turns"
-        notes: "The rotate step reads and writes through the pointer (0x15D644)."
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on the next frame it turns"
+        status: observed
+        evidence:
+          - "exe xbox 0x15D73D: the rotate step reads the rotation through the pointer"
+          - "run c26-rotptr-a1"

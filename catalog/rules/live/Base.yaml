@@ -19,10 +19,12 @@ rules:
         notes: "The word is null in an object of a class with no virtual methods, so no code calls through it."
       - id: handler-exit-events
         when: { handler.reads-vtable: true, object.gets-exit-events: true }
-        unknown: suspected-crash
-        suspect: { from: play, by: leave }
-        report: "suspected crash at {object}'s next event, at the latest when the scene is left"
-        notes: "The handler 0x12E710 calls [vtable+0x20] on every event its custom logic doesn't take (0x12E754)."
+        crash: { from: play, by: leave }
+        report: "{object} crashes the game at its next event, at the latest when the scene is left"
+        status: observed
+        evidence:
+          - "exe xbox 0x12E754: the handler 0x12E710 calls [vtable+0x20] on every event its custom logic doesn't take"
+          - "run c30-vtable-exit-a1"
       - id: handler
         when: { handler.reads-vtable: true }
         unknown: suspected-crash
@@ -73,11 +75,11 @@ rules:
         when: { object.links: [unset, overwritten] }
         crash: { from: play, by: leave }
         report: "{object} crashes the game at its next event, at the latest when the scene is left"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x7B2E0: sends RoomEnd and SceneEnd to every object but Groups at every exit and reset"
           - "exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"
+          - "run c42-link-count-a1"
         notes: "The word that raises the count also sets Enabled and changes the type, so the object gets every exit event."
       - id: raised
         effects: [{ kind: link-count-changed, at: now }]
@@ -160,19 +162,22 @@ rules:
       - id: other-events
         crash: event
         report: "{object} crashes the game at the next event that reaches it while it is enabled"
-        status: derived
-        traced: full
-        evidence: ["exe xbox 0x15E1C8: calls the handler, which is 4.1f"]
+        status: observed
+        evidence:
+          - "exe xbox 0x15E1C8: calls the handler, which is 4.1f"
+          - "run c51-group-handler-a1"
         notes: "A Group or a disabled object gets no exit or reset events."
 
   - id: live.base.asset
     fields: [asset]
     outcomes:
       - id: lost
-        unknown: suspected-crash
-        suspect: { from: play, by: reset }
-        report: "{object} loses its asset: suspected crash when the game next reads it, at the latest at a reset"
-        notes: "The reset reads the asset's flags through the pointer (0x13A31A), and the type's own code reads the rest."
+        crash: { from: play, by: reset }
+        report: "{object} loses its asset: the game crashes when it next reads it, at the latest at a reset"
+        status: observed
+        evidence:
+          - "exe xbox 0x13A31A: the reset reads the asset's flags through the pointer"
+          - "run c41-asset-lost-a1"
 
   - id: live.base.unfindable
     fields: [lookup.unfindable]
@@ -189,11 +194,11 @@ rules:
         effects: [{ kind: lookup-drop, at: now }]
         crash: { from: reset, by: reset }
         report: "the game can't find {object}, one of the ring challenge's rings, and crashes at the next reset"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x687A0: every reset looks up each ring the ring controller lists"
           - "exe xbox 0x688AD: reads +0x90 of the ring whether it was found or not"
+          - "run c47-unfindable-ring-a1"
       - id: dropped
         effects: [{ kind: lookup-drop, at: now }]
         report: "the game can't find {object}: events and links sent to it are lost"
@@ -208,18 +213,19 @@ rules:
         when: { reset.finds-by-name: true }
         crash: { from: reset, by: reset }
         report: "the game crashes at the next reset, when it looks for {object}"
-        status: derived
-        traced: full
-        evidence: ["exe xbox 0x67AD2: the reset writes to +0x2A4 of every manliness point it finds, and finds 4.1f"]
+        status: observed
+        evidence:
+          - "exe xbox 0x67AD2: the reset writes to +0x2A4 of every manliness point it finds, and finds 4.1f"
+          - "run c45-lookup-manpoint-a1"
       - id: ring
         when: { ring.controlled: true }
         crash: { from: reset, by: reset }
         report: "the game crashes at the next reset, when the ring challenge looks for {object}"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x687A0: every reset looks up each ring the ring controller lists"
           - "exe xbox 0x688AD: reads +0x90 of the ring, which is 4.1f"
+          - "run c46-lookup-ring-a1"
       - id: scene-begin
         when: { object.events: scene-begin }
         crash: { from: play, by: reset }
@@ -231,14 +237,20 @@ rules:
           - "exe xbox 0x15E19D: the event dispatch reads the handler of the object it found, which is 4.1f"
       - id: game-state-play
         when: { object.events: game-state-play }
-        unknown: suspected-crash
-        suspect: { from: play, by: reset }
-        report: "suspected crash when an event is next sent to {object}, at the latest when play resumes after a reset"
+        crash: { from: play, by: reset }
+        report: "the game crashes when an event is next sent to {object}, at the latest when play resumes after a reset"
+        status: observed
+        evidence:
+          - "exe xbox 0x15E19D: the event dispatch reads the handler of the object it found, which is 4.1f"
+          - "run c48-lookup-play-a1"
       - id: pad
         when: { object.events: pad }
-        unknown: suspected-crash
-        suspect: event
-        report: "suspected crash when a button sends {object} an event"
+        crash: event
+        report: "the game crashes when a button sends {object} an event"
+        status: observed
+        evidence:
+          - "exe xbox 0x15E19D: the event dispatch reads the handler of the object it found, which is 4.1f"
+          - "run c55-lookup-pad-a1"
       - id: other
         when: { object.events: other }
         unknown: suspected-crash

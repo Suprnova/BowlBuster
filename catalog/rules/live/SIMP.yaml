@@ -14,9 +14,10 @@ rules:
         when: { entity.update: shared }
         crash: { from: play, by: play }
         report: "{object} crashes the game on the next frame"
-        status: derived
-        traced: full
-        evidence: ["exe xbox 0x8D58E: the update of the listed SIMPs calls the function with no null check"]
+        status: observed
+        evidence:
+          - "exe xbox 0x8D58E: the update of the listed SIMPs calls the function with no null check"
+          - "run c21-simp-update-a1"
     otherwise: inherit
 
   - id: live.simp.render
@@ -26,9 +27,10 @@ rules:
         when: { entity.update: shared }
         crash: { from: play, by: play }
         report: "{object} crashes the game on the next frame, in view or not"
-        status: derived
-        traced: full
-        evidence: ["exe xbox 0x8D5C9: the render of the listed SIMPs calls the function with no null check"]
+        status: observed
+        evidence:
+          - "exe xbox 0x8D5C9: the render of the listed SIMPs calls the function with no null check"
+          - "run c22-simp-render-a1"
     otherwise: inherit
 
   - id: live.simp.destructible
@@ -38,11 +40,35 @@ rules:
         when: { written: 4.1f, entity.update: shared }
         crash: { from: play, by: play }
         report: "{object} crashes the game on the next frame, when it's updated as something that can be destroyed"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x8D8C1: a SIMP's update passes any pointer that isn't null to 0x3AE80"
           - "exe xbox 0x3AE88: which reads +0x20 of it"
+          - "run c23-simp-destructible-a1"
       - id: other
         unknown: untraced-reader
         report: "whether {object} can be destroyed changes: what that does isn't traced"
+
+  - id: live.simp.bound-matrix
+    fields: [bound.mat]
+    outcomes:
+      - id: until-reset
+        when: { bound.is-box: true, entity.update: none }
+        unknown: suspected-crash
+        suspect: event
+        report: "suspected crash if something touches {object} before the next reset, which puts this right"
+        notes: "A SIMP's reset takes the pointer from its model again (0x8DBA0) before it uses the bound."
+    otherwise: inherit
+
+  - id: live.simp.vis-update
+    fields: [visUpdate]
+    outcomes:
+      - id: called
+        when: { written: 4.1f }
+        crash: { from: play, by: reset }
+        report: "{object} crashes the game at a reset, if not before"
+        status: observed
+        evidence:
+          - "exe xbox 0x16B761: the entity reset calls the function, which is 4.1f, for a SIMP"
+          - "run c31-visupdate-a1"
+    otherwise: inherit

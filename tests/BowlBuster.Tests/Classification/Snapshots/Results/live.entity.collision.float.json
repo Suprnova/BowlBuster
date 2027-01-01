@@ -148,19 +148,12 @@
       "rule": "live.entity.frame",
       "outcome": "other",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.frame",
-          "outcome": "other"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
@@ -208,8 +201,8 @@
           "outcome": "float"
         },
         "suspect": {
-          "from": "play",
-          "by": "reset"
+          "from": "event",
+          "by": "event"
         }
       },
       "status": null,

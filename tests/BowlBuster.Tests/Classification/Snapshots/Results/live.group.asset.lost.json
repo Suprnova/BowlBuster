@@ -95,20 +95,13 @@
       "rule": "live.group.asset",
       "outcome": "lost",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.group.asset",
-          "outcome": "lost"
-        },
-        "suspect": {
-          "from": "event",
-          "by": "event"
-        }
+      "crash": {
+        "from": "event",
+        "by": "event"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x006CE760",
@@ -146,19 +139,12 @@
       "rule": "live.group.items",
       "outcome": "lost",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.group.items",
-          "outcome": "lost"
-        },
-        "suspect": {
-          "from": "event",
-          "by": "event"
-        }
+      "crash": {
+        "from": "event",
+        "by": "event"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

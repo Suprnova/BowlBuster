@@ -97,20 +97,13 @@
               "at": "now"
             }
           ],
-          "crash": null,
-          "unknown": {
-            "reason": "suspected-crash",
-            "key": {
-              "rule": "live.base.unfindable",
-              "outcome": "ring"
-            },
-            "suspect": {
-              "from": "reset",
-              "by": "reset"
-            }
+          "crash": {
+            "from": "reset",
+            "by": "reset"
           },
-          "status": "derived",
-          "traced": true,
+          "unknown": null,
+          "status": "observed",
+          "traced": false,
           "values": {
             "value": "0x00000000",
             "original": "0x00B44770",
@@ -191,20 +184,13 @@
           "rule": "live.base.lookup-invalid",
           "outcome": "ring",
           "effects": [],
-          "crash": null,
-          "unknown": {
-            "reason": "suspected-crash",
-            "key": {
-              "rule": "live.base.lookup-invalid",
-              "outcome": "ring"
-            },
-            "suspect": {
-              "from": "reset",
-              "by": "reset"
-            }
+          "crash": {
+            "from": "reset",
+            "by": "reset"
           },
-          "status": "derived",
-          "traced": true,
+          "unknown": null,
+          "status": "observed",
+          "traced": false,
           "values": {
             "value": "0x40833333",
             "original": "0x00B44980",

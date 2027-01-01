@@ -17,10 +17,12 @@ rules:
         status: derived
         evidence: ["exe xbox 0x194B49: the unload skips a null type record"]
       - id: float
-        unknown: suspected-crash
-        suspect: { from: exit, by: exit }
-        report: "suspected crash as the scene is unloaded"
-        notes: "The unload reads +0x20 of it for every asset (0x194B4D)."
+        crash: { from: exit, by: exit }
+        report: "the game crashes as the scene is unloaded"
+        status: observed
+        evidence:
+          - "exe xbox 0x194B4D: the unload reads +0x20 of the type record of every asset"
+          - "run c58-dir-typeinfo-a1"
 
   - id: asset-dir.data
     fields: [data]

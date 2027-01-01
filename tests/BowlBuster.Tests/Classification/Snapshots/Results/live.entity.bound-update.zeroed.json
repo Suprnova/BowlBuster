@@ -98,19 +98,12 @@
       "rule": "live.entity.grid-links",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.grid-links",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
@@ -152,19 +145,12 @@
       "rule": "live.entity.grid-links",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.grid-links",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
@@ -206,19 +192,12 @@
       "rule": "live.entity.grid-links",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.grid-links",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

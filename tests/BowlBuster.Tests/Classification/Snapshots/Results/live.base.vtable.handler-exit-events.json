@@ -144,19 +144,12 @@
       "rule": "live.base.vtable",
       "outcome": "handler-exit-events",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.base.vtable",
-          "outcome": "handler-exit-events"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "leave"
-        }
+      "crash": {
+        "from": "play",
+        "by": "leave"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

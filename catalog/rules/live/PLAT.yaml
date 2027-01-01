@@ -11,9 +11,12 @@ rules:
     fields: [asset]
     outcomes:
       - id: lost
-        unknown: suspected-crash
-        suspect: { from: play, by: play }
-        report: "suspected crash on {object}'s next frame, when the game reads its asset"
+        crash: { from: play, by: play }
+        report: "{object} crashes the game on its next frame, when the game reads its asset"
+        status: observed
+        evidence:
+          - "exe xbox 0x16C05E: a moving platform's update reads the asset through the pointer"
+          - "run c28-plat-asset-a1"
 
   - id: live.platform.destructible
     fields: [destructible]
@@ -22,11 +25,11 @@ rules:
         when: { written: 4.1f, entity.update: shared }
         crash: { from: play, by: play }
         report: "{object} crashes the game on the next frame, when it's updated as something that can be destroyed"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x6DF2C: a platform's update passes any pointer that isn't null to 0x3AE80"
           - "exe xbox 0x3AE88: which reads +0x20 of it"
+          - "run c24-plat-destructible-a1"
       - id: float
         when: { written: 4.1f }
         unknown: suspected-crash

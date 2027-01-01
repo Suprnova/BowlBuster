@@ -99,20 +99,13 @@
       "rule": "live.entity.move",
       "outcome": "called",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.move",
-          "outcome": "called"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00058470",
@@ -210,20 +203,13 @@
       "rule": "live.entity.frame",
       "outcome": "read",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.frame",
-          "outcome": "read"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00B06BB0",

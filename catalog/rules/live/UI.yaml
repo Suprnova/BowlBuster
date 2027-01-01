@@ -12,10 +12,13 @@ rules:
     outcomes:
       - id: float
         when: { written: 4.1f }
-        unknown: suspected-crash
-        suspect: { from: play, by: play }
-        report: "suspected crash on the next frame {object} is active"
-        notes: "The frame's UI pass (0x131B40) calls through the pointer (0x12E67C), and so does the element's event handler (0x12E739)."
+        crash: event
+        report: "{object} crashes the game on the next frame it is active, or at its next event"
+        status: observed
+        evidence:
+          - "exe xbox 0x12E67C: the frame's UI pass calls through the pointer, which is 4.1f"
+          - "exe xbox 0x12E739: and so does the element's event handler"
+          - "run c29-ui-custom-a1"
       - id: zeroed
         unknown: untraced-reader
         report: "{object} loses its custom logic: what that changes isn't traced"

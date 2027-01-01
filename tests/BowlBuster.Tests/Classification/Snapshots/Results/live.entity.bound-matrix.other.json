@@ -94,19 +94,19 @@
       },
       "written": "4.1f",
       "write": "whole",
-      "rule": "live.entity.bound-matrix",
-      "outcome": "other",
+      "rule": "live.simp.bound-matrix",
+      "outcome": "until-reset",
       "effects": [],
       "crash": null,
       "unknown": {
         "reason": "suspected-crash",
         "key": {
-          "rule": "live.entity.bound-matrix",
-          "outcome": "other"
+          "rule": "live.simp.bound-matrix",
+          "outcome": "until-reset"
         },
         "suspect": {
-          "from": "play",
-          "by": "reset"
+          "from": "event",
+          "by": "event"
         }
       },
       "status": null,
@@ -116,7 +116,10 @@
         "original": "0x00A8D430",
         "source": "capture"
       },
-      "conditions": {},
+      "conditions": {
+        "bound.is-box": "true",
+        "entity.update": "none"
+      },
       "hypotheses": [],
       "affected": []
     },

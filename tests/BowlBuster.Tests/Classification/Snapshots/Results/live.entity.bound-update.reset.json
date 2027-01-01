@@ -289,19 +289,12 @@
       "rule": "live.entity.bound-update",
       "outcome": "reset",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.bound-update",
-          "outcome": "reset"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

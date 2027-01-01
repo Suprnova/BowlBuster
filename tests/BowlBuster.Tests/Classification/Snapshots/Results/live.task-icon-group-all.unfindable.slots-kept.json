@@ -177,19 +177,12 @@
           "rule": "live.base.lookup-invalid",
           "outcome": "pad",
           "effects": [],
-          "crash": null,
-          "unknown": {
-            "reason": "suspected-crash",
-            "key": {
-              "rule": "live.base.lookup-invalid",
-              "outcome": "pad"
-            },
-            "suspect": {
-              "from": "event",
-              "by": "event"
-            }
+          "crash": {
+            "from": "event",
+            "by": "event"
           },
-          "status": null,
+          "unknown": null,
+          "status": "observed",
           "traced": false,
           "values": {
             "value": "0x40833333",

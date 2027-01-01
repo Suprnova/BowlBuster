@@ -191,22 +191,15 @@
       },
       "written": "4.1f",
       "write": "whole",
-      "rule": "live.entity.vis-update",
-      "outcome": "float",
+      "rule": "live.simp.vis-update",
+      "outcome": "called",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.vis-update",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
@@ -248,20 +241,13 @@
       "rule": "live.entity.model",
       "outcome": "read",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.model",
-          "outcome": "read"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00A95960",
@@ -302,19 +288,12 @@
       "rule": "live.entity.collision-model",
       "outcome": "every-frame",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.collision-model",
-          "outcome": "every-frame"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

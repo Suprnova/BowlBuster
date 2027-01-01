@@ -92,19 +92,12 @@
       "rule": "live.platform.asset",
       "outcome": "lost",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.platform.asset",
-          "outcome": "lost"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

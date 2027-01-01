@@ -240,20 +240,13 @@
       "rule": "live.base.event-handler",
       "outcome": "other-events",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.base.event-handler",
-          "outcome": "other-events"
-        },
-        "suspect": {
-          "from": "event",
-          "by": "event"
-        }
+      "crash": {
+        "from": "event",
+        "by": "event"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00146B60",
@@ -291,19 +284,12 @@
       "rule": "live.base.asset",
       "outcome": "lost",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.base.asset",
-          "outcome": "lost"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "reset"
-        }
+      "crash": {
+        "from": "play",
+        "by": "reset"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",

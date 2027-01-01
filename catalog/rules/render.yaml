@@ -56,7 +56,8 @@ rules:
         when: { render.bucket-add: above-heap }
         effects: [{ kind: none }]
         report: "S lies above this load's heap: the write falls on memory no live object uses"
-        status: modelled
+        status: observed
+        evidence: ["run a-chain-tr03-fb01x11-gg02-2-a1"]
       - id: no-original-bytes
         when: { render.bucket-add: no-original-bytes }
         unknown: no-original-bytes

@@ -185,20 +185,13 @@
           "rule": "live.base.lookup-invalid",
           "outcome": "manliness-point",
           "effects": [],
-          "crash": null,
-          "unknown": {
-            "reason": "suspected-crash",
-            "key": {
-              "rule": "live.base.lookup-invalid",
-              "outcome": "manliness-point"
-            },
-            "suspect": {
-              "from": "reset",
-              "by": "reset"
-            }
+          "crash": {
+            "from": "reset",
+            "by": "reset"
           },
-          "status": "derived",
-          "traced": true,
+          "unknown": null,
+          "status": "observed",
+          "traced": false,
           "values": {
             "value": "0x40833333",
             "original": "0x00A10BC0",

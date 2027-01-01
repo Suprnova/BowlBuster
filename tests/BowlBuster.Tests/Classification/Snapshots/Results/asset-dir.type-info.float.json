@@ -93,19 +93,12 @@
       "rule": "asset-dir.type-info",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "asset-dir.type-info",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "exit",
-          "by": "exit"
-        }
+      "crash": {
+        "from": "exit",
+        "by": "exit"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
