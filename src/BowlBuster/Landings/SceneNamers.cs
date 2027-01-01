@@ -16,10 +16,10 @@ internal sealed class PointerArrayNamer(RegionNamer namer, string array) : IBloc
     /// <summary>
     /// Names what the pointer at an offset of a block points at, in the same load.
     /// </summary>
-    /// <returns>The name, or <see langword="null"/> when there's no capture, the pointer is null, or it points at no other live block.</returns>
+    /// <returns>The name, or <see langword="null"/> when there's no capture, the pointer is null, or it points at no live block or into a pointer array, which holds no live base.</returns>
     internal static RegionName? Target(RegionNamer namer, PlacedBlock block, uint offset, NamingContext context) =>
         context.Load?.Capture?.WordAt(block.Request.Address + (offset & ~3u)) is { } pointer and not 0
-        && context.BlockAt(block.Position, pointer) is { } held && held != block
+        && context.BlockAt(block.Position, pointer) is { } held && !namer.IsPointerArray(held)
             ? namer.Name(held, pointer - held.Request.Address, context)
             : null;
 }

@@ -20,6 +20,15 @@ public class SceneNamersTests
     private static RegionName? Name(PlacedBlock block, uint offset, ILoadCapture? capture = null, IReadOnlyList<PlacedBlock>? live = null) =>
         new RegionNamer(Platform, null).Name(new LandingRegion(RegionKind.Block, block, offset), new LoadContext(capture, []), live ?? [block]);
 
+    private static void AssertNoTargets(uint firstSite, uint secondSite)
+    {
+        const uint second = Address + 0x10;
+        PlacedBlock[] arrays = [Block(Address, 8, firstSite), Block(second, 8, secondSite)];
+        ByteCapture capture = new ByteCapture(Address, 0x20).Word(Address, second).Word(second, Address);
+
+        Assert.All(arrays, array => Assert.Null(Assert.IsType<PointerEntryName>(Name(array, 0, capture, arrays)).Target));
+    }
+
     [Fact]
     public void Name_InTheScene_NamesTheField() =>
         Assert.Equal(new SceneName(0x72, Scene.Scene.FieldAt(0x70)), Name(Block(Address, 0x4F0, Scene.SceneSite), 0x72));
@@ -93,6 +102,21 @@ public class SceneNamersTests
         int?[] owners = [.. lists.Select(list => ((LiveObjectName?)Assert.IsType<PointerEntryName>(namer.Name(list, 0, context)).Owner)?.Element)];
 
         Assert.Equal([1, 0, null], owners);
+    }
+
+    [Fact]
+    public void Name_PointerArraysThatPointAtEachOther_HaveNoTarget() => AssertNoTargets(0x18BE47, 0x18BE94);
+
+    [Fact]
+    public void Name_PointerArrayAndGroupItemsThatPointAtEachOther_HaveNoTarget() => AssertNoTargets(0x18BE47, Scene.GroupItemsSite);
+
+    [Fact]
+    public void Name_PointerArrayThatPointsAtItself_HasNoTarget()
+    {
+        PlacedBlock array = Block(Address, 8, 0x18BE47);
+        ByteCapture capture = new ByteCapture(Address, 0x10).Word(Address, Address + 4);
+
+        Assert.Equal(new PointerEntryName("dyns", 0, null), Name(array, 0, capture));
     }
 
     [Fact]

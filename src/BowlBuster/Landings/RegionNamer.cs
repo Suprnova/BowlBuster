@@ -62,6 +62,8 @@ public sealed class RegionNamer
 
     internal NamingContext ContextOf(LoadContext? load, IReadOnlyList<PlacedBlock> live) => new(layers, load, live, bootArchives);
 
+    internal bool IsPointerArray(PlacedBlock block) => namers.GetValueOrDefault(block.Request.Caller) is PointerArrayNamer or GroupItemsNamer;
+
     internal RegionName Name(PlacedBlock block, uint offset, NamingContext context) =>
         namers.TryGetValue(block.Request.Caller, out IBlockNamer? namer) && namer.Name(block, offset, context) is { } name
             ? name
