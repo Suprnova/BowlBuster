@@ -10,7 +10,38 @@ namespace BowlBuster.Classification;
 /// <param name="Landing">The landing.</param>
 /// <param name="Render">The render path's classification.</param>
 /// <param name="Fields">One classification per touched field, in address order.</param>
-public sealed record LandingClassification(Landing Landing, RenderClassification Render, IReadOnlyList<FieldClassification> Fields);
+public sealed record LandingClassification(Landing Landing, RenderClassification Render, IReadOnlyList<FieldClassification> Fields)
+{
+    /// <summary>
+    /// Everything the landing does: the render path's ruling, each field's, and that of each object a lookup slot loses.
+    /// </summary>
+    public IEnumerable<Ruling> Rulings => [Render, .. Fields, .. Fields.SelectMany(static touched => touched.Affected)];
+
+    /// <summary>
+    /// Whether the load can be a filler: the worst rating of its <see cref="Rulings"/>.
+    /// </summary>
+    public LandingRating Rating => Rulings.Max(static ruling => ruling.Rating);
+
+    /// <summary>
+    /// Whether the level's saved state is read out of step if the load resets.
+    /// </summary>
+    public bool ShiftsSave => Rulings.Any(static ruling => ruling.Effects.Any(static effect => effect.Kind is Effect.StreamShiftKind));
+}
+
+/// <summary>
+/// Whether a load can be passed through, as a filler is: played without a reset, then left.
+/// </summary>
+public enum LandingRating
+{
+    /// <summary>Nothing happens unless the load resets.</summary>
+    Clean,
+
+    /// <summary>Something the landing does isn't known.</summary>
+    Unknown,
+
+    /// <summary>The landing crashes, may crash, or changes something without a reset.</summary>
+    Unsafe,
+}
 
 /// <summary>
 /// What a landing does to a field or to the render path: by a rule's outcome, or by the engine's own verdict.
@@ -37,6 +68,17 @@ public abstract record Ruling
 
     /// <summary>What isn't known, or <see langword="null"/>.</summary>
     public UnknownResult? Unknown { get; init; }
+
+    /// <summary>
+    /// What the ruling alone makes of the load. A suspected crash counts as a crash, and an effect at a reset as none.
+    /// </summary>
+    public LandingRating Rating => this switch
+    {
+        { Crash: not null } or { Unknown.Reason: RuleReader.SuspectedCrash } => LandingRating.Unsafe,
+        _ when Effects.Any(static effect => effect is { Kind: not Effect.NoneKind, At: not EffectTime.Reset }) => LandingRating.Unsafe,
+        { Unknown: not null } => LandingRating.Unknown,
+        _ => LandingRating.Clean,
+    };
 
     /// <summary>What backs the outcome's claim, or <see langword="null"/> when it claims nothing.</summary>
     public OutcomeStatus? Status { get; init; }

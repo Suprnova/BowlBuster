@@ -130,6 +130,9 @@ public sealed record Effect(string Kind, EffectTime? At)
     /// <summary>The kind of the effect that nothing changes.</summary>
     public const string NoneKind = "none";
 
+    /// <summary>The kind of the effect that puts a level's saved state out of step.</summary>
+    public const string StreamShiftKind = "stream-shift";
+
     /// <summary>The effect that nothing changes.</summary>
     public static Effect None { get; } = new(NoneKind, null);
 }

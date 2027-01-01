@@ -58,7 +58,7 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
     {
         ArgumentNullException.ThrowIfNull(classification);
 
-        Ruling[] rulings = [classification.Render, .. classification.Fields, .. classification.Fields.SelectMany(static field => field.Affected)];
+        Ruling[] rulings = [.. classification.Rulings];
         string[] counts =
         [
             .. Count(rulings.Sum(static ruling => Kinds(ruling).Count()), "effect", "effects"),
