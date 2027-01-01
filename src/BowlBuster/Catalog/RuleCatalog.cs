@@ -69,6 +69,14 @@ public sealed class RuleCatalog
     public string Hash => field ??= ComputeHash();
 
     /// <summary>
+    /// The SHA-256 of what decides which outcome applies to a field, as lower-case hexadecimal: the subtypes, what each
+    /// rule claims, and its outcomes' order and conditions. It leaves out what an outcome says (its effects, crash,
+    /// unknown, status and evidence) and the hypotheses' conditions, so while it is unchanged a landing's fields select
+    /// the same rules and outcomes.
+    /// </summary>
+    public string MatchHash => field ??= ComputeMatchHash();
+
+    /// <summary>
     /// Loads the catalog in a directory: <c>vocabulary.yaml</c>, <c>types.yaml</c> when there is one, every
     /// <c>rules/**/*.yaml</c> and every <c>hypotheses/*.yaml</c>.
     /// </summary>
@@ -182,16 +190,30 @@ public sealed class RuleCatalog
         {
             ["effectKinds"] = Strings(Vocabulary.EffectKinds.Keys),
             ["unknownReasons"] = Strings(Vocabulary.UnknownReasons.Keys),
-            ["subtypes"] = new JsonArray([.. Names.Discriminators
-                .OrderBy(static by => by.Region, StringComparer.Ordinal).ThenBy(static by => by.Type, StringComparer.Ordinal)
-                .Select(static by => new JsonObject { ["region"] = by.Region, ["type"] = by.Type, ["by"] = by.Field, ["values"] = by.Values?.Name })]),
-            ["rules"] = new JsonArray([.. Rules.OrderBy(static rule => rule.Id, StringComparer.Ordinal).Select(RuleNode)]),
+            ["subtypes"] = SubtypesNode(),
+            ["rules"] = new JsonArray([.. Rules.OrderBy(static rule => rule.Id, StringComparer.Ordinal).Select(static rule => RuleNode(rule, OutcomeNode))]),
             ["hypotheses"] = new JsonArray([.. Hypotheses.OrderBy(static hypothesis => hypothesis.Id, StringComparer.Ordinal).Select(HypothesisNode)]),
         };
-        return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(catalog.ToJsonString())));
+        return HashOf(catalog);
     }
 
-    private static JsonObject RuleNode(Rule rule) => new()
+    /// <remarks>
+    /// The hypotheses' claims count because a claim on a subtype's field decides whether an unread subtype is an unknown.
+    /// </remarks>
+    private string ComputeMatchHash() => HashOf(new JsonObject
+    {
+        ["subtypes"] = SubtypesNode(),
+        ["rules"] = new JsonArray([.. Rules.OrderBy(static rule => rule.Id, StringComparer.Ordinal).Select(static rule => RuleNode(rule, MatchNode))]),
+        ["claims"] = Strings(Hypotheses.Select(static hypothesis => ClaimNode(hypothesis).ToJsonString()).Distinct()),
+    });
+
+    private static string HashOf(JsonObject node) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(node.ToJsonString())));
+
+    private JsonArray SubtypesNode() => new([.. Names.Discriminators
+        .OrderBy(static by => by.Region, StringComparer.Ordinal).ThenBy(static by => by.Type, StringComparer.Ordinal)
+        .Select(static by => new JsonObject { ["region"] = by.Region, ["type"] = by.Type, ["by"] = by.Field, ["values"] = by.Values?.Name })]);
+
+    private static JsonObject RuleNode(Rule rule, Func<Outcome, JsonObject> outcomeNode) => new()
     {
         ["id"] = rule.Id,
         ["region"] = rule.Region,
@@ -201,7 +223,20 @@ public sealed class RuleCatalog
         ["covers"] = rule.Covers,
         ["shows"] = new JsonArray([.. rule.Shows.Select(static name => (JsonNode)name)]),
         ["inherits"] = rule.Inherits,
-        ["outcomes"] = new JsonArray([.. rule.Outcomes.Select(OutcomeNode)]),
+        ["outcomes"] = new JsonArray([.. rule.Outcomes.Select(outcomeNode)]),
+    };
+
+    private static JsonObject MatchNode(Outcome outcome) => new()
+    {
+        ["id"] = outcome.Id,
+        ["when"] = WhenNode(outcome.When),
+    };
+
+    private static JsonObject ClaimNode(Hypothesis hypothesis) => new()
+    {
+        ["region"] = hypothesis.Region,
+        ["type"] = hypothesis.Type.Name,
+        ["fields"] = Strings(hypothesis.Fields),
     };
 
     private static JsonObject OutcomeNode(Outcome outcome) => new()

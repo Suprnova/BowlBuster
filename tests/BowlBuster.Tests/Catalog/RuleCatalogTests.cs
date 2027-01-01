@@ -166,4 +166,64 @@ public class RuleCatalogTests
     [InlineData("fields: [count]", "fields: [count]\n    shows: [persistence.width]")]
     public void Hash_ChangedClassification_Changes(string text, string with) =>
         Assert.NotEqual(Create(Counter).Hash, Create(Counter.Replace(text, with, StringComparison.Ordinal)).Hash);
+
+    [Theory]
+    [InlineData("report: \"{object} runs out\"", "report: \"{object} expires\"")]
+    [InlineData("kind: counter-expiry, at: event", "kind: counter-expiry, at: now")]
+    [InlineData("status: modelled", "status: derived, evidence: ['exe xbox 0x10: reads it']")]
+    [InlineData("unknown: untraced-reader", "unknown: no-predicate")]
+    [InlineData("status: modelled", "status: observed, evidence: ['run r1'], crash: event")]
+    public void MatchHash_ChangedOutcomeContent_IsUnchanged(string text, string with)
+    {
+        RuleCatalog before = Create(Counter);
+        RuleCatalog after = Create(Counter.Replace(text, with, StringComparison.Ordinal));
+
+        Assert.Equal(before.MatchHash, after.MatchHash);
+    }
+
+    [Theory]
+    [InlineData("[zero, both]", "[zero]")]
+    [InlineData("id: zeroed", "id: cleared")]
+    [InlineData("fields: [count]", "fields: [count]\n    object: COUNTER_01")]
+    [InlineData("fields: [count]", "fields: [count]\n    shows: [persistence.width]")]
+    public void MatchHash_ChangedMatching_Changes(string text, string with) =>
+        Assert.NotEqual(Create(Counter).MatchHash, Create(Counter.Replace(text, with, StringComparison.Ordinal)).MatchHash);
+
+    [Fact]
+    public void MatchHash_OutcomesInAnotherOrder_Changes()
+    {
+        const string First = "- { id: zeroed, when: { written: zero }, unknown: untraced-reader, report: r }";
+        const string Second = "- { id: both, when: { written: both }, unknown: untraced-reader, report: r }";
+        static string File(string first, string second) => $$"""
+            region: live
+            type: CNTR
+            rules:
+              - id: live.counter.count
+                fields: [count]
+                outcomes:
+                  {{first}}
+                  {{second}}
+                  - { id: other, unknown: untraced-reader, report: r }
+            """;
+
+        Assert.NotEqual(Create(File(First, Second)).MatchHash, Create(File(Second, First)).MatchHash);
+    }
+
+    [Fact]
+    public void MatchHash_AnotherSubtype_Changes()
+    {
+        CatalogNames plain = new(PlatformProfile.XboxNtscU);
+
+        Assert.NotEqual(RuleCatalog.Create(vocabulary, plain, [], []).MatchHash, RuleCatalog.Create(vocabulary, names, [], []).MatchHash);
+    }
+
+    [Theory]
+    [InlineData("when: { written: zero }", "when: { written: both }", true)]
+    [InlineData("fields: [count]", "fields: [state]", false)]
+    public void MatchHash_ChangedHypothesis_ChangesOnlyWithItsClaim(string text, string with, bool same)
+    {
+        string Hash(string yaml) => RuleCatalog.Create(vocabulary, names, [], [Hypothesis.ReadFile(new StringReader(yaml), names, "counter-expiry-links.yaml")]).MatchHash;
+
+        Assert.Equal(same, Hash(CounterHypothesis) == Hash(CounterHypothesis.Replace(text, with, StringComparison.Ordinal)));
+    }
 }
