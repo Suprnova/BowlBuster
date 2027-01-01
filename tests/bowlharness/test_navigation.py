@@ -1,3 +1,4 @@
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -446,7 +447,9 @@ def test_start_is_sent_anyway_when_the_player_never_recovers(tmp_path: Path) -> 
     level(game, "ORIG", 1)
     polls(game, stall + 40, control_off=1)
 
-    _, manifest = drive(game, tmp_path, route("ORIG", ("ORIG", 1, 1)))
+    session, _ = drive(game, tmp_path, route("ORIG", ("ORIG", 1, 1)))
+    session.stop()
 
+    manifest = json.loads((tmp_path / "out" / "s-1" / "manifest.json").read_text())
     start = manifest["input_ledger"][0]
     assert (start["button"], start["sent_frame"] >= manifest["steps"][0]["frame"] + stall) == ("start", True)

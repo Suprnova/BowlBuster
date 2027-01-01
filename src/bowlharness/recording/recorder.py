@@ -422,13 +422,13 @@ class Recorder:
     def log_press(self, row: dict[str, Any]) -> None:
         """Logs a press the harness gave or a person made: in the input ledger and as a ``press`` event.
 
-        A press that is not the harness's own marks the run attended.
+        A press that is not the harness's own marks the run attended. The manifest on disk gets the row the next time
+        it is written, at the latest when the recording ends.
         """
         if row["source"] != "harness":
             self.attend()
         self._manifest.input_ledger.append(row)
         self._emit("press", button=row["button"], mask=row["mask"], source=row["source"], polls=row["polls"])
-        self._manifest.write(self._manifest_path)
 
     def _arm_crash_detection(self) -> None:
         """Breaks on the bugcheck functions, as soon as the kernel is loaded: at once, or when the title starts."""

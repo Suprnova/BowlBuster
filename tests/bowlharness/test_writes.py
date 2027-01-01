@@ -56,6 +56,20 @@ def test_a_write_is_an_event_and_a_ledger_row_with_its_old_and_new_bytes(tmp_pat
     ]
 
 
+def test_a_write_is_in_the_manifest_on_disk_as_soon_as_it_is_made(tmp_path: Path) -> None:
+    game = ScriptedGame()
+    game.scene_init("ORIG", 2)
+    game.watch(SPHERE, 0x5C0500)
+    target = game.build()
+    recorder = Recorder(target, game.profile, tmp_path, "run-1", Options())
+    recorder.start("attach")
+    target.run()
+
+    recorder.write("bowl-storage", "sphere", SPHERE, struct.pack("<I", 0x5C1000))
+
+    assert [row["new"] for row in manifest(tmp_path)["write_ledger"]] == ["00105c00"]
+
+
 def test_the_write_reaches_the_guest_at_the_stop_it_was_made_at(tmp_path: Path) -> None:
     game = ScriptedGame()
     game.scene_init("ORIG", 2)

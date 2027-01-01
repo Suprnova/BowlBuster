@@ -47,6 +47,19 @@ def test_a_press_is_held_for_six_polls_and_released_for_six(tmp_path: Path) -> N
     assert target.writes == [(PAD_STATE, pad_state(BUTTONS.a))] * 6 + [(PAD_STATE, pad_state(BUTTONS.b))] * 6
 
 
+def test_a_press_reaches_the_manifest_on_disk_when_the_recording_ends(tmp_path: Path) -> None:
+    game = ScriptedGame()
+    polls(game, 20)
+    recorder, target, driver = start(game, tmp_path)
+    driver.press("a")
+
+    target.run()
+
+    during = json.loads((tmp_path / "manifest.json").read_text())["input_ledger"]
+    ended = manifest(recorder, tmp_path)["input_ledger"]
+    assert (during, [row["button"] for row in ended]) == ([], ["a"])
+
+
 def test_the_only_writes_are_to_the_controller_state_while_a_press_is_held(tmp_path: Path) -> None:
     game = ScriptedGame()
     polls(game, 20)
