@@ -18,10 +18,13 @@ rules:
         evidence: ["exe xbox 0x1866AD: the allocation writes the field"]
       - id: no-skeleton
         when: { written: 4.1f, model.has-skeleton: false }
-        unknown: suspected-crash
-        suspect: { from: play, by: reset }
-        report: "suspected crash when the game next works out how big {block} is, at the latest at a reset"
-        notes: "The model now claims bones it doesn't have: 0x182E63 goes on to 0x1B6FB0, which looks for its skeleton and reads through what it finds (0x1B6FEE)."
+        crash: { from: play, by: reset }
+        report: "the game crashes when it next works out how big {block} is, at the latest at a reset"
+        status: observed
+        evidence:
+          - "exe xbox 0x182E63: the model now claims bones, so the bound is fitted to its skeleton"
+          - "exe xbox 0x1B6FEE: which it doesn't have, and the search reads through what it finds"
+          - "run g-model-pointers-gg02-a1"
       - id: disappears
         when: { model.visibility: disappears }
         effects: [{ kind: visibility-changed, at: now }]
@@ -54,10 +57,13 @@ rules:
         unknown: untraced-reader
         report: "the same landing stops {block} being drawn: what else reads this isn't traced"
       - id: drawn
-        unknown: suspected-crash
-        suspect: view
-        report: "suspected crash as soon as {block} is drawn"
-        notes: "The render reads through both (0x18402A, 0x1840CC)."
+        crash: view
+        report: "the game crashes as soon as {block} is drawn"
+        status: observed
+        evidence:
+          - "exe xbox 0x18402A: the render reads through data"
+          - "exe xbox 0x1840CF: and through bucket"
+          - "run h-model-bucket-a1"
 
   - id: model.matrix
     fields: [mat]
@@ -77,9 +83,13 @@ rules:
         unknown: untraced-reader
         report: "the same landing stops {block} being drawn: what else reads this isn't traced"
       - id: drawn
-        unknown: suspected-crash
-        suspect: view
-        report: "suspected crash as soon as {block} is drawn"
+        crash: view
+        report: "the game crashes as soon as {block} is drawn"
+        status: observed
+        evidence:
+          - "exe xbox 0x183A83: the render hands the matrix on to work out the bounding sphere"
+          - "exe xbox 0x1CD8F4: which reads through it"
+          - "run h-model-matrix-a1"
 
   - id: model.bucket-next
     fields: [bucketNext]

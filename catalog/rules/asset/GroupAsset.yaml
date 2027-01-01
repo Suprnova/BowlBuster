@@ -18,16 +18,17 @@ rules:
         status: derived
         evidence: ["exe xbox 0x16EBCE: the handler reads the item count from the asset at every event, and stops at once when it is 0"]
       - id: float
-        unknown: suspected-crash
-        suspect: event
-        report: "suspected crash at the next event that reaches {object} while it is enabled"
+        crash: event
+        report: "{object} crashes the game at one of the next events that reach it while it is enabled"
         explanation: >
           The two fields share a word, so the group ends up with 13,107 items and picks one at random. Nearly every pick
           is past the end of its real items, where the game takes whatever it finds for an object.
-        notes: >
-          The handler reads the flags from the asset, and bit 0 has it pick an item at random (0x16EAD8) out of the
-          asset's item count (0x16EAE7), from an array sized for the count the scene was built with (0x176461). A pick
-          that finds a null does nothing (0x16EBF5).
+        status: observed
+        evidence:
+          - "exe xbox 0x16EAD8: bit 0 of the asset's flags has the handler pick an item at random"
+          - "exe xbox 0x16EAE7: out of the asset's item count, from an array sized for the count the scene was built with (0x176461)"
+          - "exe xbox 0x16EB83: and read through what it picks; a pick that finds a null does nothing (0x16EB7F)"
+          - "run g-group-count-a1"
 
   - id: asset.group.items
     fields: ["Items[]"]

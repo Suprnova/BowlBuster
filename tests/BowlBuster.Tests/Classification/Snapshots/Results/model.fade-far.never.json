@@ -92,19 +92,12 @@
       "rule": "model.matrix",
       "outcome": "drawn",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "model.matrix",
-          "outcome": "drawn"
-        },
-        "suspect": {
-          "from": "view",
-          "by": "view"
-        }
+      "crash": {
+        "from": "view",
+        "by": "view"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
