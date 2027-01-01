@@ -19,6 +19,9 @@ namespace BowlBuster.Discs;
 /// <see cref="PlatformProfile.LayerRounding"/>. An asset directory comes from the same allocator, so a block that doesn't
 /// match has no answer.
 /// </para>
+/// <para>
+/// Threads can share one, which reads and keeps each archive once for all of them.
+/// </para>
 /// </remarks>
 /// <param name="root">The extracted disc's root directory.</param>
 /// <param name="profile">The platform whose build the disc holds.</param>
@@ -29,6 +32,7 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
 
     private readonly Platform platform = AssetFormat.PlatformOf(profile);
 
+    private readonly Lock reading = new();
     private readonly Dictionary<string, AssetView?> views = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, IReadOnlyList<AssetRef>?> directories = new(StringComparer.OrdinalIgnoreCase);
 
@@ -44,6 +48,8 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     /// <inheritdoc/>
     public RegionName? Name(LayerId layer, uint blockSize, uint offset)
     {
+        using Lock.Scope scope = reading.EnterScope();
+
         if (offset >= blockSize || Match(layer, blockSize) is not { Layout: { Entries.Count: > 0 } layout }) return null;
 
         if (layout.Locate(offset) is not { } location)
@@ -60,6 +66,8 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     public AssetRef? FindAsset(IReadOnlyList<string> archives, uint id)
     {
         ArgumentNullException.ThrowIfNull(archives);
+        using Lock.Scope scope = reading.EnterScope();
+
         return archives
             .Select(archive => ViewOf(archive)?.Index.Find(new AssetId(id)))
             .OfType<Asset>()
@@ -70,6 +78,8 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     /// <inheritdoc/>
     public IReadOnlyList<AssetRef>? DirectoryOf(string archive)
     {
+        using Lock.Scope scope = reading.EnterScope();
+
         if (directories.TryGetValue(archive, out var known)) return known;
 
         return directories[archive] = ViewOf(archive) is { } view
@@ -96,6 +106,8 @@ public sealed class DiscLayers(string root, PlatformProfile profile) : ILayerSou
     /// </summary>
     internal (ReadOnlyMemory<byte> Image, LayerLayout Layout)? Match(LayerId layer, uint blockSize)
     {
+        using Lock.Scope scope = reading.EnterScope();
+
         if (ViewOf(layer.Archive) is not { } view || layer.Layer < 0 || layer.Layer >= view.Layers.Count) return null;
 
         var image = view.GetLayerImage(layer.Layer);

@@ -62,10 +62,11 @@ internal static class FindCommand
 
         return RecordingInputs.WithFolder(named, disc, rules.Vocabulary, error, (folder, recordings) =>
         {
+            DiscLayers? layers = disc is null ? null : new(disc.FullName, profile);
             LandingSearch search = new(
                 profile,
                 folder.Library,
-                () => new ChainSimulator(profile, folder.Library, folder, disc is null ? null : new DiscLayers(disc.FullName, profile)),
+                () => new ChainSimulator(profile, folder.Library, folder, layers),
                 new Classifier(rules, profile));
             string[] targets = [.. search.Targets(hypotheses).Select(key => new LevelStep(rules.Vocabulary.ResolveLevel(key.Scene), key.Costumes).ToString())];
             if (search.Origins is [] || targets is [])

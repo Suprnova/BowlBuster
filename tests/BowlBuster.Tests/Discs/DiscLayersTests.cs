@@ -48,10 +48,12 @@ public sealed class DiscLayersTests : IDisposable
         archive.Save(stream);
     }
 
-    private short? InitialValue(LayerId layer, uint blockSize = BlockSize)
+    private short? InitialValue(LayerId layer, uint blockSize = BlockSize) => InitialValue(layers, layer, blockSize);
+
+    private static short? InitialValue(DiscLayers disc, LayerId layer, uint blockSize = BlockSize)
     {
         Span<byte> bytes = stackalloc byte[2];
-        return layers.TryRead(layer, blockSize, 8, bytes) ? BitConverter.ToInt16(bytes) : null;
+        return disc.TryRead(layer, blockSize, 8, bytes) ? BitConverter.ToInt16(bytes) : null;
     }
 
     [Fact]
@@ -203,4 +205,31 @@ public sealed class DiscLayersTests : IDisposable
     [Fact]
     public void Constructor_PlatformWithNoEvilHopPlatform_ThrowsArgumentException() =>
         Assert.Throws<ArgumentException>(() => new DiscLayers(disc.FullName, Platform with { Platform = "gamecube" }));
+
+    [Fact]
+    public async Task EveryRead_FromManyThreadsAtOnce_AnswersAsFromOneAndReadsAnArchiveOnce()
+    {
+        const int threads = 8;
+        LayerId layer = new("MN\\MNUI", 0);
+        (short?, RegionName?, AssetRef?) expected = (InitialValue(layer), layers.Name(layer, BlockSize, 8), layers.FindAsset(["B1\\B101.HOP"], 2));
+
+        for (int round = 0; round < 50; round++)
+        {
+            DiscLayers shared = new(disc.FullName, Platform);
+            using Barrier start = new(threads);
+
+            var answers = await Task.WhenAll(Enumerable.Range(0, threads).Select(_ => Task.Factory.StartNew(
+                () =>
+                {
+                    start.SignalAndWait();
+                    return (Read: (InitialValue(shared, layer), shared.Name(layer, BlockSize, 8), shared.FindAsset(["B1\\B101.HOP"], 2)), Directory: shared.DirectoryOf("MN\\MNUI"));
+                },
+                TestContext.Current.CancellationToken,
+                TaskCreationOptions.LongRunning,
+                TaskScheduler.Default)));
+
+            Assert.All(answers, answer => Assert.Equal(expected, answer.Read));
+            Assert.All(answers, answer => Assert.Same(answers[0].Directory, answer.Directory));
+        }
+    }
 }

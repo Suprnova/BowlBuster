@@ -18,7 +18,7 @@ namespace BowlBuster.Search;
 /// </remarks>
 /// <param name="profile">The platform's constants.</param>
 /// <param name="library">The recordings, which give the origins and the targets.</param>
-/// <param name="simulator">Makes a simulator over <paramref name="library"/>. Each thread searches with its own, since a simulator isn't thread-safe.</param>
+/// <param name="simulator">Makes a simulator over <paramref name="library"/>. Each thread searches with its own, since a simulator isn't thread-safe; what they read from, such as the disc's layers, can be shared if it is.</param>
 /// <param name="classifier">Classifies the landings and matches them with its catalog's hypotheses.</param>
 public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary library, Func<ChainSimulator> simulator, Classifier classifier)
 {
