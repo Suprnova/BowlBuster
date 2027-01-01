@@ -55,6 +55,12 @@ public sealed class FindCommandTests : IDisposable
         Assert.Empty(result["chains"]!.AsArray());
     }
 
+    [Fact]
+    public void Find_PreferringALevelWithoutFillers_ExitsUsage() => Assert.Equal(CommandLineApp.Usage, Run(AnyScene, "--prefer", "TARG"));
+
+    [Fact]
+    public void Find_FillersForNoChain_ExitsUsage() => Assert.Equal(CommandLineApp.Usage, Run(AnyScene, "--fillers", "0"));
+
     [Theory]
     [InlineData("no-such-idea", "1", CommandLineApp.Usage)]
     [InlineData(AnyScene, "0", CommandLineApp.Usage)]

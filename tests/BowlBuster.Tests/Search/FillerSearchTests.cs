@@ -72,11 +72,29 @@ public class FillerSearchTests
     {
         Chain chain = Chain.Parse("ORIG > FILL > non-SB x1 > TARG [target: 1st]");
 
-        FillerPlan plan = Assert.Single(search.Plan(chain, static scene => scene, search.Rate(chain, static scene => scene)));
+        FillerPlan plan = Assert.Single(search.Plan(chain, static scene => scene, search.Rate(chain, static scene => scene), []));
 
         Assert.Equal("ORIG > FILL x2 > TARG [target: 1st]", plan.Chain?.ToString());
         Assert.Equal([(1, LandingRating.Clean), (2, LandingRating.Unknown)], plan.Fillers.Select(static filler => (filler.Position, filler.Rating)));
         Assert.Equal(0, plan.Switches);
+    }
+
+    [Fact]
+    public void Plan_FoundChains_AreThePlansOfEachOnItsOwn()
+    {
+        FoundChain[] found = [.. Enumerable.Range(1, 4).Select(static k => new FoundChain(
+            Chain.Parse(k is 1 ? "ORIG > TARG" : $"ORIG > non-SB x{k - 1} > TARG"), [.. PhaseSet.All.Phases.Select(static phase => new FoundLanding(phase, null!, []))]))];
+
+        IReadOnlyList<IReadOnlyList<FillerPlan>> plans = search.Plan(found, []);
+
+        Assert.Empty(plans[0]);
+        Assert.All(found.Zip(plans).Skip(1), pair =>
+        {
+            IReadOnlyList<FillerPlan> alone = search.Plan(pair.First.Chain, static scene => scene, search.Rate(pair.First.Chain, static scene => scene), []);
+            Assert.Equal(alone.Select(Text), pair.Second.Select(Text));
+        });
+
+        static string Text(FillerPlan plan) => $"{plan.TargetPhase} {plan.Chain} {string.Join(", ", plan.Fillers)}";
     }
 
     [Fact]

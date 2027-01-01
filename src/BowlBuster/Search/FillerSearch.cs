@@ -64,30 +64,79 @@ public sealed class FillerSearch(PlatformProfile profile, RecordingLibrary libra
     /// <param name="chain">The chain.</param>
     /// <param name="sceneOf">Maps a level as the chain writes it to its scene.</param>
     /// <param name="rated">What <see cref="Rate(Chain, Func{string, string})"/> gave for the chain.</param>
+    /// <param name="preferred">The scenes to use wherever they are as good as any other, best first.</param>
     /// <returns>A plan per phase, in the order of <paramref name="rated"/>.</returns>
     /// <remarks>
-    /// A clean level comes before an unknown one, then the level already in use, then the one that stays as good for the
-    /// longest, then one that doesn't shift its saved state. An unsafe level is never chosen, and neither is one whose
-    /// saved state an earlier choice may have shifted.
+    /// A clean level comes before an unknown one, then the preferred ones in their order, then the level already in use,
+    /// then the one that stays as good for the longest, then one that doesn't shift its saved state. An unsafe level is
+    /// never chosen, and neither is one whose saved state an earlier choice may have shifted.
     /// </remarks>
-    public IReadOnlyList<FillerPlan> Plan(Chain chain, Func<string, string> sceneOf, IReadOnlyList<FillerPhase> rated)
+    public IReadOnlyList<FillerPlan> Plan(Chain chain, Func<string, string> sceneOf, IReadOnlyList<FillerPhase> rated, IReadOnlyList<string> preferred)
     {
         ArgumentNullException.ThrowIfNull(chain);
         ArgumentNullException.ThrowIfNull(sceneOf);
         ArgumentNullException.ThrowIfNull(rated);
+        ArgumentNullException.ThrowIfNull(preferred);
 
         ChainSimulator worker = simulator();
-        return [.. rated.Select(phase => Plan(worker, chain, sceneOf, phase))];
+        return [.. rated.Select(phase => Plan(worker, chain, sceneOf, phase, preferred))];
     }
 
-    private FillerPlan Plan(ChainSimulator worker, Chain chain, Func<string, string> sceneOf, FillerPhase rated)
+    /// <summary>
+    /// Plans the fillers of each chain a <see cref="LandingSearch"/> found, on each phase it was found on.
+    /// </summary>
+    /// <param name="found">The chains.</param>
+    /// <param name="preferred">The scenes to use wherever they are as good as any other, best first.</param>
+    /// <returns>Each chain's plans, in the order of <paramref name="found"/>. A chain with no fillers has none.</returns>
+    /// <remarks>
+    /// A level's rating depends on the load the origin is on and the position, not on the target, so the chains from one
+    /// origin share the ratings of the longest.
+    /// </remarks>
+    public IReadOnlyList<IReadOnlyList<FillerPlan>> Plan(IReadOnlyList<FoundChain> found, IReadOnlyList<string> preferred)
     {
-        IReadOnlyList<SimulatedLoad> unfilled = LoadsOf(worker.Simulate(OnPhase(chain, chain.Fillers, rated.TargetPhase), sceneOf));
+        ArgumentNullException.ThrowIfNull(found);
+        ArgumentNullException.ThrowIfNull(preferred);
+
+        Dictionary<(LevelStep, Phase), IReadOnlyList<FillerPosition>> ratings = found
+            .Where(static chain => chain.Chain.K > 1)
+            .SelectMany(static chain => chain.Landings.Select(landing => (chain.Chain, landing.Phase)))
+            .GroupBy(static place => (place.Chain.Origin, OriginPhase(place.Chain, place.Phase)))
+            .ToDictionary(static group => group.Key, group =>
+            {
+                (Chain longest, Phase phase) = group.MaxBy(static place => place.Chain.K);
+                return Rate(OnPhase(longest, longest.Fillers, phase), static scene => scene).Single().Positions;
+            });
+
+        using ThreadLocal<ChainSimulator> simulators = new(simulator);
+        return
+        [
+            .. found
+                .AsParallel()
+                .AsOrdered()
+                .Select(chain => chain.Chain.K is 1
+                    ? (IReadOnlyList<FillerPlan>)[]
+                    : [.. chain.Landings.Select(landing => Plan(
+                        simulators.Value!,
+                        chain.Chain,
+                        static scene => scene,
+                        new FillerPhase(landing.Phase, [.. ratings[(chain.Chain.Origin, OriginPhase(chain.Chain, landing.Phase))].Take(chain.Chain.K - 1)]),
+                        preferred))]),
+        ];
+    }
+
+    private static Phase OriginPhase(Chain chain, Phase target) => OnPhase(chain, chain.Fillers, target).OriginPhases.Phases.Single();
+
+    private FillerPlan Plan(ChainSimulator worker, Chain chain, Func<string, string> sceneOf, FillerPhase rated, IReadOnlyList<string> preferred)
+    {
+        IReadOnlyList<SimulatedLoad> unfilled = chain.Fillers.Any(static filler => filler.Level is not null)
+            ? LoadsOf(worker.Simulate(OnPhase(chain, chain.Fillers, rated.TargetPhase), sceneOf))
+            : [];
         FillerChoice choice = FillerPlanner.Choose(
             [.. chain.Fillers.SelectMany(filler => Enumerable.Repeat(filler.Level is { } level ? sceneOf(level) : null, filler.Count))],
             sceneOf(chain.Target.Level),
             unfilled,
-            rated.Positions);
+            rated.Positions,
+            preferred);
         if (choice.StoppedAt is { } position) return new FillerPlan(rated.TargetPhase, null, [], position);
 
         Chain planned = OnPhase(chain, Runs(choice.Scenes), rated.TargetPhase);
@@ -97,7 +146,7 @@ public sealed class FillerSearch(PlatformProfile profile, RecordingLibrary libra
             [
                 .. LoadsOf(worker.Simulate(planned, sceneOf))
                     .Where(load => load.Landing is not null && load.Position < chain.K)
-                    .Select(load => RatedFiller.Of(rated.TargetPhase, load, classifier)),
+                    .Select(load => PlannedFiller.Of(load, classifier)),
             ],
             null);
     }
@@ -188,12 +237,29 @@ public sealed record RatedFiller(
 /// </summary>
 /// <param name="TargetPhase">The target's phase.</param>
 /// <param name="Chain">The chain with every filler named, by scene where it was chosen, or <see langword="null"/> when a position can't be filled.</param>
-/// <param name="Fillers">Every filler of the finished chain that has a landing, named ones included, rated by simulating it.</param>
+/// <param name="Fillers">Every filler of the finished chain that has a landing, those it already named included, rated by simulating it.</param>
 /// <param name="StoppedAt">The first position no level can fill, or <see langword="null"/>.</param>
-public sealed record FillerPlan(Phase TargetPhase, Chain? Chain, IReadOnlyList<RatedFiller> Fillers, int? StoppedAt)
+public sealed record FillerPlan(Phase TargetPhase, Chain? Chain, IReadOnlyList<PlannedFiller> Fillers, int? StoppedAt)
 {
     /// <summary>
     /// How many times the fillers change from one level to another.
     /// </summary>
     public int Switches => Chain is null ? 0 : Chain.Fillers.Count - 1;
+}
+
+/// <summary>
+/// A filler of a finished chain.
+/// </summary>
+/// <param name="Position">The load's index in the chain.</param>
+/// <param name="Scene">The level's scene.</param>
+/// <param name="Rating">Whether the level can fill the position, after the levels before it.</param>
+/// <param name="ShiftsSave">Whether the level's saved state is read out of step if the load resets.</param>
+public sealed record PlannedFiller(int Position, string Scene, LandingRating Rating, bool ShiftsSave)
+{
+    internal static PlannedFiller Of(SimulatedLoad load, Classifier classifier)
+    {
+        string scene = load.Source!.Load.Key.Scene;
+        LandingClassification classification = classifier.Classify(load.Landing!, scene);
+        return new(load.Position, scene, classification.Rating, classification.ShiftsSave);
+    }
 }

@@ -12,12 +12,16 @@ namespace BowlBuster.Cli;
 internal sealed record FindOutput(
     IReadOnlyList<string> Hypotheses, int MaxLoads, int Origins, IReadOnlyList<string> Targets, string Catalog, IReadOnlyList<string> Recordings, IReadOnlyList<FindOutput.ChainOutput> Chains)
 {
-    public static FindOutput Of(IReadOnlyList<string> hypotheses, int maxLoads, int origins, IReadOnlyList<string> targets, IReadOnlyList<FoundChain> found, RecordingFolder folder, RuleCatalog rules) =>
-        new(hypotheses, maxLoads, origins, targets, rules.Hash, folder.RecordingIds, [.. found.Select(ChainOutput.Of)]);
+    public static FindOutput Of(IReadOnlyList<string> hypotheses, int maxLoads, int origins, IReadOnlyList<string> targets, IReadOnlyList<FoundChain> found, IReadOnlyList<IReadOnlyList<FillerPlan>?> plans, RecordingFolder folder, RuleCatalog rules) =>
+        new(hypotheses, maxLoads, origins, targets, rules.Hash, folder.RecordingIds, [.. found.Zip(plans, (chain, plan) => ChainOutput.Of(chain, plan, rules.Vocabulary))]);
 
-    internal sealed record ChainOutput(string Chain, int K, IReadOnlyList<LandingOutput> Landings)
+    internal sealed record ChainOutput(string Chain, int K, IReadOnlyList<LandingOutput> Landings, IReadOnlyList<PlanOutput>? Plans)
     {
-        public static ChainOutput Of(FoundChain found) => new(found.Chain.ToString(), found.Chain.K, [.. found.Landings.Select(LandingOutput.Of)]);
+        public static ChainOutput Of(FoundChain found, IReadOnlyList<FillerPlan>? plans, Vocabulary vocabulary) => new(
+            PlanText.Readable(found.Chain, vocabulary).ToString(),
+            found.Chain.K,
+            [.. found.Landings.Select(LandingOutput.Of)],
+            plans is null ? null : [.. plans.Select(plan => PlanOutput.Of(plan, vocabulary))]);
     }
 
     internal sealed record LandingOutput(Phase TargetPhase, IReadOnlyList<string> Matches, LandingResult Landing)

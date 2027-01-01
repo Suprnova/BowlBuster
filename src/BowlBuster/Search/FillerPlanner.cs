@@ -15,13 +15,15 @@ internal sealed class FillerPlanner
     private readonly IReadOnlyList<string?> named;
     private readonly string target;
     private readonly IReadOnlyList<SimulatedLoad> unfilled;
+    private readonly IReadOnlyList<string> preferred;
     private readonly Dictionary<int, IReadOnlyList<RatedFiller>> candidates;
 
-    private FillerPlanner(IReadOnlyList<string?> named, string target, IReadOnlyList<SimulatedLoad> unfilled, IReadOnlyList<FillerPosition> positions)
+    private FillerPlanner(IReadOnlyList<string?> named, string target, IReadOnlyList<SimulatedLoad> unfilled, IReadOnlyList<FillerPosition> positions, IReadOnlyList<string> preferred)
     {
         this.named = named;
         this.target = target;
         this.unfilled = unfilled;
+        this.preferred = preferred;
         candidates = positions.ToDictionary(static position => position.Position, static position => position.Levels);
     }
 
@@ -30,11 +32,13 @@ internal sealed class FillerPlanner
     /// </summary>
     /// <param name="named">The scene of each filler, from position 1, or <see langword="null"/> for one to choose.</param>
     /// <param name="target">The target's scene.</param>
-    /// <param name="unfilled">The chain simulated with its unnamed fillers, for what the named ones leave behind.</param>
+    /// <param name="unfilled">The chain simulated with its unnamed fillers, for what the named ones leave behind. It can be empty when none is named.</param>
     /// <param name="positions">The candidates at each unnamed position.</param>
+    /// <param name="preferred">The scenes to use wherever they are as good as any other, best first.</param>
     /// <returns>The choice.</returns>
-    public static FillerChoice Choose(IReadOnlyList<string?> named, string target, IReadOnlyList<SimulatedLoad> unfilled, IReadOnlyList<FillerPosition> positions) =>
-        new FillerPlanner(named, target, unfilled, positions).Choose();
+    public static FillerChoice Choose(
+        IReadOnlyList<string?> named, string target, IReadOnlyList<SimulatedLoad> unfilled, IReadOnlyList<FillerPosition> positions, IReadOnlyList<string> preferred) =>
+        new FillerPlanner(named, target, unfilled, positions, preferred).Choose();
 
     private FillerChoice Choose()
     {
@@ -55,6 +59,7 @@ internal sealed class FillerPlanner
                 .Where(level => !shifted.Contains(level.Scene) && !(level.ShiftsSave && IsNamedAfter(position, level.Scene)))
                 .Where(level => RatingOf(level, isCovered) is not LandingRating.Unsafe)
                 .OrderBy(level => RatingOf(level, isCovered))
+                .ThenBy(level => PreferenceOf(level.Scene))
                 .ThenBy(level => level.Scene != scenes.LastOrDefault())
                 .ThenByDescending(level => RunOf(level, isCovered))
                 .ThenBy(static level => level.ShiftsSave)
@@ -76,6 +81,8 @@ internal sealed class FillerPlanner
         _ when isCovered => LandingRating.Unknown,
         _ => LandingRating.Clean,
     };
+
+    private int PreferenceOf(string scene) => preferred.Index().Where(level => level.Item == scene).Select(static level => level.Index).DefaultIfEmpty(preferred.Count).First();
 
     private bool IsNamedAfter(int position, string scene) => scene == target || named.Skip(position).Contains(scene);
 

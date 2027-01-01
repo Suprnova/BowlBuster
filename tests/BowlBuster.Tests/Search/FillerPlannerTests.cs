@@ -15,9 +15,9 @@ public class FillerPlannerTests
     /// shifting its save, <c>a</c>bove its heap, and <c>p</c> above its heap at the cutoff and past the sphere in play.
     /// Every level but an <c>a</c> covers the sphere.
     /// </summary>
-    private static FillerChoice Choose(params (string Scene, string Ratings)[] levels) => Choose(new string?[levels[0].Ratings.Length], false, levels);
+    private static FillerChoice Choose(params (string Scene, string Ratings)[] levels) => Choose(new string?[levels[0].Ratings.Length], false, [], levels);
 
-    private static FillerChoice Choose(string?[] named, bool namedCovers, params (string Scene, string Ratings)[] levels)
+    private static FillerChoice Choose(string?[] named, bool namedCovers, string[] preferred, params (string Scene, string Ratings)[] levels)
     {
         SimulatedLoad Load(int position) => new(position, new LoadNumber(position + 1), null, LoadStatus.Landed, new SphereAssignment(0, Sphere), null, namedCovers ? Sphere + 1 : Sphere);
 
@@ -25,7 +25,8 @@ public class FillerPlannerTests
             named,
             "TARG",
             [.. Enumerable.Range(0, named.Length + 2).Select(Load)],
-            [.. named.Index().Where(static load => load.Item is null).Select(load => new FillerPosition(load.Index + 1, [.. levels.Select(level => Rated(level.Scene, load.Index + 1, level.Ratings[load.Index]))]))]);
+            [.. named.Index().Where(static load => load.Item is null).Select(load => new FillerPosition(load.Index + 1, [.. levels.Select(level => Rated(level.Scene, load.Index + 1, level.Ratings[load.Index]))]))],
+            preferred);
     }
 
     private static RatedFiller Rated(string scene, int position, char rating) => new(
@@ -52,6 +53,10 @@ public class FillerPlannerTests
         Assert.Equal(["AAAA", "AAAA", "BBBB"], Choose(("AAAA", "ccw"), ("BBBB", "xxc")).Scenes);
 
     [Fact]
+    public void Choose_PreferredLevels_ComeInTheirOrderWhereverTheyAreAsGood() =>
+        Assert.Equal(["CCCC", "BBBB", "CCCC", "AAAA"], Choose(new string?[4], false, ["CCCC", "BBBB"], ("AAAA", "cccc"), ("BBBB", "ccxw"), ("CCCC", "cxcw")).Scenes);
+
+    [Fact]
     public void Choose_OnlyAnUnknownLevelIsLeft_TakesIt() => Assert.Equal(["AAAA", "AAAA"], Choose(("AAAA", "cw"), ("BBBB", "xx")).Scenes);
 
     [Fact]
@@ -74,7 +79,7 @@ public class FillerPlannerTests
     [InlineData(false, "AAAA")]
     [InlineData(true, "BBBB")]
     public void Choose_AfterANamedFiller_DependsOnWhetherItCoveredTheSphere(bool covers, string expected) =>
-        Assert.Equal(["NAME", expected], Choose(["NAME", null], covers, ("AAAA", "-a"), ("BBBB", "-c")).Scenes);
+        Assert.Equal(["NAME", expected], Choose(["NAME", null], covers, [], ("AAAA", "-a"), ("BBBB", "-c")).Scenes);
 
     [Fact]
     public void Choose_ALevelThatShiftedItsSave_IsNotUsedAgain() =>

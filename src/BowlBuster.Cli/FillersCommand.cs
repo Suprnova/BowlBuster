@@ -27,12 +27,18 @@ internal static class FillersCommand
         Option<DirectoryInfo?> disc = RecordingInputs.DiscOption("to name assets from");
         Option<DirectoryInfo> catalog = CatalogCommand.CatalogOption();
         Option<bool> plan = new("--plan") { Description = "Also choose a level for each position, switching as rarely as possible, and check the finished chain." };
+        Option<string?> prefer = PlanText.PreferOption("--plan");
         Option<bool> json = new("--json") { Description = "Print the result as JSON, with what every level's landing does." };
 
-        Command command = new("fillers", "Rate which levels can fill a chain's unnamed positions.") { chain, plan, recordings, disc, catalog, json };
+        Command command = new("fillers", "Rate which levels can fill a chain's unnamed positions.") { chain, plan, prefer, recordings, disc, catalog, json };
+        command.Validators.Add(result =>
+        {
+            if (result.GetValue(prefer) is not null && !result.GetValue(plan)) result.AddError("--prefer needs --plan.");
+        });
         command.SetAction(parsed => CatalogCommand.WithCatalog(parsed.GetRequiredValue(catalog), error, rules => Run(
             parsed.GetRequiredValue(chain),
             parsed.GetValue(plan),
+            parsed.GetValue(prefer),
             parsed.GetValue(recordings),
             RecordingInputs.Disc(parsed.GetValue(disc)),
             rules,
@@ -42,7 +48,7 @@ internal static class FillersCommand
         return command;
     }
 
-    private static int Run(string text, bool plan, DirectoryInfo? named, DirectoryInfo? disc, RuleCatalog rules, bool json, TextWriter output, TextWriter error)
+    private static int Run(string text, bool plan, string? prefer, DirectoryInfo? named, DirectoryInfo? disc, RuleCatalog rules, bool json, TextWriter output, TextWriter error)
     {
         PlatformProfile profile = PlatformProfile.XboxNtscU;
         if (ChainCommand.Parse(text, rules.Vocabulary, error) is not { } chain) return CommandLineApp.Usage;
@@ -66,9 +72,10 @@ internal static class FillersCommand
             }
 
             FillerSearch search = new(profile, folder.Library, Simulator, new Classifier(rules, profile));
+            if (PlanText.Preferred(prefer, search, rules.Vocabulary, error) is not { } preferred) return CommandLineApp.Usage;
             IReadOnlyList<FillerPhase> phases = search.Rate(chain, rules.Vocabulary.SceneOf);
             IReadOnlyList<FillerPlan?> plans = plan
-                ? [.. search.Plan(chain, rules.Vocabulary.SceneOf, phases).Select(made => made with { Chain = Readable(made.Chain, rules.Vocabulary) })]
+                ? [.. search.Plan(chain, rules.Vocabulary.SceneOf, phases, preferred)]
                 : [.. phases.Select(static _ => (FillerPlan?)null)];
 
             if (json)
@@ -89,7 +96,7 @@ internal static class FillersCommand
     {
         output.WriteLine();
         output.WriteLine($"Target on the {PhaseSet.Ordinal(phase.TargetPhase)} load");
-        if (plan is not null) Write(plan, output);
+        if (plan is not null) PlanText.Write([plan], vocabulary, output);
         foreach (FillerPosition position in phase.Positions)
         {
             output.WriteLine($"  position {position.Position}");
@@ -111,34 +118,6 @@ internal static class FillersCommand
         string Levels(FillerPosition position, LandingRating rating) =>
             string.Join(", ", position.Levels.Where(level => level.Rating == rating).Select(level => $"{vocabulary.ResolveLevel(level.Scene)}{(level.ShiftsSave ? " (shifts its save at a reset)" : "")}")) is { Length: > 0 } levels ? levels : "none";
     }
-
-    private static void Write(FillerPlan plan, TextWriter output)
-    {
-        if (plan.Chain is null)
-        {
-            output.WriteLine($"  plan       none: no level can fill position {plan.StoppedAt}");
-            return;
-        }
-
-        string[] notes =
-        [
-            .. At("unsafe", static filler => filler.Rating is LandingRating.Unsafe),
-            .. At("unknown", static filler => filler.Rating is LandingRating.Unknown),
-            .. At("shifts its save at a reset", static filler => filler.ShiftsSave),
-        ];
-        output.WriteLine($"  plan       {plan.Chain}");
-        output.WriteLine($"             {(plan.Fillers.All(static filler => filler.Rating is LandingRating.Clean) ? "clean throughout · " : "")}{string.Concat(notes.Select(static note => $"{note} · "))}{plan.Switches} level switch(es)");
-
-        string[] At(string what, Func<RatedFiller, bool> applies) =>
-            [.. plan.Fillers.Where(applies).Select(static filler => filler.Position).ToArray() is { Length: > 0 } positions ? [$"{what} at {string.Join(", ", positions)}"] : Array.Empty<string>()];
-    }
-
-    private static Chain? Readable(Chain? chain, Vocabulary vocabulary) => chain is null ? null : new(
-        chain.Burns,
-        chain.Origin,
-        chain.Fillers.Select(filler => new FillerStep(vocabulary.ResolveLevel(filler.Level!), filler.Count)),
-        chain.Target,
-        chain.TargetPhases);
 
     private static string Describe(Ruling reason) => $"{reason.Rule?.Id}, {reason.Outcome?.Id}";
 }

@@ -59,7 +59,26 @@ public sealed class FillersCommandTests : IDisposable
 
         JsonNode plan = JsonNode.Parse(output.ToString())!["phases"]![0]!["plan"]!;
         Assert.Equal("ORIG > FILL > TARG [target: 1st]", plan["chain"]!.GetValue<string>());
-        Assert.Equal("clean", plan["positions"]![0]!["levels"]![0]!["rating"]!.GetValue<string>());
+        Assert.Equal("clean", plan["fillers"]![0]!["rating"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void Fillers_PreferringALevel_PlansWithIt()
+    {
+        Run("ORIG > non-SB x1 > TARG [target: 1st]", "--plan", "--prefer", "TARG, FILL");
+
+        Assert.Equal("", error.ToString());
+        Assert.Contains("  plan       ORIG > ", output.ToString(), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("--prefer", "FILL")]
+    [InlineData("--plan", "--prefer", "ORIG")]
+    [InlineData("--plan", "--prefer", "NONE")]
+    public void Fillers_PreferenceThatCantBeUsed_ExitsUsage(params string[] options)
+    {
+        Assert.Equal(CommandLineApp.Usage, Run("ORIG > non-SB x1 > TARG", options));
+        Assert.NotEqual("", error.ToString());
     }
 
     [Theory]
