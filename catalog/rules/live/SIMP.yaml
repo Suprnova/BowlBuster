@@ -31,6 +31,15 @@ rules:
         evidence:
           - "exe xbox 0x8D5C9: the render of the listed SIMPs calls the function with no null check"
           - "run c22-simp-render-a1"
+      - id: never-called
+        when: { entity.update: none }
+        effects: [{ kind: none }]
+        report: "the game never calls this for {object}, which it doesn't update every frame"
+        status: observed
+        evidence:
+          - "exe xbox 0x6EEB2: the loop that calls the entities' render functions leaves the SIMPs out"
+          - "exe xbox 0x8D5C9: and only the listed SIMPs have theirs called"
+          - "run e8-entity-render-a1"
     otherwise: inherit
 
   - id: live.simp.destructible

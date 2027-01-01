@@ -3,19 +3,12 @@
     "rule": "render.bucket",
     "outcome": "unculled-faults",
     "effects": [],
-    "crash": null,
-    "unknown": {
-      "reason": "suspected-crash",
-      "key": {
-        "rule": "render.bucket",
-        "outcome": "unculled-faults"
-      },
-      "suspect": {
-        "from": "play",
-        "by": "play"
-      }
+    "crash": {
+      "from": "play",
+      "by": "play"
     },
-    "status": null,
+    "unknown": null,
+    "status": "observed",
     "traced": false,
     "conditions": {
       "render.bucket-add": "unculled-faults"

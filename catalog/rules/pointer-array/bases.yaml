@@ -23,10 +23,11 @@ rules:
         notes: "The save (0x69728), the event broadcast (0x7B30A) and the reset's own walk (0x702AB) skip a null entry."
       - id: float
         crash: { from: play, by: leave }
-        report: "the game crashes at the next reset, when the level is left, or as a flythrough ends if its camera is a later entry"
-        status: derived
-        traced: full
+        report: "the game crashes at the next reset, when the level is left, or sooner if the game sends an event to one type of object or as a flythrough ends if its camera is a later entry"
+        status: observed
         evidence:
           - "exe xbox 0x70267: every reset sends RoomEnd to every entry, and 0x6EB58 does as the scene is left"
           - "exe xbox 0x7B30E: the broadcast reads the type through any entry that isn't null"
+          - "exe xbox 0x7B380: a broadcast to one type of object reads the type of every entry that isn't null"
           - "exe xbox 0x2D033: the end of a flythrough reads the type of every entry up to its camera"
+          - "run e7-base-array-a1"

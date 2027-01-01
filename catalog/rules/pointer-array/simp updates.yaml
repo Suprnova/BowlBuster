@@ -13,6 +13,7 @@ rules:
       - id: read
         crash: { from: play, by: play }
         report: "the game crashes on the next frame"
-        status: derived
-        traced: full
-        evidence: ["exe xbox 0x8D583: the update of the listed SIMPs reads the flags of every entry with no null check"]
+        status: observed
+        evidence:
+          - "exe xbox 0x8D583: the update of the listed SIMPs reads the flags of every entry with no null check"
+          - "run e6-simp-updates-a1"

@@ -97,20 +97,13 @@
       "rule": "group-items.entry",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "group-items.entry",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "event",
-          "by": "event"
-        }
+      "crash": {
+        "from": "event",
+        "by": "event"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00B2E14C",
@@ -150,20 +143,13 @@
       "rule": "group-items.entry",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "group-items.entry",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "event",
-          "by": "event"
-        }
+      "crash": {
+        "from": "event",
+        "by": "event"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00B2E1C0",
@@ -203,20 +189,13 @@
       "rule": "group-items.entry",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "group-items.entry",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "event",
-          "by": "event"
-        }
+      "crash": {
+        "from": "event",
+        "by": "event"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x00B2DF08",

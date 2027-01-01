@@ -131,9 +131,10 @@ rules:
       - id: other-events
         crash: event
         report: "{object} crashes the game at the next event that reaches it while it is enabled"
-        status: derived
-        traced: full
-        evidence: ["exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"]
+        status: observed
+        evidence:
+          - "exe xbox 0x15E222: reads the first link through the link pointer, which is null or 4.1f"
+          - "run e4-group-links-a1"
         notes: "A Group or a disabled object gets no exit or reset events."
 
   - id: live.base.event-handler

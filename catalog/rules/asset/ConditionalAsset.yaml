@@ -34,11 +34,11 @@ rules:
         when: { condition.reads-object: true, value-names-object: false }
         crash: event
         report: "{object} crashes the game the next time it is checked, because the object it asks about no longer exists"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x31133: the check looks the target up by ID, and hands on what it finds with no null check"
           - "exe xbox 0x61EF4: what reads the object's value reads through it"
+          - "run e9-cond-target-a1"
       - id: another-object
         when: { condition.reads-object: true }
         effects: [{ kind: condition-changed, at: event }]

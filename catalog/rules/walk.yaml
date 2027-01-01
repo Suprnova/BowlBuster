@@ -9,6 +9,15 @@ rules:
   - id: walk.record.object
     fields: [object]
     outcomes:
+      - id: float
+        when: { written: 4.1f }
+        crash: { from: exit, by: exit }
+        report: "the game crashes when the level is left"
+        status: observed
+        evidence:
+          - "exe xbox 0x189347: leaving the level reads +0x4 of every record's object that isn't null"
+          - "run d-walk-a1"
+        notes: "0x18944B also reads +0x18 of the object during play, for the records in use of a category that changed, so the crash can come sooner."
       - id: skipped
         when: { walk.skips-object: true }
         unknown: untraced-reader
@@ -16,8 +25,8 @@ rules:
         notes: "0x189441 skips a record with flag 0x20000."
       - id: read
         unknown: suspected-crash
-        suspect: { from: play, by: play }
-        report: "suspected crash during play, when the game next goes through these records"
+        suspect: event
+        report: "suspected crash when the game next goes through these records"
         notes: "0x18944B reads +0x18 of the object with no null check, for the records in use of a category that changed."
 
   - id: walk.record.other

@@ -22,9 +22,9 @@ rules:
         when: { field.was-set: true }
         crash: event
         report: "the game crashes when the group next passes an event on to {block}"
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x16EB83: the group's handler reads the flags of any item that isn't null"
           - "exe xbox 0x16EC08: or sends the event to it, and the dispatch reads the item (0x15E180)"
+          - "run e3-group-entry-a1"
     otherwise: inherit

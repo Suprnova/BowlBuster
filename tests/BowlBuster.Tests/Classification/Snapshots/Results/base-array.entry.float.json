@@ -91,20 +91,13 @@
       "rule": "base-array.entry",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "base-array.entry",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "leave"
-        }
+      "crash": {
+        "from": "play",
+        "by": "leave"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x009F41C0",
@@ -142,20 +135,13 @@
       "rule": "base-array.entry",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "base-array.entry",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "leave"
-        }
+      "crash": {
+        "from": "play",
+        "by": "leave"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x009F4380",
@@ -193,20 +179,13 @@
       "rule": "base-array.entry",
       "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "base-array.entry",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "leave"
-        }
+      "crash": {
+        "from": "play",
+        "by": "leave"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x009F4540",

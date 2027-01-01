@@ -44,26 +44,26 @@
       },
       "written": "zero",
       "write": "whole",
-      "rule": "live.entity.render",
-      "outcome": "zeroed",
-      "effects": [],
+      "rule": "live.simp.render",
+      "outcome": "never-called",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
+        }
+      ],
       "crash": null,
-      "unknown": {
-        "reason": "untraced-reader",
-        "key": {
-          "rule": "live.entity.render",
-          "outcome": "zeroed"
-        },
-        "suspect": null
-      },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x00000000",
         "original": "0x00058450",
         "source": "capture"
       },
-      "conditions": {},
+      "conditions": {
+        "entity.update": "none"
+      },
       "hypotheses": [],
       "affected": []
     },

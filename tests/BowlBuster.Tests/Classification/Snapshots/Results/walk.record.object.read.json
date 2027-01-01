@@ -53,8 +53,8 @@
           "outcome": "read"
         },
         "suspect": {
-          "from": "play",
-          "by": "play"
+          "from": "event",
+          "by": "event"
         }
       },
       "status": null,
@@ -93,18 +93,14 @@
       "written": "4.1f",
       "write": "whole",
       "rule": "walk.record.object",
-      "outcome": "skipped",
+      "outcome": "float",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "untraced-reader",
-        "key": {
-          "rule": "walk.record.object",
-          "outcome": "skipped"
-        },
-        "suspect": null
+      "crash": {
+        "from": "exit",
+        "by": "exit"
       },
-      "status": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
@@ -112,7 +108,7 @@
         "source": "capture"
       },
       "conditions": {
-        "walk.skips-object": "true"
+        "written": "4.1f"
       },
       "hypotheses": [],
       "affected": []

@@ -94,20 +94,13 @@
       "rule": "update-array.entry",
       "outcome": "read",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "update-array.entry",
-          "outcome": "read"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x009F41C0",
@@ -145,20 +138,13 @@
       "rule": "update-array.entry",
       "outcome": "read",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "update-array.entry",
-          "outcome": "read"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x009F4380",
@@ -196,20 +182,13 @@
       "rule": "update-array.entry",
       "outcome": "read",
       "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "update-array.entry",
-          "outcome": "read"
-        },
-        "suspect": {
-          "from": "play",
-          "by": "play"
-        }
+      "crash": {
+        "from": "play",
+        "by": "play"
       },
-      "status": "derived",
-      "traced": true,
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
       "values": {
         "value": "0x40833333",
         "original": "0x009F4540",

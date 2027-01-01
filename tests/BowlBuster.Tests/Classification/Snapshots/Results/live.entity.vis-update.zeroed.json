@@ -93,22 +93,17 @@
       },
       "written": "4.1f",
       "write": "whole",
-      "rule": "live.entity.render",
-      "outcome": "float",
-      "effects": [],
-      "crash": null,
-      "unknown": {
-        "reason": "suspected-crash",
-        "key": {
-          "rule": "live.entity.render",
-          "outcome": "float"
-        },
-        "suspect": {
-          "from": "view",
-          "by": "view"
+      "rule": "live.simp.render",
+      "outcome": "never-called",
+      "effects": [
+        {
+          "kind": "none",
+          "at": null
         }
-      },
-      "status": null,
+      ],
+      "crash": null,
+      "unknown": null,
+      "status": "observed",
       "traced": false,
       "values": {
         "value": "0x40833333",
@@ -116,7 +111,7 @@
         "source": "capture"
       },
       "conditions": {
-        "written": "4.1f"
+        "entity.update": "none"
       },
       "hypotheses": [],
       "affected": []

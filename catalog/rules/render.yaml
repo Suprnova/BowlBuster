@@ -37,10 +37,15 @@ rules:
         evidence: ["exe xbox 0x1B58ED: once the box is in view, writes its bounding sphere to (u32 at S+0x10) + 0x2C"]
       - id: unculled-faults
         when: { render.bucket-add: unculled-faults }
-        unknown: suspected-crash
-        suspect: { from: play, by: play }
-        report: "suspected crash during play, on the first frame S is drawn"
+        crash: { from: play, by: play }
+        report: "the game crashes during play, on the first frame S is drawn"
         notes: "Runners' term: a PBC."
+        status: observed
+        evidence:
+          - "exe xbox 0x1B57E0: with no cull, the render works out the bounding sphere straight away"
+          - "exe xbox 0x1CD8F0: and reads through a pointer it took from S"
+          - "run d-unculled-gg02-a-a1"
+          - "run d-unculled-gg02-b-a1"
       - id: unculled-writes
         when: { render.bucket-add: unculled-writes }
         effects: [{ kind: memory-write, at: now }]
