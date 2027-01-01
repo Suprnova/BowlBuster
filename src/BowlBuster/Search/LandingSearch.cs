@@ -25,7 +25,7 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
     /// <summary>
     /// The loads a chain can start from: those that set the sphere.
     /// </summary>
-    public IReadOnlyList<LoadKey> Origins => field ??= [.. library.Keys.Where(SetsSphere)];
+    public IReadOnlyList<LoadKey> Origins => field ??= [.. library.Keys.Where(key => library.SetsSphere(key, profile))];
 
     /// <summary>
     /// Finds the loads that hypotheses can be tested in: those with a landing, in a scene one of the hypotheses is about.
@@ -37,8 +37,7 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
         ArgumentNullException.ThrowIfNull(hypotheses);
         return
         [
-            .. library.Keys.Where(key => !SetsSphere(key)
-                && library.Find(key).Any(static source => source.Load.Heap.Cutoff is not null)
+            .. library.Keys.Where(key => library.HasLanding(key, profile)
                 && hypotheses.Any(hypothesis => !hypothesis.When.TryGetValue(CatalogNames.Scene, out IReadOnlyList<string>? scenes) || scenes.Contains(key.Scene))),
         ];
     }
@@ -101,8 +100,6 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
 
         IEnumerable<Hypothesis> Wanted(Ruling ruling) => ruling.Hypotheses.Where(hypothesis => wanted.Contains(hypothesis));
     }
-
-    private bool SetsSphere(LoadKey key) => library.Find(key).Any(source => source.Load.Heap.Requests.OfType<PoolAllocRequest>().Any(request => request.Caller == profile.Sites.Sphere));
 }
 
 /// <summary>

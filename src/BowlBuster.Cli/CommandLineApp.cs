@@ -79,6 +79,7 @@ internal static class CommandLineApp
         root.Subcommands.Add(recordings);
         root.Subcommands.Add(ChainCommand.Build(output, error));
         root.Subcommands.Add(FindCommand.Build(output, error));
+        root.Subcommands.Add(FillersCommand.Build(output, error));
         root.Subcommands.Add(PlaceCommand.Build(output, error));
         root.Subcommands.Add(CatalogCommand.Build(output, error));
 

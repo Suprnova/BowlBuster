@@ -68,6 +68,21 @@ public sealed class ChainSimulator(
     }
 
     /// <summary>
+    /// Simulates a chain on each phase its target may be on: the one its loads fix when it starts at <c>[load]</c>, else
+    /// those of <see cref="SimulatePhases"/>.
+    /// </summary>
+    /// <param name="chain">The chain.</param>
+    /// <param name="sceneOf">Maps a level as the chain writes it to its scene.</param>
+    /// <returns>A result per phase, in phase order.</returns>
+    public IReadOnlyList<PhaseResult> Simulate(Chain chain, Func<string, string> sceneOf)
+    {
+        ArgumentNullException.ThrowIfNull(chain);
+        return chain.Timing is { } timing
+            ? [new PhaseResult(timing.Target.Phase, timing.Origin, Simulate(ChainPlan.From(chain, sceneOf)))]
+            : SimulatePhases(chain, sceneOf);
+    }
+
+    /// <summary>
     /// Simulates a shape on each phase it allows, from the earliest origin load that puts its target there.
     /// </summary>
     /// <param name="shape">The shape, with the phases its target may be on, or all four when it names none.</param>

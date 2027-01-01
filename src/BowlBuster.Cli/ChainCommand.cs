@@ -48,34 +48,47 @@ internal static class ChainCommand
     private static int Run(string text, DirectoryInfo? named, DirectoryInfo? disc, RuleCatalog rules, Detail? detail, TextWriter output, TextWriter error)
     {
         PlatformProfile profile = PlatformProfile.XboxNtscU;
-        Chain chain;
-        try
-        {
-            chain = Chain.Parse(text, rules.Vocabulary);
-        }
-        catch (FormatException exception)
-        {
-            error.WriteLine($"Not a chain: {exception.Message}");
-            return CommandLineApp.Usage;
-        }
+        if (Parse(text, rules.Vocabulary, error) is not { } chain) return CommandLineApp.Usage;
 
         return RecordingInputs.WithFolder(named, disc, rules.Vocabulary, error, (folder, recordings) =>
         {
             ChainSimulator simulator = new(profile, folder.Library, folder, disc is null ? null : new DiscLayers(disc.FullName, profile));
-            IReadOnlyList<PhaseResult> phases = Simulate(simulator, chain, rules.Vocabulary);
+            IReadOnlyList<PhaseResult> phases = simulator.Simulate(chain, rules.Vocabulary.SceneOf);
             Classifier classifier = new(rules, profile);
 
             if (detail is { } wanted) new ChainView(profile, rules, classifier, wanted, output).Write(chain, phases, folder, recordings, disc);
             else output.WriteLine(JsonSerializer.Serialize(ChainOutput.Of(chain, phases, folder, rules, classifier), LandingResult.JsonOptions));
 
-            foreach (string problem in phases.SelectMany(static phase => Problems(phase)).Distinct()) error.WriteLine(problem);
-            return phases.All(static phase => phase.Result.IsComplete) ? CommandLineApp.Success : CommandLineApp.Rejected;
+            return Report(phases, error);
         });
     }
 
-    private static IReadOnlyList<PhaseResult> Simulate(ChainSimulator simulator, Chain chain, Vocabulary vocabulary) => chain.Timing is { } timing
-        ? [new PhaseResult(timing.Target.Phase, timing.Origin, simulator.Simulate(ChainPlan.From(chain, vocabulary.SceneOf)))]
-        : simulator.SimulatePhases(chain, vocabulary.SceneOf);
+    /// <summary>
+    /// Reads a chain.
+    /// </summary>
+    /// <returns>The chain, or <see langword="null"/> after saying why on <paramref name="error"/> when it isn't one.</returns>
+    public static Chain? Parse(string text, Vocabulary vocabulary, TextWriter error)
+    {
+        try
+        {
+            return Chain.Parse(text, vocabulary);
+        }
+        catch (FormatException exception)
+        {
+            error.WriteLine($"Not a chain: {exception.Message}");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Says why a chain wasn't simulated in full, if it wasn't.
+    /// </summary>
+    /// <returns>The exit code.</returns>
+    public static int Report(IReadOnlyList<PhaseResult> phases, TextWriter error)
+    {
+        foreach (string problem in phases.SelectMany(static phase => Problems(phase)).Distinct()) error.WriteLine(problem);
+        return phases.All(static phase => phase.Result.IsComplete) ? CommandLineApp.Success : CommandLineApp.Rejected;
+    }
 
     private static IEnumerable<string> Problems(PhaseResult phase) =>
     [
