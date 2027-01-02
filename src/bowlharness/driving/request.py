@@ -17,6 +17,7 @@ from bowlharness.saves.library import Library
 SCHEMA_VERSION = 1
 INJECT_SCHEMA_VERSION = 2
 SAVE_SCHEMA_VERSION = 3
+COMPARE_SCHEMA_VERSION = 4
 SAVE = "save"
 RECORD = "record"
 LANDING = "landing"
@@ -193,6 +194,7 @@ class Request:
         test: The request's one test; ``None`` in a record.
         windows: The test's windows; ``None`` in a record.
         save: The library save a ``save`` start loads, by name; ``None`` for any other start.
+        compare: The types of the live objects a test compares; ``None`` for the platform's default.
     """
 
     request_id: str
@@ -206,6 +208,7 @@ class Request:
     test: LandingTest | ControlTest | InjectTest | None = None
     windows: Windows | None = None
     save: str | None = None
+    compare: tuple[int, ...] | None = None
 
     def to_json(self) -> dict[str, Any]:
         """The request as a manifest records it: the file's spelling, defaults included."""
@@ -225,6 +228,7 @@ class Request:
             ],
             **({"tests": [_test_json(self.test)]} if self.test else {}),
             **({"windows": _windows_json(self.windows)} if self.windows else {}),
+            **({"compare": list(self.compare)} if self.compare else {}),
             "observe": {
                 "heap_events": _selection(self.options.heap_events),
                 "cutoff_captures": _selection(self.options.cutoff_captures),
@@ -235,6 +239,8 @@ class Request:
         }
 
     def _version(self) -> int:
+        if self.compare:
+            return COMPARE_SCHEMA_VERSION
         if self.save:
             return SAVE_SCHEMA_VERSION
         return INJECT_SCHEMA_VERSION if self.kind == INJECT else SCHEMA_VERSION
@@ -360,6 +366,7 @@ def parse_request(document: Any, profile: PlatformProfile) -> Request:
         test,
         windows,
         save,
+        None if isinstance(request, request_schema.RecordRequest) else _compare(request, profile),
     )
 
 
@@ -378,6 +385,22 @@ def check_save(request: Request, library: Library | None) -> None:
         raise ValueError(f"start.save names {request.save}, which the save library doesn't hold")
     if request.steps[0].scene != save.scene:
         raise ValueError(f"steps[0].scene must be {save.scene}, the scene save {save.name} loads into")
+
+
+def _compare(
+    request: request_schema.LandingRequest | request_schema.ControlRequest | request_schema.InjectRequest,
+    profile: PlatformProfile,
+) -> tuple[int, ...] | None:
+    if request.compare is None:
+        return None
+    if request.schema_version < COMPARE_SCHEMA_VERSION:
+        raise ValueError(f"compare needs schema_version {COMPARE_SCHEMA_VERSION}")
+    if not request.compare:
+        raise ValueError("compare must be a non-empty list")
+    known = dict(profile.objects.sizes)
+    if unknown := [kind for kind in request.compare if kind not in known]:
+        raise ValueError(f"compare has an unknown type {unknown[0]}")
+    return tuple(request.compare)
 
 
 def _polls(value: int, name: str) -> int:

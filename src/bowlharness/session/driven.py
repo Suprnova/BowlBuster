@@ -14,6 +14,7 @@ from bowlharness.driving.navigation import Navigator
 from bowlharness.driving.placer import PlacementFault, Placer, ToolPlacer
 from bowlharness.driving.request import InjectTest, LandingTest, Request
 from bowlharness.profiles.profile import PlatformProfile
+from bowlharness.recording.changes import ChangeReader
 from bowlharness.recording.detection import Watchdog
 from bowlharness.recording.effects import EffectReader
 from bowlharness.recording.recorder import Recorder
@@ -140,6 +141,9 @@ class DrivenSession(Session):
                 clock=self._clock,
             )
         tracker = self._tracker
+        if tracker is not None:
+            types = self._request.compare or self._profile.objects.watched
+            recorder.listen(ChangeReader(self._target, self._profile, recorder, types).on_event)
         self._navigator = Navigator(
             self._target,
             self._profile,

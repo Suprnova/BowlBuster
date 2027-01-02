@@ -178,13 +178,19 @@
         }
       }
     },
+    "Compare": {
+      "description": "The types of the live objects a test compares before and after its windows and its reset, in place of the platform's default. Since schema_version 4.",
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 1
+    },
     "RecordRequest": {
       "description": "A route to drive and record, load by load.",
       "type": "object",
       "additionalProperties": false,
       "required": ["schema_version", "request_id", "kind", "start", "steps"],
       "properties": {
-        "schema_version": { "enum": [1, 2, 3] },
+        "schema_version": { "enum": [1, 2, 3, 4] },
         "request_id": { "$ref": "#/$defs/RequestId" },
         "kind": { "const": "record" },
         "start": { "$ref": "#/$defs/Start" },
@@ -200,7 +206,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "request_id", "kind", "start", "steps", "tests"],
       "properties": {
-        "schema_version": { "enum": [1, 2, 3] },
+        "schema_version": { "enum": [1, 2, 3, 4] },
         "request_id": { "$ref": "#/$defs/RequestId" },
         "kind": { "const": "landing" },
         "start": { "$ref": "#/$defs/Start" },
@@ -213,6 +219,7 @@
           "items": { "$ref": "#/$defs/LandingTest" }
         },
         "windows": { "$ref": "#/$defs/Windows" },
+        "compare": { "$ref": "#/$defs/Compare" },
         "observe": { "$ref": "common.schema.json#/$defs/Observe" },
         "input": { "$ref": "common.schema.json#/$defs/InputPolicy" },
         "client": { "description": "An opaque value the harness returns unread." }
@@ -224,7 +231,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "request_id", "kind", "start", "steps", "tests"],
       "properties": {
-        "schema_version": { "enum": [1, 2, 3] },
+        "schema_version": { "enum": [1, 2, 3, 4] },
         "request_id": { "$ref": "#/$defs/RequestId" },
         "kind": { "const": "control" },
         "start": { "$ref": "#/$defs/Start" },
@@ -237,6 +244,7 @@
           "items": { "$ref": "#/$defs/ControlTest" }
         },
         "windows": { "$ref": "#/$defs/Windows" },
+        "compare": { "$ref": "#/$defs/Compare" },
         "observe": { "$ref": "common.schema.json#/$defs/Observe" },
         "input": { "$ref": "common.schema.json#/$defs/InputPolicy" },
         "client": { "description": "An opaque value the harness returns unread." }
@@ -248,7 +256,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "request_id", "kind", "start", "steps", "tests"],
       "properties": {
-        "schema_version": { "enum": [2, 3] },
+        "schema_version": { "enum": [2, 3, 4] },
         "request_id": { "$ref": "#/$defs/RequestId" },
         "kind": { "const": "inject" },
         "start": { "$ref": "#/$defs/Start" },
@@ -261,6 +269,7 @@
           "items": { "$ref": "#/$defs/InjectTest" }
         },
         "windows": { "$ref": "#/$defs/Windows" },
+        "compare": { "$ref": "#/$defs/Compare" },
         "observe": { "$ref": "common.schema.json#/$defs/Observe" },
         "input": { "$ref": "common.schema.json#/$defs/InputPolicy" },
         "client": { "description": "An opaque value the harness returns unread." }

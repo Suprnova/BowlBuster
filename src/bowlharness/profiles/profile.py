@@ -253,6 +253,8 @@ class Objects:
         lookup: The dword holding the pointer to the lookup table.
         lookup_count: How many entries the table has.
         lookup_stride: The size of an entry, which starts with its id and then holds the object's address.
+        sizes: The size of a live base of each type: the type, then the bytes.
+        watched: The types whose objects a test compares before and after, unless its request names others.
     """
 
     base_count: int
@@ -264,6 +266,8 @@ class Objects:
     lookup: int
     lookup_count: int
     lookup_stride: int
+    sizes: tuple[tuple[int, int], ...]
+    watched: tuple[int, ...]
 
 
 @dataclass(frozen=True)

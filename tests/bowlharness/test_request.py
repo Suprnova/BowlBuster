@@ -446,3 +446,21 @@ def test_an_id_that_isnt_a_plain_file_name_is_refused(request_id: str) -> None:
 @pytest.mark.parametrize("request_id", ["r", "chain-tt01-b101x34-gg02-3rd", "BB02_v1.2"])
 def test_a_plain_file_name_is_an_id(request_id: str) -> None:
     assert parse_request(document(request_id=request_id), XBOX_NTSC_U).request_id == request_id
+
+
+def control(**changes: Any) -> dict[str, Any]:
+    return document(kind="control", tests=[{"step": 1}], **changes)
+
+
+def test_the_types_to_compare_write_back_at_version_4() -> None:
+    request = parse_request(control(schema_version=4, compare=[4, 11]), XBOX_NTSC_U)
+
+    assert request.compare == (4, 11)
+    assert (request.to_json()["compare"], request.to_json()["schema_version"]) == ([4, 11], 4)
+
+
+def test_types_to_compare_are_checked() -> None:
+    refused(control(compare=[4]), "compare needs schema_version 4")
+    refused(control(schema_version=4, compare=[]), "compare must be a non-empty list")
+    refused(control(schema_version=4, compare=[0xFE]), "compare has an unknown type 254")
+    refused(document(schema_version=4, compare=[4]), "compare")

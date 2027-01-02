@@ -196,6 +196,12 @@ class InjectTest:
     """
 
 
+type Compare = list[int]
+"""
+The types of the live objects a test compares before and after its windows and its reset, in place of the platform's default. Since schema_version 4.
+"""
+
+
 type Start = BootStart | SaveStart
 """
 How the run reaches its first step.
@@ -208,7 +214,7 @@ class RecordRequest:
     A route to drive and record, load by load.
     """
 
-    schema_version: Literal[1, 2, 3]
+    schema_version: Literal[1, 2, 3, 4]
     request_id: RequestId
     kind: Literal["record"]
     start: Start
@@ -227,7 +233,7 @@ class LandingRequest:
     A route to a target step, a landing placed there, and an exit step after it.
     """
 
-    schema_version: Literal[1, 2, 3]
+    schema_version: Literal[1, 2, 3, 4]
     request_id: RequestId
     kind: Literal["landing"]
     start: Start
@@ -237,6 +243,7 @@ class LandingRequest:
     The one test the request runs.
     """
     windows: Windows | None = None
+    compare: Compare | None = None
     observe: Observe | None = None
     input: InputPolicy | None = None
     client: Any | None = None
@@ -251,7 +258,7 @@ class ControlRequest:
     A route to a target step, watched with nothing placed, and an exit step after it.
     """
 
-    schema_version: Literal[1, 2, 3]
+    schema_version: Literal[1, 2, 3, 4]
     request_id: RequestId
     kind: Literal["control"]
     start: Start
@@ -261,6 +268,7 @@ class ControlRequest:
     The one test the request runs.
     """
     windows: Windows | None = None
+    compare: Compare | None = None
     observe: Observe | None = None
     input: InputPolicy | None = None
     client: Any | None = None
@@ -275,7 +283,7 @@ class InjectRequest:
     A route to a target step, injections written there, and an exit step after it.
     """
 
-    schema_version: Literal[2, 3]
+    schema_version: Literal[2, 3, 4]
     request_id: RequestId
     kind: Literal["inject"]
     start: Start
@@ -285,6 +293,7 @@ class InjectRequest:
     The one test the request runs.
     """
     windows: Windows | None = None
+    compare: Compare | None = None
     observe: Observe | None = None
     input: InputPolicy | None = None
     client: Any | None = None
