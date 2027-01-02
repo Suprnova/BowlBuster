@@ -95,4 +95,19 @@ public sealed class SweepSearchTests : IDisposable
 
         Assert.Equal("ORIG > TARG [target: 1st, 2nd, 3rd or 4th]", Assert.Single(found.Differing).ToString());
     }
+
+    [Fact]
+    public void Unknowns_EveryLandingHasOne_CountsEachLandingOnceAndGivesTheShortestChain()
+    {
+        Store(3);
+
+        string suspects = Rules.Replace("effects: [{ kind: counter-expiry, at: event }], status: modelled", "unknown: suspected-crash, suspect: event", StringComparison.Ordinal);
+        IReadOnlyList<SweptUnknown> unknowns = new SweepSearch(folder.FullName, Catalog(suspects), Simulator, new Classifier(Catalog(suspects), Platform)).Unknowns([TargetKey]);
+
+        SweptUnknown suspect = Assert.Single(unknowns, static unknown => unknown.Unknown.Reason is "suspected-crash");
+        Assert.Equal(new OutcomeKey("render.any", "always"), suspect.Unknown.Key);
+        Assert.Equal((12, "TARG", "ORIG > TARG [target: 1st]"), (suspect.Landings, suspect.FirstScene, suspect.Shortest.ToString()));
+        Assert.All(unknowns, static unknown => Assert.InRange(unknown.Landings, 1, 12));
+        Assert.Equal(unknowns.Select(static unknown => unknown.Landings).OrderDescending(), unknowns.Select(static unknown => unknown.Landings));
+    }
 }

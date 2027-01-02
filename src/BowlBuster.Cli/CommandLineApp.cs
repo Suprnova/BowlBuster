@@ -82,6 +82,7 @@ internal static class CommandLineApp
         root.Subcommands.Add(FillersCommand.Build(output, error));
         root.Subcommands.Add(SweepCommand.Build(output, error));
         root.Subcommands.Add(CacheCommand.Build(output, error));
+        root.Subcommands.Add(UnknownsCommand.Build(output, error));
         root.Subcommands.Add(PlaceCommand.Build(output, error));
         root.Subcommands.Add(CatalogCommand.Build(output, error));
 

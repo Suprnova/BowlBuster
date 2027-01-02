@@ -17,9 +17,6 @@ internal sealed class SweepFind
 {
     private const int DefaultLimit = 20;
 
-    /// <summary>The most targets a problem names before it only counts them.</summary>
-    private const int MostNamed = 5;
-
     private readonly Option<string?> effect = new("--effect") { Description = "The kind of effect to find, as the catalog names it." };
     private readonly Option<string?> rule = new("--rule") { Description = "The rule to find, by its ID, or one outcome of it: <rule>/<outcome>." };
     private readonly Option<string?> fieldName = new("--field") { Description = "The field to find writes to: <type>.<field>, with the catalog's names." };
@@ -83,7 +80,7 @@ internal sealed class SweepFind
             return CommandLineApp.Usage;
 
         SweepStatus[] stored = [.. into.Select(read.Sweep.Status)];
-        string[] lacking = [.. Lacking(stored, from, maxLoads)];
+        string[] lacking = [.. CacheCommand.Lacking(stored, from, maxLoads)];
         if (lacking is not [] && !parsed.GetValue(stale))
         {
             foreach (string problem in lacking) error.WriteLine(problem);
@@ -121,32 +118,6 @@ internal sealed class SweepFind
         FindCommand.WriteChains(found.Shortest, plans, read.Rules.Vocabulary, new LandingView(PlatformProfile.XboxNtscU, read.Rules.Vocabulary, Detail.Brief), output);
         return CommandLineApp.Success;
     });
-
-    /// <summary>
-    /// What of a search the sweep doesn't hold, or holds stale, each with the targets it is true of.
-    /// </summary>
-    private static IEnumerable<string> Lacking(IReadOnlyList<SweepStatus> stored, IReadOnlyList<LoadKey> origins, int? maxLoads)
-    {
-        HashSet<LoadKey> wanted = [.. origins];
-        return stored
-            .SelectMany(status => Problems(status).Select(problem => (Problem: problem, status.Target)))
-            .GroupBy(static pair => pair.Problem, static pair => CacheCommand.Name(pair.Target))
-            .Select(static group => $"{(group.Count() > MostNamed ? $"{group.Count()} targets" : string.Join(", ", group))}: {group.Key}.");
-
-        IEnumerable<string> Problems(SweepStatus status)
-        {
-            if (status.Changes is not []) return status.Changes.Select(CacheCommand.Describe);
-            if (status.Stored is null) return ["not swept"];
-
-            SweptOrigin[] current = [.. status.Current.Where(origin => wanted.Contains(origin.Origin))];
-            int shallow = current.Count(origin => origin.MaxLoads < maxLoads);
-            return
-            [
-                .. current.Length < wanted.Count ? [$"{wanted.Count - current.Length} origin(s) not swept since they were recorded"] : Array.Empty<string>(),
-                .. shallow > 0 ? [$"{shallow} origin(s) not swept as far as {maxLoads} load(s)"] : Array.Empty<string>(),
-            ];
-        }
-    }
 
     private static string Text(SweepQuery query) => string.Join(", ", new[]
     {

@@ -9,7 +9,8 @@ using BowlBuster.Simulation;
 namespace BowlBuster.Sweeps;
 
 /// <summary>
-/// Finds the chains of a stored sweep whose target landing matches a query, and simulates those it gives.
+/// Finds the chains of a stored sweep whose target landing matches a query, simulating those it gives, and lists what
+/// isn't known about its landings.
 /// </summary>
 /// <param name="folder">The folder the sweep is stored in.</param>
 /// <param name="catalog">The catalog, which says what each stored outcome does.</param>
@@ -64,6 +65,78 @@ public sealed class SweepSearch(string folder, RuleCatalog catalog, Func<ChainSi
             found.Sum(static target => target.Count),
             [.. chains.Select(static chain => chain.Chain)],
             [.. chains.Where(static chain => chain.Differs).Select(static chain => chain.Chain.Chain)]);
+    }
+
+    /// <summary>
+    /// Lists everything that isn't known about the landings stored, suspected crashes included.
+    /// </summary>
+    /// <param name="targets">The targets, each with a file.</param>
+    /// <returns>Each unknown once, the one most landings have first.</returns>
+    public IReadOnlyList<SweptUnknown> Unknowns(IReadOnlyCollection<LoadKey> targets)
+    {
+        ArgumentNullException.ThrowIfNull(targets);
+        return
+        [
+            .. targets
+                .AsParallel()
+                .AsOrdered()
+                .WithDegreeOfParallelism(FilesAtOnce)
+                .SelectMany(target => UnknownsOf(SweepFile.Read(SweepFile.PathOf(folder, target))))
+                .AsEnumerable()
+                .GroupBy(static found => found.Unknown)
+                .Select(static same => new SweptUnknown(
+                    same.Key,
+                    same.Sum(static found => found.Landings),
+                    same.Select(static found => found.FirstScene).Order(StringComparer.Ordinal).First(),
+                    same.MinBy(static found => found.Shortest.K)!.Shortest))
+                .OrderByDescending(static unknown => unknown.Landings),
+        ];
+    }
+
+    private IReadOnlyList<SweptUnknown> UnknownsOf(SweptTarget swept)
+    {
+        List<UnknownResult> unknowns = [];
+        Dictionary<UnknownResult, int> numbers = [];
+        int[] unknownOf = [.. swept.Rulings.Select(json => Resolve(StoredRuling.FromJson(json)).Unknown is { } unknown ? Number(unknown) : -1)];
+
+        long[] landings = new long[unknowns.Count];
+        long[] lastCounted = new long[unknowns.Count];
+        (int K, Phase Phase, LoadKey Origin)[] shortest = new (int, Phase, LoadKey)[unknowns.Count];
+        long current = 0;
+
+        foreach ((SweptOrigin origin, IReadOnlyList<StoredLanding?> stored) in swept.Header.Origins.Zip(swept.Landings))
+            foreach ((int index, StoredLanding? landing) in stored.Index())
+            {
+                current++;
+                foreach (int ruling in landing?.Rulings ?? [])
+                {
+                    int unknown = unknownOf[ruling];
+                    if (unknown < 0 || lastCounted[unknown] == current) continue;
+
+                    lastCounted[unknown] = current;
+                    landings[unknown]++;
+                    int k = (index / PhaseCount) + 1;
+                    if (shortest[unknown].K is 0 || k < shortest[unknown].K) shortest[unknown] = (k, (Phase)((index % PhaseCount) + 1), origin.Origin);
+                }
+            }
+
+        return
+        [
+            .. unknowns.Index().Where(unknown => landings[unknown.Index] > 0).Select(unknown =>
+            {
+                (int k, Phase phase, LoadKey origin) = shortest[unknown.Index];
+                Chain shape = LandingSearch.Shape(origin, swept.Header.Target, k);
+                return new SweptUnknown(unknown.Item, landings[unknown.Index], swept.Header.Target.Scene, new Chain(null, shape.Origin, shape.Fillers, shape.Target, new PhaseSet(phase)));
+            }),
+        ];
+
+        int Number(UnknownResult unknown)
+        {
+            if (numbers.TryGetValue(unknown, out int number)) return number;
+
+            unknowns.Add(unknown);
+            return numbers[unknown] = unknowns.Count - 1;
+        }
     }
 
     private (int Count, IReadOnlyList<Hit> Shortest) Hits(
@@ -170,3 +243,12 @@ public sealed class SweepSearch(string folder, RuleCatalog catalog, Func<ChainSi
 /// <param name="Shortest">The shortest of them, simulated.</param>
 /// <param name="Differing">Those of <paramref name="Shortest"/> that no longer land as the sweep stored: none unless what is stored is stale.</param>
 public sealed record SweepFindings(int Total, IReadOnlyList<FoundChain> Shortest, IReadOnlyList<Chain> Differing);
+
+/// <summary>
+/// Something not known about the landings of a stored sweep.
+/// </summary>
+/// <param name="Unknown">What isn't known.</param>
+/// <param name="Landings">How many landings have it, each counted once.</param>
+/// <param name="FirstScene">The first scene, in the order of their tags, with a landing that has it.</param>
+/// <param name="Shortest">The shortest chain to one.</param>
+public sealed record SweptUnknown(UnknownResult Unknown, long Landings, string FirstScene, Chain Shortest);

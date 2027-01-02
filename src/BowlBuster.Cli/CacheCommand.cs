@@ -10,6 +10,9 @@ namespace BowlBuster.Cli;
 /// </summary>
 internal static class CacheCommand
 {
+    /// <summary>The most targets a problem names before it only counts them.</summary>
+    private const int MostNamed = 5;
+
     public static Command Build(TextWriter output, TextWriter error)
     {
         SweepOptions inputs = new();
@@ -33,6 +36,32 @@ internal static class CacheCommand
     /// The width that lines targets up with each other and with what a command prints before them.
     /// </summary>
     public static int Width(IReadOnlyList<LoadKey> targets) => Math.Max(11, targets.Select(static target => Name(target).Length).DefaultIfEmpty().Max());
+
+    /// <summary>
+    /// What of a question the sweep doesn't hold, or holds stale, each with the targets it is true of.
+    /// </summary>
+    public static IEnumerable<string> Lacking(IReadOnlyList<SweepStatus> stored, IReadOnlyList<LoadKey> origins, int? maxLoads)
+    {
+        HashSet<LoadKey> wanted = [.. origins];
+        return stored
+            .SelectMany(status => Problems(status).Select(problem => (Problem: problem, status.Target)))
+            .GroupBy(static pair => pair.Problem, static pair => Name(pair.Target))
+            .Select(static group => $"{(group.Count() > MostNamed ? $"{group.Count()} targets" : string.Join(", ", group))}: {group.Key}.");
+
+        IEnumerable<string> Problems(SweepStatus status)
+        {
+            if (status.Changes is not []) return status.Changes.Select(Describe);
+            if (status.Stored is null) return ["not swept"];
+
+            SweptOrigin[] current = [.. status.Current.Where(origin => wanted.Contains(origin.Origin))];
+            int shallow = current.Count(origin => origin.MaxLoads < maxLoads);
+            return
+            [
+                .. current.Length < wanted.Count ? [$"{wanted.Count - current.Length} origin(s) not swept since they were recorded"] : Array.Empty<string>(),
+                .. shallow > 0 ? [$"{shallow} origin(s) not swept as far as {maxLoads} load(s)"] : Array.Empty<string>(),
+            ];
+        }
+    }
 
     private static string Describe(SweepStatus status, int recorded) => status switch
     {
