@@ -12,11 +12,12 @@ using System.Text.Json;
 namespace BowlBuster.Cli;
 
 /// <summary>
-/// <c>bowlbuster find</c>: searches for the chains whose target landing tests a hypothesis.
+/// <c>bowlbuster find</c>: searches for the chains whose target landing tests a hypothesis, by simulating them, or has an
+/// effect, a rule, a field or an object, in the stored sweep.
 /// </summary>
 /// <remarks>
-/// Finding none is an answer, and exits 0. Exits 64 when a hypothesis isn't in the catalog, 65 when the recordings hold
-/// no origin or no level to test it in, and 66 when the recordings or the disc can't be read.
+/// Finding none is an answer, and exits 0. Exits 64 when something searched for isn't in the catalog, 65 when the
+/// recordings hold no origin or no level to search or the sweep lacks some of it, and 66 when an input can't be read.
 /// </remarks>
 internal static class FindCommand
 {
@@ -24,33 +25,38 @@ internal static class FindCommand
 
     public static Command Build(TextWriter output, TextWriter error)
     {
-        Option<string[]> hypotheses = new("--hypothesis") { Description = "The hypothesis to find chains for, by its ID. Give it again for each of several.", Required = true };
-        Option<int> maxLoads = new("--max-loads") { Description = "The most loads from the origin to the target.", DefaultValueFactory = static _ => DefaultMaxLoads };
+        Option<string[]> hypotheses = new("--hypothesis") { Description = "The hypothesis to find chains for, by its ID. Give it again for each of several." };
+        Option<int?> maxLoads = new("--max-loads") { Description = $"The most loads from the origin to the target; else {DefaultMaxLoads} for a hypothesis, and as many as were swept for anything else." };
         Option<int?> fillers = new("--fillers") { Description = "How many of the shortest chains to also choose the levels between the origin and the target for, checking each finished chain." };
         Option<string?> prefer = PlanText.PreferOption("--fillers");
-        Option<DirectoryInfo?> recordings = RecordingInputs.RecordingsOption();
-        Option<DirectoryInfo?> disc = RecordingInputs.DiscOption("to name assets from");
-        Option<DirectoryInfo> catalog = CatalogCommand.CatalogOption();
+        SweepFind stored = new();
         Option<bool> json = new("--json") { Description = "Print the result as JSON." };
 
         maxLoads.Validators.Add(static result =>
         {
-            if (result.GetValueOrDefault<int>() < 1) result.AddError("--max-loads is at least 1.");
+            if (result.GetValueOrDefault<int?>() < 1) result.AddError("--max-loads is at least 1.");
         });
 
-        Command command = new("find", "Search for the chains whose target landing tests a hypothesis.") { hypotheses, maxLoads, fillers, prefer, recordings, disc, catalog, json };
+        Command command = new("find", "Search for the chains whose target landing tests a hypothesis, or does something the stored sweep holds.") { hypotheses, maxLoads, fillers, prefer, json };
+        stored.AddTo(command);
         command.Validators.Add(result =>
         {
             if (result.GetValue(fillers) < 1) result.AddError("--fillers is at least 1.");
             if (result.GetValue(prefer) is not null && result.GetValue(fillers) is null) result.AddError("--prefer needs --fillers.");
+
+            bool byHypothesis = result.GetResult(hypotheses) is not null;
+            if (byHypothesis && stored.Given(result) is [var given, ..]) result.AddError($"{given} searches the stored sweep, which --hypothesis doesn't.");
+            if (!byHypothesis && !stored.IsAsked(result)) result.AddError("Name what to find, with --hypothesis, --effect, --rule, --field or --object.");
         });
-        command.SetAction(parsed => CatalogCommand.WithCatalog(parsed.GetRequiredValue(catalog), error, rules => Run(
+        command.SetAction(parsed => parsed.GetResult(hypotheses) is null
+            ? stored.Run(parsed, parsed.GetValue(maxLoads), parsed.GetValue(fillers), parsed.GetValue(prefer), parsed.GetValue(json), output, error)
+            : CatalogCommand.WithCatalog(parsed.GetRequiredValue(stored.Inputs.Catalog), error, rules => Run(
             parsed.GetRequiredValue(hypotheses),
-            parsed.GetValue(maxLoads),
+            parsed.GetValue(maxLoads) ?? DefaultMaxLoads,
             parsed.GetValue(fillers),
             parsed.GetValue(prefer),
-            parsed.GetValue(recordings),
-            RecordingInputs.Disc(parsed.GetValue(disc)),
+            parsed.GetValue(stored.Inputs.Recordings),
+            RecordingInputs.Disc(parsed.GetValue(stored.Inputs.Disc)),
             rules,
             parsed.GetValue(json),
             output,
@@ -110,7 +116,14 @@ internal static class FindCommand
     private static void Write(IReadOnlyList<FoundChain> found, IReadOnlyList<IReadOnlyList<FillerPlan>?> plans, Vocabulary vocabulary, LandingView view, TextWriter output)
     {
         output.WriteLine($"found       {(found is [] ? "no chain" : $"{found.Count} chain(s), shortest first")}");
+        WriteChains(found, plans, vocabulary, view, output);
+    }
 
+    /// <summary>
+    /// Prints chains, each with its landings, what of them matches, and its plans.
+    /// </summary>
+    public static void WriteChains(IReadOnlyList<FoundChain> found, IReadOnlyList<IReadOnlyList<FillerPlan>?> plans, Vocabulary vocabulary, LandingView view, TextWriter output)
+    {
         foreach ((FoundChain chain, IReadOnlyList<FillerPlan>? plan) in found.Zip(plans))
         {
             output.WriteLine();
@@ -118,7 +131,7 @@ internal static class FindCommand
             foreach (FoundLanding landing in chain.Landings)
             {
                 output.WriteLine($"  {PhaseSet.Ordinal(landing.Phase)}  {LandingView.Summary(landing.Classification)}");
-                foreach (HypothesisMatch match in landing.Matches) output.WriteLine($"       {match.Hypothesis.Id}: {(match.Field is { } field ? view.Place(field) : "render path")}");
+                foreach (LandingMatch match in landing.Matches) output.WriteLine($"       {match.Name}: {(match.Field is { } field ? view.Place(field) : "render path")}");
             }
 
             if (plan is not null) PlanText.Write(plan, vocabulary, output);

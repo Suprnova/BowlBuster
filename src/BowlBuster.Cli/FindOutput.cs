@@ -3,6 +3,7 @@ using BowlBuster.Classification;
 using BowlBuster.Loads;
 using BowlBuster.Search;
 using BowlBuster.Simulation;
+using BowlBuster.Sweeps;
 
 namespace BowlBuster.Cli;
 
@@ -14,6 +15,13 @@ internal sealed record FindOutput(
 {
     public static FindOutput Of(IReadOnlyList<string> hypotheses, int maxLoads, int origins, IReadOnlyList<string> targets, IReadOnlyList<FoundChain> found, IReadOnlyList<IReadOnlyList<FillerPlan>?> plans, RecordingFolder folder, RuleCatalog rules) =>
         new(hypotheses, maxLoads, origins, targets, rules.Hash, folder.RecordingIds, [.. found.Zip(plans, (chain, plan) => ChainOutput.Of(chain, plan, rules.Vocabulary))]);
+
+    /// <summary>
+    /// A search of the stored sweep as <c>find --json</c> prints it, with what it covered and anything stale it read.
+    /// </summary>
+    internal sealed record OfSweep(
+        SweepQuery Query, int? MaxLoads, IReadOnlyList<string> Origins, IReadOnlyList<string> Targets, string Catalog, IReadOnlyList<string> Recordings,
+        IReadOnlyList<string> Stale, IReadOnlyList<string> Differing, int Total, IReadOnlyList<ChainOutput> Chains);
 
     internal sealed record ChainOutput(string Chain, int K, IReadOnlyList<LandingOutput> Landings, IReadOnlyList<PlanOutput>? Plans)
     {
@@ -27,6 +35,6 @@ internal sealed record FindOutput(
     internal sealed record LandingOutput(Phase TargetPhase, IReadOnlyList<string> Matches, LandingResult Landing)
     {
         public static LandingOutput Of(FoundLanding found) =>
-            new(found.Phase, [.. found.Matches.Select(static match => match.Hypothesis.Id).Distinct()], LandingResult.Of(found.Classification));
+            new(found.Phase, [.. found.Matches.Select(static match => match.Name).Distinct()], LandingResult.Of(found.Classification));
     }
 }

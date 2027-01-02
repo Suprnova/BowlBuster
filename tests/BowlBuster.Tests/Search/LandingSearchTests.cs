@@ -73,7 +73,7 @@ public class LandingSearchTests
         Assert.Equal(
             ["ORIG > TARG [target: 1st, 2nd, 3rd or 4th]", "ORIG > non-SB x1 > TARG [target: 1st, 2nd, 3rd or 4th]", "ORIG > non-SB x2 > TARG [target: 1st, 2nd, 3rd or 4th]"],
             found.Select(static chain => chain.Chain.ToString()));
-        Assert.All(found.SelectMany(static chain => chain.Landings), landing => Assert.Same(idea, Assert.Single(landing.Matches).Hypothesis));
+        Assert.All(found.SelectMany(static chain => chain.Landings), landing => Assert.Equal(idea.Id, Assert.Single(landing.Matches).Name));
     }
 
     [Fact]

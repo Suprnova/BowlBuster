@@ -15,9 +15,10 @@ internal static class CacheCommand
         SweepOptions inputs = new();
         Command status = new("status", "List what is stored for each recorded target, and what has made any of it stale.");
         inputs.AddTo(status);
-        status.SetAction(parsed => inputs.WithSweep(parsed, error, (sweep, _, describe) =>
+        status.SetAction(parsed => inputs.WithSweep(parsed, error, read =>
         {
-            describe(output);
+            Sweep sweep = read.Sweep;
+            read.Describe(output);
             int width = Width(sweep.Targets);
             foreach (LoadKey target in sweep.Targets) output.WriteLine($"{Name(target).PadRight(width)} {Describe(sweep.Status(target), sweep.Origins.Count)}");
             return CommandLineApp.Success;
@@ -48,7 +49,7 @@ internal static class CacheCommand
         var (least, most) => $"{least} to {most}",
     };
 
-    private static string Describe(SweepChange change) => change switch
+    public static string Describe(SweepChange change) => change switch
     {
         SweepChange.Format => "the file can't be read by this version",
         SweepChange.Rules => "the rules changed",

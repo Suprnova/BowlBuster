@@ -1,5 +1,6 @@
 using BowlBuster.Cli;
 using BowlBuster.Tests.Recordings;
+using System.Text.Json.Nodes;
 using static BowlBuster.Tests.Recordings.ScriptedScenes;
 
 namespace BowlBuster.Tests.Cli;
@@ -64,4 +65,53 @@ public sealed class SweepCommandTests : IDisposable
     [Fact]
     public void Sweep_IntoNoFolder_ExitsUnreadable() =>
         Assert.Equal(CommandLineApp.Unreadable, Run(["sweep"], Path.Combine(cache.FullName, "missing")));
+
+    [Fact]
+    public void Find_BeforeASweep_IsRefusedUntilItIsStored()
+    {
+        int before = Run(["find", "--effect", "stream-shift"]);
+        Run(["sweep", "--max-loads", "2"]);
+        int after = Run(["find", "--effect", "stream-shift"]);
+
+        Assert.Equal((CommandLineApp.Rejected, CommandLineApp.Success), (before, after));
+        Assert.StartsWith("TARG: not swept.", error.ToString(), StringComparison.Ordinal);
+        Assert.Matches(@"query +effect stream-shift\r?\nsearched +1 origin\(s\) into 1 target\(s\), as far apart as they were swept, on every phase\r?\nfound +no chain", output.ToString());
+    }
+
+    [Fact]
+    public void Find_FartherThanSwept_IsRefusedUnlessStaleIsAllowed()
+    {
+        Run(["sweep", "--max-loads", "2"]);
+
+        Assert.Equal(CommandLineApp.Rejected, Run(["find", "--effect", "stream-shift", "--max-loads", "3"]));
+        Assert.StartsWith("TARG: 1 origin(s) not swept as far as 3 load(s).", error.ToString(), StringComparison.Ordinal);
+        Assert.Equal(CommandLineApp.Success, Run(["find", "--effect", "stream-shift", "--max-loads", "3", "--stale"]));
+        Assert.Matches(@"stale +TARG: 1 origin\(s\) not swept as far as 3", output.ToString());
+    }
+
+    [Fact]
+    public void Find_AsJson_RecordsTheQueryAndTheTotal()
+    {
+        Run(["sweep", "--max-loads", "2"]);
+        output.GetStringBuilder().Clear();
+
+        Run(["find", "--field", "PLAT.motion.kind", "--json"]);
+
+        JsonNode result = JsonNode.Parse(output.ToString())!;
+        Assert.Equal("PLAT.motion.kind", result["query"]!["field"]!.GetValue<string>());
+        Assert.Equal(0, result["total"]!.GetValue<int>());
+        Assert.Equal("TARG", result["targets"]![0]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("Name what to find")]
+    [InlineData("'nothing' isn't an effect", "--effect", "nothing")]
+    [InlineData("--effect searches the stored sweep", "--effect", "stream-shift", "--hypothesis", "platform-freeze")]
+    [InlineData("--limit is at least 1.", "--effect", "stream-shift", "--limit", "0")]
+    [InlineData("Not recorded as a target: ORIG.", "--effect", "stream-shift", "--targets", "ORIG")]
+    public void Find_ThatCantBeRun_SaysWhyAndExitsUsage(string why, params string[] options)
+    {
+        Assert.Equal(CommandLineApp.Usage, Run(["find", .. options]));
+        Assert.StartsWith(why, error.ToString(), StringComparison.Ordinal);
+    }
 }

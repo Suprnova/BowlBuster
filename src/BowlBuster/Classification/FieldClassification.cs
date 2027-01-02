@@ -94,6 +94,24 @@ public abstract record Ruling
 
     /// <summary>The hypotheses the field definitely matches.</summary>
     public IReadOnlyList<Hypothesis> Hypotheses { get; init; } = [];
+
+    /// <summary>
+    /// The ruling with everything an outcome of a rule says. A crash no harness run shows becomes a suspect.
+    /// </summary>
+    internal Ruling Applying(Rule rule, Outcome outcome)
+    {
+        OutcomeKey key = new(rule.Id, outcome.Id);
+        UnknownResult? unknown = outcome.Unknown is { } reason ? new UnknownResult(reason, key, outcome.Suspect) : null;
+        CrashWindow? crash = outcome.Crash;
+
+        if (crash is not null && outcome.Status is not OutcomeStatus.Observed)
+        {
+            unknown ??= new UnknownResult(RuleReader.SuspectedCrash, key, crash);
+            crash = null;
+        }
+
+        return this with { Rule = rule, Outcome = outcome, Effects = outcome.Effects, Crash = crash, Unknown = unknown, Status = outcome.Status, Traced = outcome.Traced };
+    }
 }
 
 /// <summary>

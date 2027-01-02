@@ -97,10 +97,10 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
             phase,
             classification,
             [
-                .. Wanted(classification.Render).Select(static hypothesis => new HypothesisMatch(hypothesis, null)),
+                .. Wanted(classification.Render).Select(static hypothesis => new LandingMatch(hypothesis.Id, null)),
                 .. classification.Fields
                     .SelectMany(static field => field.Affected.Prepend(field))
-                    .SelectMany(field => Wanted(field).Select(hypothesis => new HypothesisMatch(hypothesis, field))),
+                    .SelectMany(field => Wanted(field).Select(hypothesis => new LandingMatch(hypothesis.Id, field))),
             ]);
 
         IEnumerable<Hypothesis> Wanted(Ruling ruling) => ruling.Hypotheses.Where(hypothesis => wanted.Contains(hypothesis));
@@ -108,23 +108,23 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
 }
 
 /// <summary>
-/// A chain a <see cref="LandingSearch"/> found.
+/// A chain a search found.
 /// </summary>
 /// <param name="Chain">The chain, whose <see cref="Chain.TargetPhases"/> are those it was found on. Its levels are scenes.</param>
 /// <param name="Landings">The target's landing on each of those phases.</param>
 public sealed record FoundChain(Chain Chain, IReadOnlyList<FoundLanding> Landings);
 
 /// <summary>
-/// A landing that matches a hypothesis searched for.
+/// A landing that matches what was searched for.
 /// </summary>
 /// <param name="Phase">The target's phase.</param>
 /// <param name="Classification">Everything the landing does.</param>
 /// <param name="Matches">What it matches.</param>
-public sealed record FoundLanding(Phase Phase, LandingClassification Classification, IReadOnlyList<HypothesisMatch> Matches);
+public sealed record FoundLanding(Phase Phase, LandingClassification Classification, IReadOnlyList<LandingMatch> Matches);
 
 /// <summary>
-/// What of a landing matches a hypothesis.
+/// What of a landing matches.
 /// </summary>
-/// <param name="Hypothesis">The hypothesis.</param>
+/// <param name="Name">What it matches or how it was classified: a hypothesis's ID; or a rule's ID with its outcome's after a slash, or the engine's verdict.</param>
 /// <param name="Field">The field, or for a lookup entry the object that loses it; <see langword="null"/> for the render path.</param>
-public readonly record struct HypothesisMatch(Hypothesis Hypothesis, FieldClassification? Field);
+public readonly record struct LandingMatch(string Name, FieldClassification? Field);

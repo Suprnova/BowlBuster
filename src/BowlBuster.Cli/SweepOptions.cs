@@ -2,9 +2,11 @@ using BowlBuster.Catalog;
 using BowlBuster.Classification;
 using BowlBuster.Discs;
 using BowlBuster.Platforms;
+using BowlBuster.Recordings;
 using BowlBuster.Simulation;
 using BowlBuster.Sweeps;
 using System.CommandLine;
+using System.CommandLine.Parsing;
 
 namespace BowlBuster.Cli;
 
@@ -17,27 +19,35 @@ internal sealed class SweepOptions
     public const string CacheVariable = "BOWL_CACHE";
 
     private readonly Option<DirectoryInfo?> cache = new("--cache") { Description = $"The folder the sweep is stored in; else {CacheVariable}." };
-    private readonly Option<DirectoryInfo?> recordings = RecordingInputs.RecordingsOption();
-    private readonly Option<DirectoryInfo?> disc = RecordingInputs.DiscOption("to name assets from");
-    private readonly Option<DirectoryInfo> catalog = CatalogCommand.CatalogOption();
+
+    public Option<DirectoryInfo?> Recordings { get; } = RecordingInputs.RecordingsOption();
+
+    public Option<DirectoryInfo?> Disc { get; } = RecordingInputs.DiscOption("to name assets from");
+
+    public Option<DirectoryInfo> Catalog { get; } = CatalogCommand.CatalogOption();
 
     public void AddTo(Command command)
     {
         command.Options.Add(cache);
-        command.Options.Add(recordings);
-        command.Options.Add(disc);
-        command.Options.Add(catalog);
+        command.Options.Add(Recordings);
+        command.Options.Add(Disc);
+        command.Options.Add(Catalog);
     }
+
+    /// <summary>
+    /// Whether the command line names the sweep's folder.
+    /// </summary>
+    public bool NamesCache(CommandResult result) => result.GetResult(cache) is not null;
 
     /// <summary>
     /// Reads everything and uses the sweep.
     /// </summary>
     /// <param name="parsed">The command line.</param>
     /// <param name="error">Where problems go.</param>
-    /// <param name="use">Uses the sweep, given the means to print what it is computed from, and gives the exit code.</param>
+    /// <param name="use">Uses the sweep, and gives the exit code.</param>
     /// <returns>The exit code.</returns>
-    public int WithSweep(ParseResult parsed, TextWriter error, Func<Sweep, RuleCatalog, Action<TextWriter>, int> use) =>
-        CatalogCommand.WithCatalog(parsed.GetRequiredValue(catalog), error, rules =>
+    public int WithSweep(ParseResult parsed, TextWriter error, Func<SweepInputsRead, int> use) =>
+        CatalogCommand.WithCatalog(parsed.GetRequiredValue(Catalog), error, rules =>
         {
             if ((parsed.GetValue(cache) ?? RecordingInputs.Named(CacheVariable)) is not { } folder)
             {
@@ -45,7 +55,7 @@ internal sealed class SweepOptions
                 return CommandLineApp.Usage;
             }
 
-            if (RecordingInputs.Disc(parsed.GetValue(disc)) is not { } root)
+            if (RecordingInputs.Disc(parsed.GetValue(Disc)) is not { } root)
             {
                 error.WriteLine($"Name the extracted disc with --disc or {RecordingInputs.DiscVariable}.");
                 return CommandLineApp.Usage;
@@ -57,23 +67,57 @@ internal sealed class SweepOptions
                 return CommandLineApp.Unreadable;
             }
 
-            return RecordingInputs.WithFolder(parsed.GetValue(recordings), root, rules.Vocabulary, error, (recorded, from) =>
+            return RecordingInputs.WithFolder(parsed.GetValue(Recordings), root, rules.Vocabulary, error, (recorded, from) =>
             {
                 PlatformProfile profile = PlatformProfile.XboxNtscU;
                 DiscLayers layers = new(root.FullName, profile);
-                Sweep sweep = new(
-                    profile,
-                    recorded.Library,
-                    () => new ChainSimulator(profile, recorded.Library, recorded, layers),
-                    new Classifier(rules, profile),
-                    new SweepBasis(rules.MatchHash, SweepInputs.Build, SweepInputs.Disc(root.FullName)),
-                    folder.FullName);
+                ChainSimulator Simulator() => new(profile, recorded.Library, recorded, layers);
+                Classifier classifier = new(rules, profile);
+                SweepBasis basis = new(rules.MatchHash, SweepInputs.Build, SweepInputs.Disc(root.FullName));
 
-                return use(sweep, rules, output =>
+                return use(new(new Sweep(profile, recorded.Library, Simulator, classifier, basis, folder.FullName), rules, recorded, Simulator, classifier, folder, output =>
                 {
                     RunInputs.Write(rules, recorded, from, root, output);
                     output.WriteLine($"cache       {folder.FullName}");
-                });
+                }));
             });
         });
+
+    /// <summary>
+    /// Finds the recorded loads of levels written as a list.
+    /// </summary>
+    /// <param name="levels">The levels, separated by commas, or <see langword="null"/> for every load.</param>
+    /// <param name="recorded">The loads to choose from.</param>
+    /// <param name="vocabulary">The levels' names.</param>
+    /// <param name="role">What the loads are, completing "Not recorded as ...".</param>
+    /// <param name="error">Where problems go.</param>
+    /// <returns>The loads, in every recorded costume, or <see langword="null"/> after saying on <paramref name="error"/> which level has none.</returns>
+    public static IReadOnlyList<LoadKey>? Chosen(string? levels, IReadOnlyList<LoadKey> recorded, Vocabulary vocabulary, string role, TextWriter error)
+    {
+        string[] names = levels?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [];
+        if (names is []) return recorded;
+
+        string[] refused = [.. names.Where(name => recorded.All(key => key.Scene != vocabulary.SceneOf(name)))];
+        if (refused is [])
+        {
+            HashSet<string> scenes = [.. names.Select(vocabulary.SceneOf)];
+            return [.. recorded.Where(key => scenes.Contains(key.Scene))];
+        }
+
+        error.WriteLine($"Not recorded as {role}: {string.Join(", ", refused)}.");
+        return null;
+    }
 }
+
+/// <summary>
+/// The stored sweep and everything read to use it.
+/// </summary>
+/// <param name="Sweep">The sweep.</param>
+/// <param name="Rules">The catalog.</param>
+/// <param name="Recorded">The recordings.</param>
+/// <param name="Simulator">Makes a simulator over them.</param>
+/// <param name="Classifier">Classifies by <paramref name="Rules"/>.</param>
+/// <param name="Folder">The folder the sweep is stored in.</param>
+/// <param name="Describe">Prints what was read.</param>
+internal sealed record SweepInputsRead(
+    Sweep Sweep, RuleCatalog Rules, RecordingFolder Recorded, Func<ChainSimulator> Simulator, Classifier Classifier, DirectoryInfo Folder, Action<TextWriter> Describe);

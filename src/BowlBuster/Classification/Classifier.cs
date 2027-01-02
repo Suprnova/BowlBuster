@@ -161,7 +161,7 @@ public sealed partial class Classifier
                         return result with { Rule = rule, Conditions = Recorded(rule, tested), Unknown = new UnknownResult(unavailable.Reason!.Value.ReasonName(), key) };
                     }
 
-                    return Apply(result with { Rule = rule, Outcome = outcome, Conditions = Recorded(rule, tested) }, rule, outcome);
+                    return (result with { Conditions = Recorded(rule, tested) }).Applying(rule, outcome);
                 }
 
                 if (!rule.Inherits) break;
@@ -178,21 +178,6 @@ public sealed partial class Classifier
                 tested.Add(new(name, Evaluate(name)));
 
             return tested;
-        }
-
-        private static Ruling Apply(Ruling result, Rule rule, Outcome outcome)
-        {
-            OutcomeKey key = new(rule.Id, outcome.Id);
-            UnknownResult? unknown = outcome.Unknown is { } reason ? new UnknownResult(reason, key, outcome.Suspect) : null;
-            CrashWindow? crash = outcome.Crash;
-
-            if (crash is not null && outcome.Status is not OutcomeStatus.Observed)
-            {
-                unknown ??= new UnknownResult(RuleReader.SuspectedCrash, key, crash);
-                crash = null;
-            }
-
-            return result with { Effects = outcome.Effects, Crash = crash, Unknown = unknown, Status = outcome.Status, Traced = outcome.Traced };
         }
 
         private IEnumerable<Rule> Candidates(Claim claim)

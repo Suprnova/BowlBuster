@@ -1,4 +1,3 @@
-using BowlBuster.Catalog;
 using BowlBuster.Recordings;
 using BowlBuster.Sweeps;
 using System.CommandLine;
@@ -30,45 +29,30 @@ internal static class SweepCommand
 
         Command command = new("sweep", "Simulate every recorded origin into every recorded target, and store what each landing does.") { maxLoads, origins, targets, threads };
         inputs.AddTo(command);
-        command.SetAction(parsed => inputs.WithSweep(parsed, error, (sweep, rules, describe) =>
+        command.SetAction(parsed => inputs.WithSweep(parsed, error, read =>
         {
+            Sweep sweep = read.Sweep;
             if (sweep.Origins is [] || sweep.Targets is [])
             {
                 error.WriteLine(sweep.Origins is [] ? "No recorded load sets the sphere, so no chain can start." : "No recorded load has a landing.");
                 return CommandLineApp.Rejected;
             }
 
-            if (Chosen(parsed.GetValue(origins), sweep.Origins, rules.Vocabulary, "an origin", error) is not { } from
-                || Chosen(parsed.GetValue(targets), sweep.Targets, rules.Vocabulary, "a target", error) is not { } into)
+            if (SweepOptions.Chosen(parsed.GetValue(origins), sweep.Origins, read.Rules.Vocabulary, "an origin", error) is not { } from
+                || SweepOptions.Chosen(parsed.GetValue(targets), sweep.Targets, read.Rules.Vocabulary, "a target", error) is not { } into)
                 return CommandLineApp.Usage;
 
-            describe(output);
+            read.Describe(output);
             Run(sweep, from, into, parsed.GetValue(maxLoads), parsed.GetValue(threads), output);
             return CommandLineApp.Success;
         }));
         return command;
     }
 
-    private static void AtLeastOne(Option<int> option) => option.Validators.Add(result =>
+    public static void AtLeastOne<T>(Option<T> option) => option.Validators.Add(result =>
     {
-        if (result.GetValueOrDefault<int>() < 1) result.AddError($"{option.Name} is at least 1.");
+        if (result.GetValueOrDefault<T>() is < 1) result.AddError($"{option.Name} is at least 1.");
     });
-
-    private static IReadOnlyList<LoadKey>? Chosen(string? levels, IReadOnlyList<LoadKey> recorded, Vocabulary vocabulary, string role, TextWriter error)
-    {
-        string[] names = levels?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [];
-        if (names is []) return recorded;
-
-        string[] refused = [.. names.Where(name => recorded.All(key => key.Scene != vocabulary.SceneOf(name)))];
-        if (refused is [])
-        {
-            HashSet<string> scenes = [.. names.Select(vocabulary.SceneOf)];
-            return [.. recorded.Where(key => scenes.Contains(key.Scene))];
-        }
-
-        error.WriteLine($"Not recorded as {role}: {string.Join(", ", refused)}.");
-        return null;
-    }
 
     private static void Run(Sweep sweep, IReadOnlyList<LoadKey> origins, IReadOnlyList<LoadKey> targets, int maxLoads, int threads, TextWriter output)
     {
