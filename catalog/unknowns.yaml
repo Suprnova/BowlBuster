@@ -2209,7 +2209,6 @@
 - { rule: model.animation, outcome: lost, reason: untraced-reader, scene: AM04 }
 - { rule: model.flags, outcome: other, reason: untraced-reader, scene: AM04 }
 - { rule: pointer-array.entry, outcome: used, reason: untraced-reader, scene: AM04 }
-- { rule: render.bucket, outcome: culled-faults, reason: suspected-crash, scene: AM04 }
 - { rule: render.bucket, outcome: culled-writes, reason: untraced-target, scene: AM04 }
 - { rule: render.bucket, outcome: no-original-bytes, reason: no-original-bytes, scene: AM04 }
 - { rule: render.bucket, outcome: unculled-writes, reason: untraced-target, scene: AM04 }

@@ -18,11 +18,16 @@ rules:
       - id: culled-faults
         when: { render.bucket-add: culled-faults }
         crash: view
-        status: derived
-        traced: full
+        status: observed
         evidence:
           - "exe xbox 0x183A50: sends S to the frustum cull when the byte at S+0x4E is non-zero"
           - "exe xbox 0x1B58ED: once the box is in view, writes its bounding sphere to (u32 at S+0x10) + 0x2C, which can't be written"
+          - "exe xbox 0x1836E7: a box with a NaN in it is never out of view"
+          - "run a-gg02-widget-a1"
+          - "run b-tr01-entity-a1"
+          - "run c-sc02-asset-a1"
+          - "run d-bb01-header-a1"
+          - "run e-pt02-origin-a1"
         report: "the game crashes as soon as the stale model comes into view"
         explanation: >
           The landing leaves a model the game no longer uses in the render list. The first time its box comes on

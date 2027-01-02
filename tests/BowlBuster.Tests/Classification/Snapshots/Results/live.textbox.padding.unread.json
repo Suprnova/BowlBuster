@@ -3,20 +3,13 @@
     "rule": "render.bucket",
     "outcome": "culled-faults",
     "effects": [],
-    "crash": null,
-    "unknown": {
-      "reason": "suspected-crash",
-      "key": {
-        "rule": "render.bucket",
-        "outcome": "culled-faults"
-      },
-      "suspect": {
-        "from": "view",
-        "by": "view"
-      }
+    "crash": {
+      "from": "view",
+      "by": "view"
     },
-    "status": "derived",
-    "traced": true,
+    "unknown": null,
+    "status": "observed",
+    "traced": false,
     "conditions": {
       "render.bucket-add": "culled-faults"
     },
