@@ -15,6 +15,19 @@ rules:
         report: "the render returns at once: no render effect"
         status: derived
         evidence: ["exe xbox 0x183FF0: xModelBucket_Add returns unless (u16 at S+0x4C) & 0x401 == 1"]
+      - id: in-view-faults
+        when: { render.bucket-add: in-view-faults }
+        crash: { from: play, by: play }
+        status: observed
+        evidence:
+          - "exe xbox 0x1836E7: a box with an infinity or a NaN in it is never out of view"
+          - "exe xbox 0x1B58ED: writes the bounding sphere of a box in view to (u32 at S+0x10) + 0x2C, which can't be written"
+          - "run a-gg02-widget-a1"
+          - "run b-tr01-entity-a1"
+          - "run c-sc02-asset-a1"
+          - "run d-bb01-header-a1"
+        report: "the game crashes during play, on the first frame S is drawn"
+        notes: "Runners' term: a PBC."
       - id: culled-faults
         when: { render.bucket-add: culled-faults }
         crash: view
@@ -22,11 +35,6 @@ rules:
         evidence:
           - "exe xbox 0x183A50: sends S to the frustum cull when the byte at S+0x4E is non-zero"
           - "exe xbox 0x1B58ED: once the box is in view, writes its bounding sphere to (u32 at S+0x10) + 0x2C, which can't be written"
-          - "exe xbox 0x1836E7: a box with a NaN in it is never out of view"
-          - "run a-gg02-widget-a1"
-          - "run b-tr01-entity-a1"
-          - "run c-sc02-asset-a1"
-          - "run d-bb01-header-a1"
           - "run e-pt02-origin-a1"
         report: "the game crashes as soon as the stale model comes into view"
         explanation: >

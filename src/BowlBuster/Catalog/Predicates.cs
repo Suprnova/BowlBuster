@@ -17,7 +17,7 @@ public static class Predicates
     /// </summary>
     public static IReadOnlyList<PredicateDeclaration> All { get; } =
     [
-        new("render.bucket-add", new NamedValues(["returns", "culled-faults", "culled-writes", "unculled-faults", "unculled-writes", "unsettled", "above-heap", "no-original-bytes", "volatile"])),
+        new("render.bucket-add", new NamedValues(["returns", "in-view-faults", "culled-faults", "culled-writes", "unculled-faults", "unculled-writes", "unsettled", "above-heap", "no-original-bytes", "volatile"])),
         new("object.gets-exit-events", FlagValues.Instance),
         new("object.has-vtable", FlagValues.Instance),
         new("object.links", new NamedValues(["none", "unset", "overwritten", "intact"])),

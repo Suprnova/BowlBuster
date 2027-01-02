@@ -54,6 +54,18 @@ public class BucketAddTests
         Assert.Equal(expected, predicate.Evaluate(Instance(1, 0xFF, data, Unmapped)).Value);
 
     [Theory]
+    [InlineData(0x3F800000u, Unmapped, "culled-faults")]
+    [InlineData(0x7FC00000u, Unmapped, "in-view-faults")]
+    [InlineData(0xFF800000u, Unmapped, "in-view-faults")]
+    [InlineData(0x7FC00000u, Heap, "culled-writes")]
+    public void Evaluate_ByTheBox_FaultsInViewWhenItIsNotFinite(uint last, uint data, string expected)
+    {
+        IEnumerable<(uint, uint, int)> box = Enumerable.Range(0, 6).Select(index => (0x64 + (4 * (uint)index), index is 5 ? last : 0u, 4));
+
+        Assert.Equal(expected, predicate.Evaluate(Context([(0x10, data, 4), (0x4C, 1, 2), (0x4E, 1, 1), .. box])).Value);
+    }
+
+    [Theory]
     [InlineData(Heap, Heap, "unculled-writes")]
     [InlineData(Heap, Code, "unculled-writes")]
     [InlineData(Heap, Unmapped, "unculled-faults")]

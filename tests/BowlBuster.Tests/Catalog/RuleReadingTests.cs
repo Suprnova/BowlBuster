@@ -231,7 +231,7 @@ public class RuleReadingTests
                 outcomes:
                   - { id: returns, when: { render.bucket-add: [returns, above-heap] }, effects: [{ kind: none }], status: modelled, report: r }
                   - { id: mapped, when: { render.bucket-add: [culled-writes, unculled-writes] }, effects: [{ kind: memory-write, at: view }], unknown: untraced-reader, status: modelled, report: "writes into {target}" }
-                  - { id: other, when: { render.bucket-add: [culled-faults, unculled-faults, unsettled, no-original-bytes, volatile] }, unknown: suspected-crash, suspect: view, report: "{block}" }
+                  - { id: other, when: { render.bucket-add: [in-view-faults, culled-faults, unculled-faults, unsettled, no-original-bytes, volatile] }, unknown: suspected-crash, suspect: view, report: "{block}" }
             """).Single().Fields);
 
     [Theory]

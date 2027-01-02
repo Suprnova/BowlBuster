@@ -13,7 +13,8 @@ namespace BowlBuster.Classification.Conditions;
 /// </para>
 /// <para>
 /// A bone count other than zero sends the instance to the frustum cull (<c>0x183600</c>). Once its box is in view,
-/// <c>0x1B58D0</c> writes a sphere of 16 bytes at <c>data + 0x2C</c>.
+/// <c>0x1B58D0</c> writes a sphere of 16 bytes at <c>data + 0x2C</c>. A box with an infinity or a NaN in it is always in
+/// view, because no comparison with a plane puts it outside.
 /// </para>
 /// <para>
 /// A bone count of zero sends it to <c>0x1B57E0</c>, which reads the sphere at <c>data + 0x1C</c>, transforms it by the
@@ -63,7 +64,7 @@ public sealed class BucketAdd(PlatformProfile profile) : IPredicate
         if (instance.ReadPointer("data", out uint data) is { } noData) return Unread(noData);
 
         bool? writes = profile.Memory.CanWrite(unchecked(data + WorldSphere), SphereSize);
-        if (bones is not 0) return Named("culled", writes);
+        if (bones is not 0) return writes is false && instance.HoldsNonFinite("box") ? "in-view-faults" : Named("culled", writes);
 
         if (instance.ReadPointer("mat", out uint matrix) is { } noMatrix) return Unread(noMatrix);
 

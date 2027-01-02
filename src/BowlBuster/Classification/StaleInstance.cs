@@ -43,5 +43,13 @@ internal sealed class StaleInstance(Landing landing, PlatformProfile profile)
         return null;
     }
 
+    /// <summary>
+    /// Whether a field of floats holds an infinity or a NaN before the write. It is <see langword="false"/> when the
+    /// field's bytes can't be known.
+    /// </summary>
+    public bool HoldsNonFinite(string field) =>
+        FieldBytes.Read(landing.Memory, AddressOf(field), FieldNamed(field).Size).Bytes is { } bytes
+        && bytes.Chunk(sizeof(float)).Any(static value => !float.IsFinite(BinaryPrimitives.ReadSingleLittleEndian(value)));
+
     private LiveField FieldNamed(string name) => profile.Pools.InstanceFields.Single(field => field.Name == name);
 }
