@@ -15,6 +15,7 @@ from bowlharness.driving.placer import PlacementFault, Placer, ToolPlacer
 from bowlharness.driving.request import InjectTest, LandingTest, Request
 from bowlharness.profiles.profile import PlatformProfile
 from bowlharness.recording.detection import Watchdog
+from bowlharness.recording.effects import EffectReader
 from bowlharness.recording.recorder import Recorder
 from bowlharness.recording.result import Ending, build_result, harness_version, moment, write_result
 from bowlharness.recording.stages import StageTracker
@@ -180,6 +181,7 @@ class DrivenSession(Session):
             scene = self._request.steps[test.step].scene
             self._injector = Injector(self._target, self._profile, recorder, test, scene, self._current_step)
             recorder.listen(self._injector.on_event)
+        recorder.listen(EffectReader(self._target, self._profile, recorder).on_event)
         navigator.start()
         return recorder, watchdog
 

@@ -45,6 +45,8 @@ class Points:
     scene_id: Point
     first_stale_write: Point
     reset: Point
+    reset_done: Point
+    task_box: Point
     pad_read: Point
 
 
@@ -207,6 +209,7 @@ class Globals:
     scene_pointer: int
     token_count: int
     manliness_count: int
+    manliness_level: int
     play_state: int
     game_mode: int
     active_port: int
@@ -244,6 +247,7 @@ class Objects:
         base_count: Where the scene holds the number of live bases.
         base_array: Where the scene holds the pointer to the array of base pointers.
         base_id: Where a base holds its id.
+        base_type: Where a base holds its type, a byte.
         base_asset: Where a base holds the pointer to its asset.
         asset_id: Where an asset holds its id.
         lookup: The dword holding the pointer to the lookup table.
@@ -254,11 +258,34 @@ class Objects:
     base_count: int
     base_array: int
     base_id: int
+    base_type: int
     base_asset: int
     asset_id: int
     lookup: int
     lookup_count: int
     lookup_stride: int
+
+
+@dataclass(frozen=True)
+class Challenges:
+    """What the reads of a level's task boxes and race timers need.
+
+    Attributes:
+        box_register: The register that holds the task box where the game sets its state by a call. The state is the
+            first argument.
+        saved_state_return: The return address of the call that sets a task box's state from the save.
+        task_box: The type of a task box's base.
+        task_box_state: Where a task box holds its state, a signed dword.
+        race_timer: The type of a race timer's base.
+        race_timer_best: Where a race timer holds its best time, a float.
+    """
+
+    box_register: str
+    saved_state_return: int
+    task_box: int
+    task_box_state: int
+    race_timer: int
+    race_timer_best: int
 
 
 @dataclass(frozen=True)
@@ -665,6 +692,7 @@ class PlatformProfile:
     globals: Globals
     bowl_storage: BowlStorage
     objects: Objects
+    challenges: Challenges
     input: Input
     navigation: Navigation
     scene_classes: SceneClasses

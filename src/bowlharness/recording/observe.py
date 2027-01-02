@@ -5,7 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from bowlharness.profiles.profile import Costumes, Globals, Heap, Layers
+from bowlharness.profiles.profile import Costumes, Globals, Heap, Layers, PlatformProfile
 
 type Read = Callable[[int, int], bytes]
 
@@ -108,6 +108,14 @@ def loading_layer(read: Read, layers: Layers) -> dict[str, Any]:
     array = u32(read, archive + layers.layers_offset)
     pointers = struct.unpack(f"<{count}I", read(array, 4 * count))
     return {"archive": name.removesuffix(layers.extension), "layer": pointers.index(layer)}
+
+
+def live_bases(read: Read, profile: PlatformProfile) -> list[int]:
+    """The addresses of the scene's live bases, in the order of its base array."""
+    scene = u32(read, profile.globals.scene_pointer)
+    count = u32(read, scene + profile.objects.base_count)
+    array = u32(read, scene + profile.objects.base_array)
+    return [address for address in struct.unpack(f"<{count}I", read(array, count * 4)) if address]
 
 
 def bowl_statics(read: Read, globals_: Globals) -> dict[str, Any]:

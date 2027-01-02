@@ -13,6 +13,7 @@ ARCHIVE = 0x4000
 ARRAY = 0x4400
 LAYER_OBJECTS = 0x4800
 SCENE_OBJECT = 0x5000
+TASK_BOX = 0x5800
 SEQUENCES = 0x7000
 UI_SCENE = 0x6000
 UI_BASES = 0x6100
@@ -146,6 +147,7 @@ class ScriptedGame:
             self._profile.globals.scene_counter: struct.pack("<I", counter),
             self._profile.globals.current_scene: _tag(scene),
             **{address: bytes(4) for address in self._profile.globals.watched},
+            self._profile.globals.manliness_level: bytes(4),
             **self._capturable(depth),
             **self._heap0(depth, last_block),
             **self._costumes(extras or {}, cheats),
@@ -229,8 +231,17 @@ class ScriptedGame:
         else:
             self._step(point, (0x9500,), eax=sphere)
 
-    def reset(self) -> None:
-        self._step(self._profile.points.reset.entry[0], (0x703DE,))
+    def reset(self, memory: dict[int, bytes] | None = None) -> None:
+        self._step(self._profile.points.reset.entry[0], (0x703DE,), memory=memory)
+
+    def reset_done(self, memory: dict[int, bytes] | None = None) -> None:
+        self._step(self._profile.points.reset_done.entry[0], (0,), memory=memory)
+
+    def task_box(self, box_id: int, state: int, caller: int) -> None:
+        """A task box given ``state`` by the call that returns to ``caller``."""
+        memory = {TASK_BOX + self._profile.objects.base_id: struct.pack("<I", box_id)}
+        registers = {self._profile.challenges.box_register: TASK_BOX}
+        self._step(self._profile.points.task_box.entry[0], (caller, state), registers=registers, memory=memory)
 
     def watch(self, address: int, value: int, pc: int = 0x9600) -> None:
         """A write of ``value`` to a watched ``address``, with a stack of two words."""

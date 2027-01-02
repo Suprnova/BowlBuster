@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from bowlharness.driving.request import ADDRESS, ASSET, LIVE, Target
 from bowlharness.profiles.profile import PlatformProfile
-from bowlharness.recording.observe import Read, u32
+from bowlharness.recording.observe import Read, live_bases, u32
 from bowlharness.target import TargetError
 
 NO_BASE = "no base"
@@ -47,10 +47,8 @@ def _resolve(target: Target, read: Read, profile: PlatformProfile) -> Resolved |
     assert target.id is not None
     objects = profile.objects
     if target.kind in (ASSET, LIVE):
-        scene = u32(read, profile.globals.scene_pointer)
-        count = u32(read, scene + objects.base_count)
-        pointers = struct.unpack(f"<{count}I", read(u32(read, scene + objects.base_array), count * 4))
-        base = next((p for p in pointers if p and u32(read, p + objects.base_id) == target.id), None)
+        bases = live_bases(read, profile)
+        base = next((base for base in bases if u32(read, base + objects.base_id) == target.id), None)
         if base is None:
             return Unresolved(NO_BASE)
         if target.kind == LIVE:

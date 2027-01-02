@@ -184,6 +184,8 @@ class Recorder:
         self._arm(points.players_done, self._players_done)
         self._arm(points.scene_id, self._scene_id, at_return=True)
         self._arm(points.reset, self._reset)
+        self._arm(points.reset_done, self._reset_done)
+        self._arm(points.task_box, self._task_box)
         self._manifest.write(self._manifest_path)
 
     def finish(self, interrupted: str | None = None, ended: str | None = None) -> None:
@@ -578,6 +580,20 @@ class Recorder:
 
     def _reset(self, hit: Hit) -> None:
         self._emit("reset", counter=self._counter)
+
+    def _reset_done(self, hit: Hit) -> None:
+        self._emit("reset_done", counter=self._counter)
+
+    def _task_box(self, hit: Hit) -> None:
+        challenges = self._profile.challenges
+        self._emit(
+            "task_box",
+            counter=self._counter,
+            id=u32(self._target.read, hit.registers[challenges.box_register] + self._profile.objects.base_id),
+            state=hit.arg(0),
+            saved=hit.caller == challenges.saved_state_return,
+            caller=hit.caller,
+        )
 
     def _arm_heap_events(self, wanted: bool) -> None:
         if wanted == bool(self._heap_handles):
