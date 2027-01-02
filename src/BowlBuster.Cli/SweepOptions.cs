@@ -120,4 +120,10 @@ internal sealed class SweepOptions
 /// <param name="Folder">The folder the sweep is stored in.</param>
 /// <param name="Describe">Prints what was read.</param>
 internal sealed record SweepInputsRead(
-    Sweep Sweep, RuleCatalog Rules, RecordingFolder Recorded, Func<ChainSimulator> Simulator, Classifier Classifier, DirectoryInfo Folder, Action<TextWriter> Describe);
+    Sweep Sweep, RuleCatalog Rules, RecordingFolder Recorded, Func<ChainSimulator> Simulator, Classifier Classifier, DirectoryInfo Folder, Action<TextWriter> Describe)
+{
+    /// <summary>
+    /// The sweep as its files alone give it.
+    /// </summary>
+    public StoredSweep Stored { get; } = new(Folder.FullName, Rules);
+}

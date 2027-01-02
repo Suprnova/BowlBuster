@@ -64,7 +64,7 @@ public sealed class SweepTests : IDisposable
                 new Chain(null, new LevelStep(origin.Origin.Scene), k is 1 ? [] : [new FillerStep(null, k - 1)], new LevelStep("TARG")), static scene => scene))];
             Assert.Equal(phases.Select(static phase => phase.Result.Loads[^1].Landing!.Sphere.Address), stored.Landings[index].Select(static landing => landing!.Sphere));
             Assert.Equal(
-                phases.Select(phase => (IReadOnlyList<string>)[.. StoredRuling.Of(classifier.Classify(phase.Result.Loads[^1].Landing!, "TARG")).Select(static ruling => ruling.ToJson())]),
+                phases.Select(phase => (IReadOnlyList<string>)[.. StoredRuling.Of(classifier.Classify(phase.Result.Loads[^1].Landing!, "TARG"), Platform).Select(static ruling => ruling.ToJson())]),
                 Rulings(stored, index));
         }
     }

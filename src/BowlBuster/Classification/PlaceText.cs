@@ -15,6 +15,17 @@ internal sealed class PlaceText(PlatformProfile profile)
     public static string Object(FieldIdentity field) => Object(field.ObjectName, field.Type!, field.Element);
 
     /// <summary>
+    /// Where a field is: what it lies in, and its name in it.
+    /// </summary>
+    public string Where(FieldClassification field) => field.Target switch
+    {
+        LookupTarget { Entry: { IsPointer: var isPointer } entry } => $"{Of(entry)} · {(isPointer ? "pointer" : "id")}{Held(entry)}",
+        RuleTarget { Owner.Region: "pointer-array" } or VerdictTarget => Of(field),
+        UnknownRegionTarget => $"{Of(field)}, {Classifier.Offset(field.Field.Region.Offset)}",
+        _ => $"{Of(field)} · {FieldIdentity.Of(field).Name}",
+    };
+
+    /// <summary>
     /// What a field lies in, with its object's most specific type.
     /// </summary>
     public string Of(FieldClassification classification) => FieldIdentity.Of(classification) is { Region: "live" or "asset" } field
@@ -60,7 +71,14 @@ internal sealed class PlaceText(PlatformProfile profile)
     private static string Object(string? name, string type, int? element) =>
         !string.IsNullOrEmpty(name) ? name : element is { } index ? $"{type} #{index}" : type;
 
-    private static string WithType(string? name, string type, int? element, uint? id) =>
+    private static string? Held(LookupEntryName entry) => entry switch
+    {
+        { Asset.Name: { Length: > 0 } name } => $" ({name})",
+        { Id: { } id } => $" (id 0x{id:X8})",
+        _ => null,
+    };
+
+    public static string WithType(string? name, string type, int? element, uint? id) =>
         !string.IsNullOrEmpty(name) ? $"{name} ({type})" : id is { } known ? $"{Object(null, type, element)} (id 0x{known:X8})" : Object(null, type, element);
 
     private string Instance(ModelPoolShape? pool, int instance) => pool is { } shape ? $"{Pool(shape)}'s instance {instance}" : "a model instance";

@@ -89,7 +89,7 @@ internal sealed class SweepFind
         }
 
         LoadKey[] searched = [.. stored.Where(static status => status.Stored is not null).Select(static status => status.Target)];
-        SweepFindings found = new SweepSearch(read.Folder.FullName, read.Rules, read.Simulator, read.Classifier)
+        SweepFindings found = new SweepSearch(read.Stored, PlatformProfile.XboxNtscU, read.Simulator, read.Classifier)
             .Find(query, from, searched, maxLoads, Math.Max(parsed.GetValue(limit), fillers ?? 0));
         IReadOnlyList<IReadOnlyList<FillerPlan>?> plans =
         [

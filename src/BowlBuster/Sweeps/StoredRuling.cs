@@ -1,5 +1,7 @@
 using BowlBuster.Classification;
 using BowlBuster.Landings;
+using BowlBuster.Platforms;
+using BowlBuster.Search;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -42,15 +44,35 @@ public sealed record StoredRuling
     public OrderedDictionary<string, string>? Conditions { get; init; }
 
     /// <summary>
+    /// What a <see cref="LandingMatch"/> of the ruling is called: its rule and outcome, the engine's verdict, or the rule
+    /// that stopped.
+    /// </summary>
+    internal string Name => this switch
+    {
+        { Rule: { } rule, Outcome: { } outcome } => $"{rule}/{outcome}",
+        { Verdict: { } verdict } => verdict.OutcomeName(),
+        _ => Rule!,
+    };
+
+    /// <summary>
     /// The rulings of a landing as a sweep stores them: the render path's, then each field's in address order, a lookup
     /// slot's followed by those of the objects whose lookups it changes.
     /// </summary>
     /// <param name="classification">The landing's classification.</param>
+    /// <param name="profile">The platform the landing is on.</param>
     /// <returns>The rulings.</returns>
-    public static IEnumerable<StoredRuling> Of(LandingClassification classification)
+    public static IEnumerable<StoredRuling> Of(LandingClassification classification, PlatformProfile profile)
     {
         ArgumentNullException.ThrowIfNull(classification);
-        return [Of(new StoredRuling(), classification.Render), .. classification.Fields.SelectMany(static field => field.Affected.Prepend(field)).Select(Of)];
+        ArgumentNullException.ThrowIfNull(profile);
+
+        PlaceText places = new(profile);
+        return
+        [
+            Of(new StoredRuling(), classification.Render),
+            .. classification.Fields.SelectMany(static field => field.Affected.Prepend(field))
+                .Select(field => Of(new StoredRuling { Place = StoredPlace.Of(field, places), Written = field.Written, Write = field.Write }, field)),
+        ];
     }
 
     /// <summary>
@@ -66,9 +88,6 @@ public sealed record StoredRuling
     /// </summary>
     /// <returns>The JSON.</returns>
     public string ToJson() => JsonSerializer.Serialize(this, Options);
-
-    private static StoredRuling Of(FieldClassification field) =>
-        Of(new StoredRuling { Place = StoredPlace.Of(field), Written = field.Written, Write = field.Write }, field);
 
     private static StoredRuling Of(StoredRuling stored, Ruling ruling) => stored with
     {
@@ -118,12 +137,24 @@ public sealed record StoredPlace
     /// <summary>The return address of its block's allocation, or <see langword="null"/> when no block ever held it.</summary>
     public uint? Caller { get; init; }
 
-    internal static StoredPlace Of(FieldClassification classification)
+    /// <summary>
+    /// Where the field is, as <see cref="LandingView.Place"/> prints it, or <see langword="null"/> when that is the
+    /// object, its type and <see cref="Name"/>.
+    /// </summary>
+    public string? Text { get; init; }
+
+    /// <summary>
+    /// Where the field is, as <see cref="LandingView.Place"/> prints it.
+    /// </summary>
+    [JsonIgnore]
+    public string Where => Text ?? $"{PlaceText.WithType(ObjectName, Type ?? "", Element, Id)} · {Name}";
+
+    internal static StoredPlace Of(FieldClassification classification, PlaceText places)
     {
         FieldIdentity field = FieldIdentity.Of(classification);
         BlockIdentity block = BlockIdentity.Of(classification.Field);
 
-        return new()
+        StoredPlace place = new()
         {
             Region = field.Region,
             Type = field.Type,
@@ -136,5 +167,7 @@ public sealed record StoredPlace
             Block = block.Kind,
             Caller = block.Caller,
         };
+        string text = places.Where(classification);
+        return place.Where == text ? place : place with { Text = text };
     }
 }

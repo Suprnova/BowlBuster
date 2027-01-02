@@ -55,8 +55,7 @@ public sealed class Sweep(
 
         SweepChange[] changes =
         [
-            .. header.Basis.Rules == basis.Rules ? Array.Empty<SweepChange>() : [SweepChange.Rules],
-            .. header.Basis.Code == basis.Code ? Array.Empty<SweepChange>() : [SweepChange.Code],
+            .. header.Basis.ChangesIn(basis.Rules, basis.Code),
             .. header.Basis.Disc == basis.Disc ? Array.Empty<SweepChange>() : [SweepChange.Disc],
             .. header.TargetLoads == SweepInputs.Loads(library, target) ? Array.Empty<SweepChange>() : [SweepChange.Recordings],
         ];
@@ -116,7 +115,7 @@ public sealed class Sweep(
         .. Enumerable.Range(1, maxLoads)
             .SelectMany(k => worker.SimulatePhases(LandingSearch.Shape(origin, target, k), static scene => scene))
             .Select(phase => phase.Result is { IsComplete: true, Loads: [.., { Landing: { } landing }] }
-                ? new StoredLanding(landing.Sphere.Address, [.. StoredRuling.Of(classifier.Classify(landing, target.Scene)).Select(ruling => table.Add(ruling.ToJson()))])
+                ? new StoredLanding(landing.Sphere.Address, [.. StoredRuling.Of(classifier.Classify(landing, target.Scene), profile).Select(ruling => table.Add(ruling.ToJson()))])
                 : null),
     ];
 

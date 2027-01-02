@@ -69,10 +69,11 @@ public sealed class LandingSearch(PlatformProfile profile, RecordingLibrary libr
     }
 
     /// <summary>
-    /// The chain from an origin to a target <paramref name="k"/> loads later, with unnamed fillers between them.
+    /// The chain from an origin to a target <paramref name="k"/> loads later, with unnamed fillers between them, on every phase unless
+    /// <paramref name="phases"/> says which.
     /// </summary>
-    internal static Chain Shape(LoadKey origin, LoadKey target, int k) =>
-        new(null, new LevelStep(origin.Scene, origin.Costumes), k is 1 ? [] : [new FillerStep(null, k - 1)], new LevelStep(target.Scene, target.Costumes));
+    internal static Chain Shape(LoadKey origin, LoadKey target, int k, PhaseSet? phases = null) =>
+        new(null, new LevelStep(origin.Scene, origin.Costumes), k is 1 ? [] : [new FillerStep(null, k - 1)], new LevelStep(target.Scene, target.Costumes), phases);
 
     private FoundChain? Find(ChainSimulator worker, LoadKey origin, LoadKey target, int k, IReadOnlyCollection<Hypothesis> wanted)
     {

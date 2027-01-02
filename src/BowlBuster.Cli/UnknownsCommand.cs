@@ -55,7 +55,7 @@ internal static partial class UnknownsCommand
                 return CommandLineApp.Rejected;
             }
 
-            IReadOnlyList<SweptUnknown> unknowns = new SweepSearch(read.Folder.FullName, read.Rules, read.Simulator, read.Classifier).Unknowns(read.Sweep.Targets);
+            IReadOnlyList<SweptUnknown> unknowns = read.Stored.Unknowns(read.Sweep.Targets);
             string file = Path.Combine(parsed.GetRequiredValue(inputs.Catalog).FullName, FileName);
             if (parsed.GetValue(write)) File.WriteAllText(file, Yaml(unknowns));
 

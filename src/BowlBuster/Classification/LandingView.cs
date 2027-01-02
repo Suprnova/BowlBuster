@@ -57,8 +57,18 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
     public static string Summary(LandingClassification classification)
     {
         ArgumentNullException.ThrowIfNull(classification);
+        return Summary([.. classification.Rulings]);
+    }
 
-        Ruling[] rulings = [.. classification.Rulings];
+    /// <summary>
+    /// Counts what a landing with these rulings does, in a line.
+    /// </summary>
+    /// <param name="rulings">Every ruling of the landing.</param>
+    /// <returns>The line <see cref="Summary(LandingClassification)"/> gives.</returns>
+    public static string Summary(IReadOnlyCollection<Ruling> rulings)
+    {
+        ArgumentNullException.ThrowIfNull(rulings);
+
         string[] counts =
         [
             .. Count(rulings.Sum(static ruling => Kinds(ruling).Count()), "effect", "effects"),
@@ -79,7 +89,7 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
     public string Place(FieldClassification field)
     {
         ArgumentNullException.ThrowIfNull(field);
-        return Where(field, new PlaceText(profile));
+        return new PlaceText(profile).Where(field);
     }
 
     private static void WriteLines(TextWriter output, string head, int indent, IEnumerable<string> lines)
@@ -94,7 +104,7 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
 
     private IEnumerable<string> Lines(FieldClassification field, ReportText text)
     {
-        string where = Where(field, text.Places);
+        string where = text.Places.Where(field);
         string report = text.Report(field);
         string values = $"{text.Values.Original(field)} → {text.Values.Value(field)}";
         bool isUnchanged = field.Verdict is EngineVerdict.Unchanged;
@@ -112,7 +122,7 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
 
     private IEnumerable<string> Affected(FieldClassification lost, bool isCutOff, ReportText text)
     {
-        string where = lost.Target is LookupTarget ? "an object that isn't known" : Where(lost, text.Places);
+        string where = lost.Target is LookupTarget ? "an object that isn't known" : text.Places.Where(lost);
         return [$"{where}{(isCutOff ? HomeSlot(lost) : null)}", .. Body(lost, text.Report(lost), NestedIndent), .. Details(lost, text)];
     }
 
@@ -123,21 +133,6 @@ public sealed class LandingView(PlatformProfile profile, Vocabulary vocabulary, 
         uint home = id % (table.Size / LookupTableNamer.SlotSize);
         return home == zeroed.Slot ? " · its home slot is this one" : $" · its home slot is {home}, before this one";
     }
-
-    private static string Where(FieldClassification field, PlaceText places) => field.Target switch
-    {
-        LookupTarget { Entry: { IsPointer: var isPointer } entry } => $"{places.Of(entry)} · {(isPointer ? "pointer" : "id")}{Held(entry)}",
-        RuleTarget { Owner.Region: "pointer-array" } or VerdictTarget => places.Of(field),
-        UnknownRegionTarget => $"{places.Of(field)}, {Classifier.Offset(field.Field.Region.Offset)}",
-        _ => $"{places.Of(field)} · {FieldIdentity.Of(field).Name}",
-    };
-
-    private static string? Held(LookupEntryName entry) => entry switch
-    {
-        { Asset.Name: { Length: > 0 } name } => $" ({name})",
-        { Id: { } id } => $" (id 0x{id:X8})",
-        _ => null,
-    };
 
     /// <summary>The report and the tags, with the status at the end of the last of them.</summary>
     private static string[] Body(Ruling ruling, string? report, int indent)

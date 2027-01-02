@@ -34,7 +34,17 @@ public sealed record SweepHeader(int Version, LoadKey Target, SweepBasis Basis, 
 /// <param name="Rules">The catalog's <see cref="Catalog.RuleCatalog.MatchHash"/>.</param>
 /// <param name="Code">The <see cref="SweepInputs.Build"/>.</param>
 /// <param name="Disc">The disc, as <see cref="SweepInputs.Disc"/> identifies it.</param>
-public sealed record SweepBasis(string Rules, string Code, string Disc);
+public sealed record SweepBasis(string Rules, string Code, string Disc)
+{
+    /// <summary>
+    /// What is no longer as it was of the rules and the code.
+    /// </summary>
+    internal IEnumerable<SweepChange> ChangesIn(string rules, string code)
+    {
+        if (Rules != rules) yield return SweepChange.Rules;
+        if (Code != code) yield return SweepChange.Code;
+    }
+}
 
 /// <summary>
 /// An origin swept into a target.
@@ -48,7 +58,7 @@ public sealed record SweptOrigin(LoadKey Origin, int MaxLoads, string Loads);
 /// A landing as a sweep stores it.
 /// </summary>
 /// <param name="Sphere">The stale pointer's simulated address.</param>
-/// <param name="Rulings">The indices of its rulings in <see cref="SweptTarget.Rulings"/>, in the order of <see cref="StoredRuling.Of(LandingClassification)"/>.</param>
+/// <param name="Rulings">The indices of its rulings in <see cref="SweptTarget.Rulings"/>, in the order of <see cref="StoredRuling.Of(LandingClassification, Platforms.PlatformProfile)"/>.</param>
 public sealed record StoredLanding(uint Sphere, IReadOnlyList<int> Rulings);
 
 /// <summary>
@@ -60,7 +70,7 @@ public static class SweepFile
     /// <summary>
     /// The version of the format this build writes and reads.
     /// </summary>
-    public const int FormatVersion = 1;
+    public const int FormatVersion = 2;
 
     private const string HeaderEntry = "header.json";
     private const string RulingsEntry = "rulings.jsonl";
@@ -78,6 +88,13 @@ public static class SweepFile
         string name = target.Costumes.IsEmpty ? target.Scene : $"{target.Scene}-{target.Costumes}";
         return Path.Combine(folder, $"{string.Concat(name.Select(static letter => char.IsAsciiLetterOrDigit(letter) ? letter : '-'))}.bbsweep");
     }
+
+    /// <summary>
+    /// Finds the files of a stored sweep.
+    /// </summary>
+    /// <param name="folder">The folder the sweep is stored in.</param>
+    /// <returns>Their paths, in order.</returns>
+    public static IEnumerable<string> AllIn(string folder) => Directory.EnumerateFiles(folder, "*.bbsweep").Order(StringComparer.Ordinal);
 
     /// <summary>
     /// Writes a target's file, replacing the one there once the new one is complete.

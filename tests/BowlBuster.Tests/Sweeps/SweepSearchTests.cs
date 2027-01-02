@@ -42,11 +42,11 @@ public sealed class SweepSearchTests : IDisposable
 
     private ChainSimulator Simulator() => new(Platform, library);
 
-    private void Store(int maxLoads) =>
-        new Sweep(Platform, library, Simulator, new Classifier(Catalog(Rules), Platform), new SweepBasis("", "", ""), folder.FullName).Run(TargetKey, [OriginKey], maxLoads, 1);
+    private void Store(int maxLoads, SweepBasis? basis = null) =>
+        new Sweep(Platform, library, Simulator, new Classifier(Catalog(Rules), Platform), basis ?? new SweepBasis("", "", ""), folder.FullName).Run(TargetKey, [OriginKey], maxLoads, 1);
 
     private SweepFindings Find(SweepQuery query, string rules = Rules, int? maxLoads = null, int limit = 10) =>
-        new SweepSearch(folder.FullName, Catalog(rules), Simulator, new Classifier(Catalog(rules), Platform)).Find(query, [OriginKey], [TargetKey], maxLoads, limit);
+        new SweepSearch(new StoredSweep(folder.FullName, Catalog(rules)), Platform, Simulator, new Classifier(Catalog(rules), Platform)).Find(query, [OriginKey], [TargetKey], maxLoads, limit);
 
     [Fact]
     public void Find_WhatEveryLandingDoes_FindsEveryLengthShortestFirst()
@@ -97,12 +97,58 @@ public sealed class SweepSearchTests : IDisposable
     }
 
     [Fact]
+    public void Find_WithoutSimulating_SaysTheSameOfEveryLanding()
+    {
+        Store(6);
+        RuleCatalog catalog = Catalog(Rules);
+        SweepQuery[] queries = [new() { Rule = "render.any" }, new() { Written = "zero" }, new() { Written = "4.1f" }];
+        LandingView view = new(Platform, catalog.Vocabulary, Detail.Brief);
+
+        foreach (SweepQuery query in queries)
+        {
+            StoredFindings stored = new StoredSweep(folder.FullName, catalog).Find(query, [OriginKey], [TargetKey], null, 10);
+            SweepFindings simulated = Find(query);
+
+            Assert.NotEmpty(stored.Shortest);
+            Assert.Equal(simulated.Total, stored.Total);
+            Assert.Equal(simulated.Shortest.Select(static chain => chain.Chain.ToString()), stored.Shortest.Select(static chain => chain.Chain.ToString()));
+            Assert.Equal(
+                simulated.Shortest.SelectMany(static chain => chain.Landings).SelectMany(landing => landing.Matches
+                    .Select(match => (landing.Phase, LandingView.Summary(landing.Classification), match.Name, match.Field is { } field ? view.Place(field) : null))),
+                stored.Shortest.SelectMany(static chain => chain.Landings).SelectMany(static landing => landing.Matches
+                    .Select(match => (landing.Phase, LandingView.Summary(landing.Rulings), match.Name, match.Place))));
+        }
+    }
+
+    [Fact]
+    public void Files_ByWhatTheyWereStoredWith_SayWhatChanged()
+    {
+        RuleCatalog catalog = Catalog(Rules);
+        Store(1, new SweepBasis(catalog.MatchHash, SweepInputs.Build, ""));
+        StoredSweep stored = new(folder.FullName, catalog);
+        File.WriteAllText(Path.Combine(folder.FullName, "ZZZZ.bbsweep"), "damaged");
+
+        Assert.Collection(
+            stored.Files,
+            static file => Assert.Equal((TargetKey, 0), (file.Header!.Target, file.Changes.Count)),
+            static file => Assert.Equal((null, SweepChange.Format), (file.Header, Assert.Single(file.Changes))));
+    }
+
+    [Fact]
+    public void Files_OfAnotherCatalogAndBuild_SayBothChanged()
+    {
+        Store(1);
+
+        Assert.Equal([SweepChange.Rules, SweepChange.Code], Assert.Single(new StoredSweep(folder.FullName, Catalog(Rules)).Files).Changes);
+    }
+
+    [Fact]
     public void Unknowns_EveryLandingHasOne_CountsEachLandingOnceAndGivesTheShortestChain()
     {
         Store(3);
 
         string suspects = Rules.Replace("effects: [{ kind: counter-expiry, at: event }], status: modelled", "unknown: suspected-crash, suspect: event", StringComparison.Ordinal);
-        IReadOnlyList<SweptUnknown> unknowns = new SweepSearch(folder.FullName, Catalog(suspects), Simulator, new Classifier(Catalog(suspects), Platform)).Unknowns([TargetKey]);
+        IReadOnlyList<SweptUnknown> unknowns = new StoredSweep(folder.FullName, Catalog(suspects)).Unknowns([TargetKey]);
 
         SweptUnknown suspect = Assert.Single(unknowns, static unknown => unknown.Unknown.Reason is "suspected-crash");
         Assert.Equal(new OutcomeKey("render.any", "always"), suspect.Unknown.Key);
