@@ -1,0 +1,183 @@
+{
+  "scene": "GG02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00AC883C"
+  },
+  "heap": {
+    "top": "0x00B61630",
+    "cursor": "0x00B61630",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 3012,
+      "header": "0x00AC7E2C",
+      "address": "0x00AC7E40",
+      "size": "0x00001360",
+      "recorded": "0x00AC75C0",
+      "requested": "0x00001360",
+      "alignment": "0x00000010",
+      "caller": "0x00068F3B"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "GG\\GG02.HOP",
+      "GG\\GG02",
+      "GG\\GG02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00AC75C8",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FC4",
+      "bytes": "098B5AD8"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FC8",
+      "bytes": "4B"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FCC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FD0",
+      "bytes": "E0C41A00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FE4",
+      "bytes": "26E16E54"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FE8",
+      "bytes": "4B001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FEC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FF0",
+      "bytes": "E0C41A00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FF4",
+      "bytes": "00066D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC7FF8",
+      "bytes": "FFFFFFFF"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8004",
+      "bytes": "DAF0E169"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8008",
+      "bytes": "4B00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC800A",
+      "bytes": "1D"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8010",
+      "bytes": "E0C41A00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8014",
+      "bytes": "20066D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8018",
+      "bytes": "FFFFFFFF00008046"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC801C",
+      "bytes": "00008046"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8020",
+      "bytes": "00000000FAA58A7F4B001D0000000000E0C41A0040066D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8024",
+      "bytes": "FAA58A7F"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8028",
+      "bytes": "4B001D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC802C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8030",
+      "bytes": "E0C41A00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AC8034",
+      "bytes": "40066D00"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x546EE126",
+      "name": "MNUC_SND_EXTRAS SFX",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    },
+    {
+      "id": "0x69E1F0DA",
+      "name": "MNUC_SND_EXTRAS2 SFX",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    },
+    {
+      "id": "0x7F8AA5FA",
+      "name": "MNUC_SND_RANDOM SFX",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    },
+    {
+      "id": "0xD85A8B09",
+      "name": "MNUC_SND_OPTIONS SFX",
+      "class": "EvilHop.Assets.SoundEffectAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

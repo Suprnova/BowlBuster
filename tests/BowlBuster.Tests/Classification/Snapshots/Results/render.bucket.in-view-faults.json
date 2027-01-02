@@ -1,0 +1,157 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "in-view-faults",
+    "effects": [],
+    "crash": {
+      "from": "play",
+      "by": "play"
+    },
+    "unknown": null,
+    "status": "observed",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "in-view-faults"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "SDFX",
+        "chain": [
+          "Base",
+          "SDFX"
+        ],
+        "object": "MNUC_SND_EXTRAS SFX",
+        "element": 81,
+        "id": "0x546EE126",
+        "name": "asset",
+        "offset": "0x14",
+        "address": "0x00AC8874",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3012
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.base.asset",
+      "outcome": "lost",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "reset"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x006D0600",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SDFX",
+        "chain": [
+          "Base",
+          "SDFX"
+        ],
+        "object": "MNUC_SND_EXTRAS2 SFX",
+        "element": 82,
+        "id": "0x69E1F0DA",
+        "name": "asset",
+        "offset": "0x14",
+        "address": "0x00AC8894",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3012
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.asset",
+      "outcome": "lost",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "reset"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x006D0620",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "SDFX",
+        "chain": [
+          "Base",
+          "SDFX"
+        ],
+        "object": "MNUC_SND_EXTRAS2 SFX",
+        "element": 82,
+        "id": "0x69E1F0DA",
+        "name": "+0x18",
+        "offset": "0x18",
+        "address": "0x00AC8898",
+        "size": 8,
+        "kind": "Bytes"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068F3B",
+        "position": 1,
+        "op": 3012
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "unnamed-field",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "unnamed-field",
+        "key": {
+          "region": "live",
+          "type": "SDFX",
+          "field": "+0x18"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333 0x40833333",
+        "original": "0xFFFFFFFF 0x46800000",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}

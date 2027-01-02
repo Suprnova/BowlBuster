@@ -28,7 +28,7 @@ internal sealed record LandingFixture(
     public const int MostBytes = 256;
 
     /// <summary>The most bytes one value may hold, which is the longest field a rule reads.</summary>
-    public const int LongestValue = 16;
+    public const int LongestValue = 24;
 
     public static JsonSerializerOptions Json { get; } = new(LandingResult.JsonOptions) { WriteIndented = true, NewLine = "\n" };
 
