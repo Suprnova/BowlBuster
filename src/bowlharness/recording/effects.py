@@ -16,9 +16,10 @@ class EffectReader:
     """Logs the game's state at set points of every load, as events of the recording.
 
     A ``challenges`` event holds each task box's id and state and each race timer's id and its best time's raw float,
-    when the players are done, before and after each reset, and as the scene is left. A ``counts`` event holds the
-    tokens, the manliness and its level, when the players are done and as the test step's render and reset windows
-    close. The harness reports the values and doesn't interpret them.
+    when the scene is loaded, before and after each reset, and as the scene is left. A ``counts`` event holds the
+    tokens, the manliness and its level, when the scene is loaded and as the test step's render and reset windows
+    close. A scene is loaded once its saved state is applied, which follows the players' inits. The harness reports the
+    values and doesn't interpret them.
 
     Args:
         target: The target to read.
@@ -34,7 +35,7 @@ class EffectReader:
     def on_event(self, event: str, fields: dict[str, object]) -> None:
         """Follows the recorder's events."""
         match event:
-            case "players_done":
+            case "loaded":
                 self._challenges("load")
                 self._counts("load")
             case "reset" | "reset_done" | "scene_exit":

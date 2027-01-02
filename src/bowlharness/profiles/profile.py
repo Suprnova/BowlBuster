@@ -42,6 +42,7 @@ class Points:
     title_entry: Point
     entity: Point
     players_done: Point
+    loaded: Point
     scene_id: Point
     first_stale_write: Point
     reset: Point

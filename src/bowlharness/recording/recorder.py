@@ -182,6 +182,7 @@ class Recorder:
         self._arm_crash_detection()
         self._arm(points.entity, self._entity)
         self._arm(points.players_done, self._players_done)
+        self._arm(points.loaded, self._loaded)
         self._arm(points.scene_id, self._scene_id, at_return=True)
         self._arm(points.reset, self._reset)
         self._arm(points.reset_done, self._reset_done)
@@ -573,6 +574,9 @@ class Recorder:
             counter=self._counter,
             bowl=bowl_statics(self._target.read, self._profile.globals),
         )
+
+    def _loaded(self, hit: Hit) -> None:
+        self._emit("loaded", counter=self._counter)
 
     def _scene_id(self, hit: Hit) -> None:
         scene_object = u32(self._target.read, self._profile.globals.scene_pointer)

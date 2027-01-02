@@ -16,6 +16,7 @@ from bowlharness.driving.request import InjectTest, LandingTest, Request
 from bowlharness.profiles.profile import PlatformProfile
 from bowlharness.recording.changes import ChangeReader
 from bowlharness.recording.detection import Watchdog
+from bowlharness.recording.effect_log import EffectLog
 from bowlharness.recording.effects import EffectReader
 from bowlharness.recording.recorder import Recorder
 from bowlharness.recording.result import Ending, build_result, harness_version, moment, write_result
@@ -98,6 +99,7 @@ class DrivenSession(Session):
         self._landing: Landing | None = None
         self._injector: Injector | None = None
         self._tracker: StageTracker | None = None
+        self._effects: EffectLog | None = None
         self.written: schema.Result | None = None
         super().__init__(
             target,
@@ -140,10 +142,10 @@ class DrivenSession(Session):
                 exits=test.step < len(self._request.steps) - 1,
                 clock=self._clock,
             )
-        tracker = self._tracker
+        tracker, compared = self._tracker, None
         if tracker is not None:
-            types = self._request.compare or self._profile.objects.watched
-            recorder.listen(ChangeReader(self._target, self._profile, recorder, types).on_event)
+            compared = self._request.compare or self._profile.objects.watched
+            recorder.listen(ChangeReader(self._target, self._profile, recorder, compared).on_event)
         self._navigator = Navigator(
             self._target,
             self._profile,
@@ -186,6 +188,8 @@ class DrivenSession(Session):
             self._injector = Injector(self._target, self._profile, recorder, test, scene, self._current_step)
             recorder.listen(self._injector.on_event)
         recorder.listen(EffectReader(self._target, self._profile, recorder).on_event)
+        self._effects = EffectLog(self._profile, recorder, self._request.steps[0].scene, compared)
+        recorder.listen(self._effects.on_event)
         navigator.start()
         return recorder, watchdog
 
@@ -226,8 +230,9 @@ class DrivenSession(Session):
         manifests = [json.loads((self._out / run / "manifest.json").read_text(encoding="utf-8")) for run in runs]
         placement = landing.placement() if landing else None
         tool = self._placer.tool if self._placer else None
-        flags = []
+        flags, stages = [], []
         if tracker is not None:
+            stages = tracker.stages()
             flags = tracker.flags(
                 match=placement.match if placement else None,
                 events_dropped=sum(manifest["events_dropped"] for manifest in manifests),
@@ -250,10 +255,12 @@ class DrivenSession(Session):
             if tool
             else None,
             windows=tracker.windows() if tracker else None,
-            stages=tracker.stages() if tracker else [],
+            stages=stages,
             resets=tracker.resets if tracker else [],
             crash_stage=tracker.crash_stage if tracker else None,
             flags=flags,
+            effects=self._effects.effects(stages) if self._effects else None,
+            changes=self._effects.values() if self._effects else None,
         )
         write_result(self._out / "result.json", self.written)
         return ENDED

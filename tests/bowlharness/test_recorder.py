@@ -297,7 +297,7 @@ def test_the_leaked_player_entity_is_logged(tmp_path: Path) -> None:
 def test_players_done_logs_the_scene_the_counter_and_the_bowl_statics(tmp_path: Path) -> None:
     game = ScriptedGame()
     game.scene_init("ORIG", 2)
-    game.players_done()
+    game.players_done(loaded=False)
 
     events, _, _ = record(game, tmp_path)
 

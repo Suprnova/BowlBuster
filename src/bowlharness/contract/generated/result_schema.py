@@ -345,18 +345,131 @@ class Integrity:
 
 
 @dataclass(frozen=True, kw_only=True)
-class Effects:
+class TaskBoxState:
     """
-    What the run changed in the game's state. Not observed until the observed fields are confirmed.
+    A state the game gave a task box.
     """
 
-    observed: bool
+    counter: int | None
     """
-    Whether the harness looked.
+    The load counter.
     """
-    reason: str | None
+    frame: int
+    id: int
     """
-    Why it didn't.
+    The task box's asset id.
+    """
+    state: int
+    """
+    The state as given, before the game settles it.
+    """
+    saved: bool
+    """
+    Whether it was read from the level's saved state.
+    """
+    caller: int
+    """
+    The return address of the call.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class TaskBox:
+    """
+    A live task box.
+    """
+
+    id: int
+    state: int
+    """
+    Its settled state; -1 is complete.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class RaceTimer:
+    """
+    A live race timer.
+    """
+
+    id: int
+    best: int
+    """
+    Its best time, a float, as the dword that holds it.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class CountReading:
+    """
+    Both counts at one moment.
+    """
+
+    at: Literal["load", "render", "reset"]
+    """
+    load: the scene is loaded and its saved state applied. render and reset: the test step's window closed.
+    """
+    counter: int | None
+    """
+    The load counter.
+    """
+    frame: int
+    tokens: int
+    manliness: int
+    level: int
+    """
+    The manliness level.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class CountWrite:
+    """
+    A write to a count.
+    """
+
+    count: Literal["tokens", "manliness"]
+    counter: int | None
+    """
+    The load counter.
+    """
+    frame: int
+    old: int
+    new: int
+    pc: int
+    """
+    The instruction after the one that wrote.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class ObjectWord:
+    """
+    A changed word of a live object, by the type and id the object had at the first snapshot.
+    """
+
+    type: int
+    id: int
+    offset: int
+
+
+@dataclass(frozen=True, kw_only=True)
+class LookupWord:
+    """
+    A changed word of the object lookup table.
+    """
+
+    entry: int
+    """
+    The entry's place in the table.
+    """
+    id: int
+    """
+    The id the entry held before.
+    """
+    offset: int
+    """
+    0 for the entry's id, 4 for its object.
     """
 
 
@@ -425,6 +538,16 @@ class DroppedCapture:
     trigger: str
     label: str | None
     scene: Scene | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class ChangedValue:
+    """
+    A word's values before and after.
+    """
+
+    old: int
+    new: int
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -523,23 +646,76 @@ class Hang:
 
 
 @dataclass(frozen=True, kw_only=True)
-class Memory:
+class Challenges:
     """
-    Every game byte the result holds. The rest of a result can be shared; this block is never committed.
+    The scene's task boxes and race timers at one moment. Both are null when the scene's objects couldn't be read.
     """
 
-    live_window: Hex | None
+    at: Literal["load", "reset", "reset_done", "scene_exit"]
     """
-    The window at S+expected.offset as players done found it; null when it wasn't read.
+    load: the scene is loaded and its saved state applied. reset and reset_done: before and after a reset. scene_exit: the scene is being left.
     """
-    old_bytes: list[OldBytes]
+    counter: int | None
     """
-    The bytes each write replaced.
+    The load counter.
     """
-    crash: CrashMemory | None
+    frame: int
+    task_boxes: list[TaskBox] | None
+    race_timers: list[RaceTimer] | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class Counts:
     """
-    The crash's registers and stack words; null without a crash.
+    The tokens and the manliness: where they started, each reading and each write.
     """
+
+    start: CountReading | None
+    """
+    The reading gains are measured from: the test step's load, or the first step's in a record. Null when the run never got there.
+    """
+    tokens_gained: int
+    """
+    How far the tokens rose above the start.
+    """
+    manliness_gained: int
+    """
+    How far the manliness rose above the start.
+    """
+    readings: list[CountReading]
+    writes: list[CountWrite]
+    """
+    Every write to either count, in order.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class Changes:
+    """
+    The words that changed over one stretch of the test step's load. Their values are in memory.changes, in the same order.
+    """
+
+    at: Literal["render", "reset", "after-reset"]
+    """
+    render: from the first drawn frame to the render window's end. reset: the first reset alone. after-reset: from its end to the reset window's end.
+    """
+    status: Literal["compared", "unreadable", "cut", "not reached"]
+    """
+    compared; unreadable: the objects couldn't be read; cut: the run ended first; not reached: the window never opened.
+    """
+    objects: list[ObjectWord]
+    lookup: list[LookupWord]
+
+
+@dataclass(frozen=True, kw_only=True)
+class ChangedValues:
+    """
+    The values of one stretch's words, each list in the order of its words.
+    """
+
+    at: Literal["render", "reset", "after-reset"]
+    objects: list[ChangedValue]
+    lookup: list[ChangedValue]
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -634,14 +810,74 @@ class InjectionRecord:
 
 
 @dataclass(frozen=True, kw_only=True)
+class Effects:
+    """
+    What the run changed in the game's state, as raw values. Every field but observed and reason is absent before version 4, and null when the harness didn't look.
+    """
+
+    observed: bool
+    """
+    Whether the harness looked.
+    """
+    reason: str | None
+    """
+    Why it didn't.
+    """
+    task_boxes: list[TaskBoxState] | None = None
+    """
+    Every state the game gave a task box through its own call, in every load, in order.
+    """
+    challenges: list[Challenges] | None = None
+    """
+    The live task boxes and race timers, read at set points of every load, in order.
+    """
+    counts: Counts | None = None
+    """
+    The tokens and the manliness.
+    """
+    compared: list[int] | None = None
+    """
+    The types of the live objects compared; null in a record.
+    """
+    changes: list[Changes] | None = None
+    """
+    What changed in the test step's load over each stretch: render, reset and after-reset, in that order; null in a record.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
+class Memory:
+    """
+    Every game byte the result holds. The rest of a result can be shared; this block is never committed.
+    """
+
+    live_window: Hex | None
+    """
+    The window at S+expected.offset as players done found it; null when it wasn't read.
+    """
+    old_bytes: list[OldBytes]
+    """
+    The bytes each write replaced.
+    """
+    crash: CrashMemory | None
+    """
+    The crash's registers and stack words; null without a crash.
+    """
+    changes: list[ChangedValues] | None = None
+    """
+    The values of the words in effects.changes, stretch by stretch; null in a record. Absent before version 4.
+    """
+
+
+@dataclass(frozen=True, kw_only=True)
 class Result:
     """
     What one attempt at a request did, written once when the run ends and never changed. A field that doesn't apply is null, or sits in a group that says why.
     """
 
-    schema_version: Literal[1, 2, 3]
+    schema_version: Literal[1, 2, 3, 4]
     """
-    3 since starts from a save, 2 since the inject kind; 1 and 2 results are still read.
+    4 since effects are observed, 3 since starts from a save, 2 since the inject kind; earlier results are still read.
     """
     run: str
     """

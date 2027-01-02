@@ -171,7 +171,7 @@ class Queue:
                 run=claim.run,
                 outcome=written.outcome,
                 flags=written.integrity.flags,
-                token_gain=None,
+                token_gain=counts.tokens_gained if (counts := written.effects.counts) else None,
                 done=self.done,
                 left=len(self._store.pending()[0]),
             )
@@ -213,6 +213,8 @@ class Queue:
             self._progress.touch()
             if event == "stage":
                 self._progress.write("stage", run=claim.run, stage=fields["stage"], status=fields["status"])
+            if event == "token_gained":
+                self._progress.write("token_gained", run=claim.run, start=fields["start"], tokens=fields["tokens"])
 
         try:
             session = self._open_session(parsed, digest, claim, self._store.run_folder(claim), on_event)

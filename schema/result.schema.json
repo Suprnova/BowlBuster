@@ -11,7 +11,7 @@
     "input_ledger", "attended", "captures", "captures_dropped", "client", "memory"
   ],
   "properties": {
-    "schema_version": { "description": "3 since starts from a save, 2 since the inject kind; 1 and 2 results are still read.", "enum": [1, 2, 3] },
+    "schema_version": { "description": "4 since effects are observed, 3 since starts from a save, 2 since the inject kind; earlier results are still read.", "enum": [1, 2, 3, 4] },
     "run": { "description": "The run's id: the request's id and the attempt, <request>-a<attempt>.", "type": "string" },
     "request": { "description": "The id of the request the run attempted.", "type": "string" },
     "attempt": { "description": "Which attempt at the request this is, from 1.", "type": "integer", "minimum": 1 },
@@ -451,13 +451,178 @@
       }
     },
     "Effects": {
-      "description": "What the run changed in the game's state. Not observed until the observed fields are confirmed.",
+      "description": "What the run changed in the game's state, as raw values. Every field but observed and reason is absent before version 4, and null when the harness didn't look.",
       "type": "object",
       "additionalProperties": false,
       "required": ["observed", "reason"],
       "properties": {
         "observed": { "description": "Whether the harness looked.", "type": "boolean" },
-        "reason": { "description": "Why it didn't.", "type": ["string", "null"] }
+        "reason": { "description": "Why it didn't.", "type": ["string", "null"] },
+        "task_boxes": {
+          "description": "Every state the game gave a task box through its own call, in every load, in order.",
+          "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/TaskBoxState" } }, { "type": "null" }]
+        },
+        "challenges": {
+          "description": "The live task boxes and race timers, read at set points of every load, in order.",
+          "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/Challenges" } }, { "type": "null" }]
+        },
+        "counts": {
+          "description": "The tokens and the manliness.",
+          "oneOf": [{ "$ref": "#/$defs/Counts" }, { "type": "null" }]
+        },
+        "compared": {
+          "description": "The types of the live objects compared; null in a record.",
+          "oneOf": [{ "type": "array", "items": { "type": "integer" } }, { "type": "null" }]
+        },
+        "changes": {
+          "description": "What changed in the test step's load over each stretch: render, reset and after-reset, in that order; null in a record.",
+          "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/Changes" } }, { "type": "null" }]
+        }
+      }
+    },
+    "TaskBoxState": {
+      "description": "A state the game gave a task box.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["counter", "frame", "id", "state", "saved", "caller"],
+      "properties": {
+        "counter": { "description": "The load counter.", "type": ["integer", "null"] },
+        "frame": { "type": "integer" },
+        "id": { "description": "The task box's asset id.", "type": "integer" },
+        "state": { "description": "The state as given, before the game settles it.", "type": "integer" },
+        "saved": { "description": "Whether it was read from the level's saved state.", "type": "boolean" },
+        "caller": { "description": "The return address of the call.", "type": "integer" }
+      }
+    },
+    "Challenges": {
+      "description": "The scene's task boxes and race timers at one moment. Both are null when the scene's objects couldn't be read.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "counter", "frame", "task_boxes", "race_timers"],
+      "properties": {
+        "at": {
+          "description": "load: the scene is loaded and its saved state applied. reset and reset_done: before and after a reset. scene_exit: the scene is being left.",
+          "enum": ["load", "reset", "reset_done", "scene_exit"]
+        },
+        "counter": { "description": "The load counter.", "type": ["integer", "null"] },
+        "frame": { "type": "integer" },
+        "task_boxes": {
+          "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/TaskBox" } }, { "type": "null" }]
+        },
+        "race_timers": {
+          "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/RaceTimer" } }, { "type": "null" }]
+        }
+      }
+    },
+    "TaskBox": {
+      "description": "A live task box.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "state"],
+      "properties": {
+        "id": { "type": "integer" },
+        "state": { "description": "Its settled state; -1 is complete.", "type": "integer" }
+      }
+    },
+    "RaceTimer": {
+      "description": "A live race timer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "best"],
+      "properties": {
+        "id": { "type": "integer" },
+        "best": { "description": "Its best time, a float, as the dword that holds it.", "type": "integer" }
+      }
+    },
+    "Counts": {
+      "description": "The tokens and the manliness: where they started, each reading and each write.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "tokens_gained", "manliness_gained", "readings", "writes"],
+      "properties": {
+        "start": {
+          "description": "The reading gains are measured from: the test step's load, or the first step's in a record. Null when the run never got there.",
+          "oneOf": [{ "$ref": "#/$defs/CountReading" }, { "type": "null" }]
+        },
+        "tokens_gained": { "description": "How far the tokens rose above the start.", "type": "integer", "minimum": 0 },
+        "manliness_gained": { "description": "How far the manliness rose above the start.", "type": "integer", "minimum": 0 },
+        "readings": { "type": "array", "items": { "$ref": "#/$defs/CountReading" } },
+        "writes": {
+          "description": "Every write to either count, in order.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/CountWrite" }
+        }
+      }
+    },
+    "CountReading": {
+      "description": "Both counts at one moment.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "counter", "frame", "tokens", "manliness", "level"],
+      "properties": {
+        "at": {
+          "description": "load: the scene is loaded and its saved state applied. render and reset: the test step's window closed.",
+          "enum": ["load", "render", "reset"]
+        },
+        "counter": { "description": "The load counter.", "type": ["integer", "null"] },
+        "frame": { "type": "integer" },
+        "tokens": { "type": "integer" },
+        "manliness": { "type": "integer" },
+        "level": { "description": "The manliness level.", "type": "integer" }
+      }
+    },
+    "CountWrite": {
+      "description": "A write to a count.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "counter", "frame", "old", "new", "pc"],
+      "properties": {
+        "count": { "enum": ["tokens", "manliness"] },
+        "counter": { "description": "The load counter.", "type": ["integer", "null"] },
+        "frame": { "type": "integer" },
+        "old": { "type": "integer" },
+        "new": { "type": "integer" },
+        "pc": { "description": "The instruction after the one that wrote.", "type": "integer" }
+      }
+    },
+    "Changes": {
+      "description": "The words that changed over one stretch of the test step's load. Their values are in memory.changes, in the same order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "status", "objects", "lookup"],
+      "properties": {
+        "at": {
+          "description": "render: from the first drawn frame to the render window's end. reset: the first reset alone. after-reset: from its end to the reset window's end.",
+          "enum": ["render", "reset", "after-reset"]
+        },
+        "status": {
+          "description": "compared; unreadable: the objects couldn't be read; cut: the run ended first; not reached: the window never opened.",
+          "enum": ["compared", "unreadable", "cut", "not reached"]
+        },
+        "objects": { "type": "array", "items": { "$ref": "#/$defs/ObjectWord" } },
+        "lookup": { "type": "array", "items": { "$ref": "#/$defs/LookupWord" } }
+      }
+    },
+    "ObjectWord": {
+      "description": "A changed word of a live object, by the type and id the object had at the first snapshot.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "offset"],
+      "properties": {
+        "type": { "type": "integer" },
+        "id": { "type": "integer" },
+        "offset": { "type": "integer" }
+      }
+    },
+    "LookupWord": {
+      "description": "A changed word of the object lookup table.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entry", "id", "offset"],
+      "properties": {
+        "entry": { "description": "The entry's place in the table.", "type": "integer" },
+        "id": { "description": "The id the entry held before.", "type": "integer" },
+        "offset": { "description": "0 for the entry's id, 4 for its object.", "type": "integer" }
       }
     },
     "Write": {
@@ -545,8 +710,30 @@
         "crash": {
           "description": "The crash's registers and stack words; null without a crash.",
           "oneOf": [{ "$ref": "#/$defs/CrashMemory" }, { "type": "null" }]
+        },
+        "changes": {
+          "description": "The values of the words in effects.changes, stretch by stretch; null in a record. Absent before version 4.",
+          "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/ChangedValues" } }, { "type": "null" }]
         }
       }
+    },
+    "ChangedValues": {
+      "description": "The values of one stretch's words, each list in the order of its words.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "objects", "lookup"],
+      "properties": {
+        "at": { "enum": ["render", "reset", "after-reset"] },
+        "objects": { "type": "array", "items": { "$ref": "#/$defs/ChangedValue" } },
+        "lookup": { "type": "array", "items": { "$ref": "#/$defs/ChangedValue" } }
+      }
+    },
+    "ChangedValue": {
+      "description": "A word's values before and after.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["old", "new"],
+      "properties": { "old": { "type": "integer" }, "new": { "type": "integer" } }
     },
     "OldBytes": {
       "description": "The bytes a write replaced.",

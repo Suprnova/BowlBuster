@@ -72,6 +72,7 @@ XBOX_NTSC_U = PlatformProfile(
         title_entry=Point(entry=(0x204AF7,)),
         entity=Point(entry=(0x72679,)),
         players_done=Point(entry=(0x3F159,)),
+        loaded=Point(entry=(0x52932,)),
         scene_id=Point(returns=(0x74326,)),
         first_stale_write=Point(entry=(0x95295,)),
         reset=Point(entry=(0x701E0,)),

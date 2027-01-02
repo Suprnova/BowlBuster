@@ -307,6 +307,8 @@ def _tell(state: str) -> None:
             print(f"route {_session.result}")
         if isinstance(_session, DrivenSession) and (written := _session.written):
             print(f"result: {written.outcome}" + (f" ({written.cause})" if written.cause else ""))
+            if (counts := written.effects.counts) and counts.tokens_gained:
+                print(f"TOKEN GAINED: {counts.tokens_gained}")
             _exit_code = int((written.cause or "").startswith(EMULATOR_LOST))
 
 

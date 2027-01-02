@@ -214,8 +214,16 @@ class ScriptedGame:
     def entity(self, address: int) -> None:
         self._step(self._profile.points.entity.entry[0], (0x7267E,), eax=address)
 
-    def players_done(self, memory: dict[int, bytes] | None = None) -> None:
+    def players_done(self, memory: dict[int, bytes] | None = None, *, loaded: bool = True) -> None:
+        """The players' inits returning, and then, unless it is left out, the saved state applied in the same frame."""
         self._step(self._profile.points.players_done.entry[0], (0x4E8D2,), memory=memory)
+        if loaded:
+            self.loaded()
+
+    def loaded(self) -> None:
+        """The scene's saved state applied, still in the frame of the stop before."""
+        self.frame -= 1
+        self._step(self._profile.points.loaded.entry[0], (0,))
 
     def scene_id(self, scene_id: int) -> None:
         """A scene init returning, with the scene object holding its id."""

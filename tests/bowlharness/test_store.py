@@ -188,7 +188,7 @@ def test_the_progress_stream_has_a_line_per_run_in_order(tmp_path: Path) -> None
         "r1-a1",
         "survived",
         [],
-        None,
+        0,
         0,
     )
 

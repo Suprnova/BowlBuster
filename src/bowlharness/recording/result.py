@@ -13,8 +13,8 @@ from bowlharness.contract.documents import read_document, write_document
 from bowlharness.contract.generated import common_schema
 from bowlharness.contract.generated import result_schema as schema
 
-SCHEMA_VERSION = 3
-NOT_OBSERVED = "the observed-fields list is not confirmed"
+SCHEMA_VERSION = 4
+NOT_OBSERVED = "the session was lost"
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -97,6 +97,8 @@ def build_result(
     resets: list[schema.Reset] | None = None,
     crash_stage: str | None = None,
     flags: list[str] | None = None,
+    effects: schema.Effects | None = None,
+    changes: list[schema.ChangedValues] | None = None,
 ) -> schema.Result:
     """The result of a driven run.
 
@@ -118,6 +120,8 @@ def build_result(
         resets: The test step's resets.
         crash_stage: The stage a crash happened in.
         flags: The integrity flags the run raised.
+        effects: What the run read of the game's state; ``None`` for a session that was lost with its readings.
+        changes: The values of the words the effects list as changed.
     """
     first = manifests[0]
     storage = first.get("storage", {})
@@ -165,7 +169,7 @@ def build_result(
         hang=_hang(hang) if hang else None,
         resets=resets or [],
         integrity=schema.Integrity(flags=flags or []),
-        effects=schema.Effects(observed=False, reason=NOT_OBSERVED),
+        effects=effects or schema.Effects(observed=False, reason=NOT_OBSERVED),
         write_ledger=[
             schema.Write(
                 recording=manifest["run"],
@@ -203,6 +207,7 @@ def build_result(
                 for row in manifest["write_ledger"]
             ],
             crash=schema.CrashMemory(registers=crash["registers"], stack=crash["stack"]) if crash else None,
+            changes=changes,
         ),
     )
 
