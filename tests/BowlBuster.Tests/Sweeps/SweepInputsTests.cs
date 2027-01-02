@@ -6,6 +6,7 @@ using BowlBuster.Sweeps;
 using BowlBuster.Tests.Recordings;
 using BowlBuster.Tests.Simulation;
 using System.Reflection;
+using System.Text;
 
 namespace BowlBuster.Tests.Sweeps;
 
@@ -36,6 +37,10 @@ public sealed class SweepInputsTests : IDisposable
     [Fact]
     public void Build_Library_CarriesNoCommit() =>
         Assert.DoesNotContain('+', typeof(SweepInputs).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion);
+
+    [Fact]
+    public void Build_LibrarySymbols_CarryNoCommit() =>
+        Assert.DoesNotContain("raw.githubusercontent.com", File.ReadAllText(Path.ChangeExtension(typeof(SweepInputs).Assembly.Location, ".pdb"), Encoding.Latin1), StringComparison.Ordinal);
 
     [Fact]
     public void Disc_FileThatIsNoArchive_IsUnchanged()
