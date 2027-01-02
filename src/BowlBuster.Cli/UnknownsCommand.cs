@@ -13,7 +13,8 @@ namespace BowlBuster.Cli;
 /// <c>bowlbuster unknowns</c>: lists what isn't known about the landings of the stored sweep, as work items.
 /// </summary>
 /// <remarks>
-/// Exits 65 when the sweep lacks a recorded target or origin or is stale, and 66 when an input can't be read.
+/// It reads the sweep alone when no recordings are named, and then can't write the catalog's list. Exits 65 when the sweep
+/// lacks a target or an origin or is stale, and 66 when an input can't be read.
 /// </remarks>
 internal static partial class UnknownsCommand
 {
@@ -45,17 +46,19 @@ internal static partial class UnknownsCommand
 
         Command command = new("unknowns", "List what isn't known about the landings of the stored sweep, and the crashes suspected, the one most landings have first.") { limit, write, json };
         inputs.AddTo(command);
-        command.SetAction(parsed => inputs.WithSweep(parsed, error, read =>
+        command.SetAction(parsed => inputs.WithStored(parsed, error, read =>
         {
-            string[] lacking = [.. CacheCommand.Lacking([.. read.Sweep.Targets.Select(read.Sweep.Status)], read.Sweep.Origins, null)];
+            if (read.Recorded is null && parsed.GetValue(write)) return SweepOptions.NeedsRecordings("--write", error);
+
+            IReadOnlyList<string> lacking = read.Lacking([.. read.Targets.Select(read.Status)], read.Origins, null);
             if (lacking is not [])
             {
                 foreach (string problem in lacking) error.WriteLine(problem);
-                error.WriteLine("Run sweep first.");
+                error.WriteLine($"{read.Remedy}.");
                 return CommandLineApp.Rejected;
             }
 
-            IReadOnlyList<SweptUnknown> unknowns = read.Stored.Unknowns(read.Sweep.Targets);
+            IReadOnlyList<SweptUnknown> unknowns = read.Stored.Unknowns(read.Targets);
             string file = Path.Combine(parsed.GetRequiredValue(inputs.Catalog).FullName, FileName);
             if (parsed.GetValue(write)) File.WriteAllText(file, Yaml(unknowns));
 

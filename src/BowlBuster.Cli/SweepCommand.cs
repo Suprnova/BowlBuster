@@ -38,8 +38,8 @@ internal static class SweepCommand
                 return CommandLineApp.Rejected;
             }
 
-            if (SweepOptions.Chosen(parsed.GetValue(origins), sweep.Origins, read.Rules.Vocabulary, "an origin", error) is not { } from
-                || SweepOptions.Chosen(parsed.GetValue(targets), sweep.Targets, read.Rules.Vocabulary, "a target", error) is not { } into)
+            if (SweepOptions.Chosen(parsed.GetValue(origins), sweep.Origins, read.Rules.Vocabulary, "recorded as an origin", error) is not { } from
+                || SweepOptions.Chosen(parsed.GetValue(targets), sweep.Targets, read.Rules.Vocabulary, "recorded as a target", error) is not { } into)
                 return CommandLineApp.Usage;
 
             read.Describe(output);

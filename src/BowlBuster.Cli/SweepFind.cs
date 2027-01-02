@@ -55,7 +55,7 @@ internal sealed class SweepFind
     /// </summary>
     public bool IsAsked(CommandResult result) => new[] { effect, rule, fieldName, objectName }.Any(option => result.GetResult(option) is not null);
 
-    public int Run(ParseResult parsed, int? maxLoads, int? fillers, string? prefer, bool json, TextWriter output, TextWriter error) => Inputs.WithSweep(parsed, error, read =>
+    public int Run(ParseResult parsed, int? maxLoads, int? fillers, string? prefer, bool json, TextWriter output, TextWriter error) => Inputs.WithStored(parsed, error, read =>
     {
         SweepQuery query = new()
         {
@@ -73,50 +73,67 @@ internal sealed class SweepFind
             return CommandLineApp.Usage;
         }
 
-        FillerSearch fillerSearch = new(PlatformProfile.XboxNtscU, read.Recorded.Library, read.Simulator, read.Classifier);
-        if (SweepOptions.Chosen(parsed.GetValue(origins), read.Sweep.Origins, read.Rules.Vocabulary, "an origin", error) is not { } from
-            || SweepOptions.Chosen(parsed.GetValue(targets), read.Sweep.Targets, read.Rules.Vocabulary, "a target", error) is not { } into
-            || PlanText.Preferred(prefer, fillerSearch, read.Rules.Vocabulary, error) is not { } preferred)
+        if (read.Recorded is null && fillers is not null) return SweepOptions.NeedsRecordings("--fillers", error);
+
+        string known = read.Recorded is null ? "swept" : "recorded";
+        if (SweepOptions.Chosen(parsed.GetValue(origins), read.Origins, read.Rules.Vocabulary, $"{known} as an origin", error) is not { } from
+            || SweepOptions.Chosen(parsed.GetValue(targets), read.Targets, read.Rules.Vocabulary, $"{known} as a target", error) is not { } into)
             return CommandLineApp.Usage;
 
-        SweepStatus[] stored = [.. into.Select(read.Sweep.Status)];
-        string[] lacking = [.. CacheCommand.Lacking(stored, from, maxLoads)];
+        SweepStatus[] stored = [.. into.Select(read.Status)];
+        IReadOnlyList<string> lacking = read.Lacking(stored, from, maxLoads);
         if (lacking is not [] && !parsed.GetValue(stale))
         {
             foreach (string problem in lacking) error.WriteLine(problem);
-            error.WriteLine("Run sweep first, or search what is stored with --stale.");
+            error.WriteLine($"{read.Remedy}, or search what is stored with --stale.");
             return CommandLineApp.Rejected;
         }
 
         LoadKey[] searched = [.. stored.Where(static status => status.Stored is not null).Select(static status => status.Target)];
-        SweepFindings found = new SweepSearch(read.Stored, PlatformProfile.XboxNtscU, read.Simulator, read.Classifier)
-            .Find(query, from, searched, maxLoads, Math.Max(parsed.GetValue(limit), fillers ?? 0));
-        IReadOnlyList<IReadOnlyList<FillerPlan>?> plans =
-        [
-            .. fillerSearch.Plan([.. found.Shortest.Take(fillers ?? 0)], preferred),
-            .. found.Shortest.Skip(fillers ?? 0).Select(static _ => (IReadOnlyList<FillerPlan>?)null),
-        ];
-        string[] differing = [.. found.Differing.Select(chain => PlanText.Readable(chain, read.Rules.Vocabulary).ToString())];
-
-        if (json)
+        int most = Math.Max(parsed.GetValue(limit), fillers ?? 0);
+        if (read.Recorded is not { } recorded)
         {
-            output.WriteLine(JsonSerializer.Serialize(
-                new FindOutput.OfSweep(
-                    query, maxLoads, [.. from.Select(CacheCommand.Name)], [.. searched.Select(CacheCommand.Name)], read.Rules.Hash, read.Recorded.RecordingIds, lacking, differing, found.Total,
-                    [.. found.Shortest.Zip(plans, (chain, plan) => FindOutput.ChainOutput.Of(chain, plan, read.Rules.Vocabulary))]),
-                LandingResult.JsonOptions));
+            StoredFindings found = read.Stored.Find(query, from, searched, maxLoads, most);
+            Print(found.Total, [], [.. found.Shortest.Select(chain => FindOutput.ChainOutput.Of(chain, read.Rules.Vocabulary))], () => FindCommand.WriteChains(found.Shortest, read.Rules.Vocabulary, output));
             return CommandLineApp.Success;
         }
 
-        read.Describe(output);
-        output.WriteLine($"query       {Text(query)}");
-        output.WriteLine($"searched    {from.Count} origin(s) into {searched.Length} target(s), {(maxLoads is { } most ? $"up to {most} load(s) apart" : "as far apart as they were swept")}, on every phase");
-        foreach (string problem in lacking) output.WriteLine($"stale       {problem}");
-        if (fillers is { } planned) output.WriteLine($"fillers     planned for the {Math.Min(planned, found.Shortest.Count)} shortest chain(s)");
-        output.WriteLine($"found       {(found.Total is 0 ? "no chain" : $"{found.Total} chain(s){(found.Total > found.Shortest.Count ? $", of which the {found.Shortest.Count} shortest" : ", shortest first")}")}");
-        foreach (string chain in differing) output.WriteLine($"differs     {chain} no longer lands as the sweep stored");
-        FindCommand.WriteChains(found.Shortest, plans, read.Rules.Vocabulary, new LandingView(PlatformProfile.XboxNtscU, read.Rules.Vocabulary, Detail.Brief), output);
+        FillerSearch fillerSearch = new(PlatformProfile.XboxNtscU, recorded.Recorded.Library, recorded.Simulator, recorded.Classifier);
+        if (PlanText.Preferred(prefer, fillerSearch, read.Rules.Vocabulary, error) is not { } preferred) return CommandLineApp.Usage;
+
+        SweepFindings simulated = new SweepSearch(read.Stored, PlatformProfile.XboxNtscU, recorded.Simulator, recorded.Classifier).Find(query, from, searched, maxLoads, most);
+        IReadOnlyList<IReadOnlyList<FillerPlan>?> plans =
+        [
+            .. fillerSearch.Plan([.. simulated.Shortest.Take(fillers ?? 0)], preferred),
+            .. simulated.Shortest.Skip(fillers ?? 0).Select(static _ => (IReadOnlyList<FillerPlan>?)null),
+        ];
+        Print(
+            simulated.Total,
+            [.. simulated.Differing.Select(chain => PlanText.Readable(chain, read.Rules.Vocabulary).ToString())],
+            [.. simulated.Shortest.Zip(plans, (chain, plan) => FindOutput.ChainOutput.Of(chain, plan, read.Rules.Vocabulary))],
+            () => FindCommand.WriteChains(simulated.Shortest, plans, read.Rules.Vocabulary, new LandingView(PlatformProfile.XboxNtscU, read.Rules.Vocabulary, Detail.Brief), output));
         return CommandLineApp.Success;
+
+        void Print(int total, IReadOnlyList<string> differing, IReadOnlyList<FindOutput.ChainOutput> chains, Action writeChains)
+        {
+            if (json)
+            {
+                output.WriteLine(JsonSerializer.Serialize(
+                    new FindOutput.OfSweep(
+                        query, maxLoads, [.. from.Select(CacheCommand.Name)], [.. searched.Select(CacheCommand.Name)], read.Rules.Hash, read.Recorded?.Recorded.RecordingIds, lacking, differing, total, chains),
+                    LandingResult.JsonOptions));
+                return;
+            }
+
+            read.Describe(output);
+            output.WriteLine($"query       {Text(query)}");
+            output.WriteLine($"searched    {from.Count} origin(s) into {searched.Length} target(s), {(maxLoads is { } farthest ? $"up to {farthest} load(s) apart" : "as far apart as they were swept")}, on every phase");
+            foreach (string problem in lacking) output.WriteLine($"stale       {problem}");
+            if (fillers is { } planned) output.WriteLine($"fillers     planned for the {Math.Min(planned, chains.Count)} shortest chain(s)");
+            output.WriteLine($"found       {(total is 0 ? "no chain" : $"{total} chain(s){(total > chains.Count ? $", of which the {chains.Count} shortest" : ", shortest first")}")}");
+            foreach (string chain in differing) output.WriteLine($"differs     {chain} no longer lands as the sweep stored");
+            writeChains();
+        }
     });
 
     private static string Text(SweepQuery query) => string.Join(", ", new[]

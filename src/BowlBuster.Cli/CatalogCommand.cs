@@ -19,8 +19,8 @@ internal static class CatalogCommand
 
     internal static Option<DirectoryInfo> CatalogOption() => new("--catalog")
     {
-        Description = "The catalog directory. Defaults to ./catalog.",
-        DefaultValueFactory = static _ => new DirectoryInfo("catalog"),
+        Description = "The catalog directory; else ./catalog, or the one beside the program.",
+        DefaultValueFactory = static _ => new DirectoryInfo("catalog") is { Exists: true } here ? here : RecordingInputs.Beside("catalog") ?? new DirectoryInfo("catalog"),
     };
 
     private static Command Validate(TextWriter output, TextWriter error)

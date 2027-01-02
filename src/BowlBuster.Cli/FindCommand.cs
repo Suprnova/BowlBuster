@@ -6,6 +6,7 @@ using BowlBuster.Loads;
 using BowlBuster.Platforms;
 using BowlBuster.Search;
 using BowlBuster.Simulation;
+using BowlBuster.Sweeps;
 using System.CommandLine;
 using System.Text.Json;
 
@@ -13,7 +14,7 @@ namespace BowlBuster.Cli;
 
 /// <summary>
 /// <c>bowlbuster find</c>: searches for the chains whose target landing tests a hypothesis, by simulating them, or has an
-/// effect, a rule, a field or an object, in the stored sweep.
+/// effect, a rule, a field or an object, in the stored sweep, which it reads alone when no recordings are named.
 /// </summary>
 /// <remarks>
 /// Finding none is an answer, and exits 0. Exits 64 when something searched for isn't in the catalog, 65 when the
@@ -126,15 +127,36 @@ internal static class FindCommand
     {
         foreach ((FoundChain chain, IReadOnlyList<FillerPlan>? plan) in found.Zip(plans))
         {
-            output.WriteLine();
-            output.WriteLine($"{PlanText.Readable(chain.Chain, vocabulary)} · {chain.Chain.K} load(s)");
+            WriteHead(chain.Chain, vocabulary, output);
             foreach (FoundLanding landing in chain.Landings)
-            {
-                output.WriteLine($"  {PhaseSet.Ordinal(landing.Phase)}  {LandingView.Summary(landing.Classification)}");
-                foreach (LandingMatch match in landing.Matches) output.WriteLine($"       {match.Name}: {(match.Field is { } field ? view.Place(field) : "render path")}");
-            }
+                WriteLanding(landing.Phase, LandingView.Summary(landing.Classification), landing.Matches.Select(match => (match.Name, match.Field is { } field ? view.Place(field) : null)), output);
 
             if (plan is not null) PlanText.Write(plan, vocabulary, output);
         }
+    }
+
+    /// <summary>
+    /// Prints chains as a sweep stored them, in the same words.
+    /// </summary>
+    public static void WriteChains(IReadOnlyList<StoredChain> found, Vocabulary vocabulary, TextWriter output)
+    {
+        foreach (StoredChain chain in found)
+        {
+            WriteHead(chain.Chain, vocabulary, output);
+            foreach (StoredChainLanding landing in chain.Landings)
+                WriteLanding(landing.Phase, LandingView.Summary(landing.Rulings), landing.Matches.Select(static match => (match.Name, match.Place)), output);
+        }
+    }
+
+    private static void WriteHead(Chain chain, Vocabulary vocabulary, TextWriter output)
+    {
+        output.WriteLine();
+        output.WriteLine($"{PlanText.Readable(chain, vocabulary)} · {chain.K} load(s)");
+    }
+
+    private static void WriteLanding(Phase phase, string summary, IEnumerable<(string Name, string? Place)> matches, TextWriter output)
+    {
+        output.WriteLine($"  {PhaseSet.Ordinal(phase)}  {summary}");
+        foreach ((string name, string? place) in matches) output.WriteLine($"       {name}: {place ?? "render path"}");
     }
 }

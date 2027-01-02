@@ -42,7 +42,7 @@ internal static class RecordingInputs
     /// <returns>The exit code.</returns>
     public static int WithFolder(DirectoryInfo? named, DirectoryInfo? disc, Vocabulary vocabulary, TextWriter error, Func<RecordingFolder, DirectoryInfo, int> use)
     {
-        if ((named ?? Named(RecordingsVariable)) is not { } recordings)
+        if (Recordings(named) is not { } recordings)
         {
             error.WriteLine($"Name the folder of recordings with --recordings or {RecordingsVariable}.");
             return CommandLineApp.Usage;
@@ -62,6 +62,20 @@ internal static class RecordingInputs
     /// </summary>
     public static DirectoryInfo? Disc(DirectoryInfo? named) =>
         named ?? Named(DiscVariable);
+
+    /// <summary>
+    /// The folder of recordings <c>--recordings</c> named, else the one <see cref="RecordingsVariable"/> names, else none.
+    /// </summary>
+    public static DirectoryInfo? Recordings(DirectoryInfo? named) =>
+        named ?? Named(RecordingsVariable);
+
+    /// <summary>
+    /// A directory that comes with the program, or <see langword="null"/> when it has none.
+    /// </summary>
+    /// <param name="name">The directory's name.</param>
+    /// <param name="program">The program's own directory, unless it is the one running.</param>
+    public static DirectoryInfo? Beside(string name, string? program = null) =>
+        new DirectoryInfo(Path.Combine(program ?? AppContext.BaseDirectory, name)) is { Exists: true } found ? found : null;
 
     /// <summary>
     /// The directory an environment variable names, or <see langword="null"/> when it isn't set.
