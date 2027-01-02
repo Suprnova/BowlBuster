@@ -77,6 +77,7 @@ public sealed class StoredSweep(string folder, RuleCatalog catalog)
         return
         [
             .. targets
+                .OrderBy(target => SweepFile.PathOf(folder, target), StringComparer.Ordinal)
                 .AsParallel()
                 .AsOrdered()
                 .WithDegreeOfParallelism(FilesAtOnce)

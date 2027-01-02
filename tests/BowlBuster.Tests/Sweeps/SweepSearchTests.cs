@@ -156,4 +156,19 @@ public sealed class SweepSearchTests : IDisposable
         Assert.All(unknowns, static unknown => Assert.InRange(unknown.Landings, 1, 12));
         Assert.Equal(unknowns.Select(static unknown => unknown.Landings).OrderDescending(), unknowns.Select(static unknown => unknown.Landings));
     }
+
+    [Fact]
+    public void Unknowns_WithTargetsInAnyOrder_GiveTheSameChains()
+    {
+        Store(1);
+        LoadKey other = new("OTHR", Costumes.None);
+        SweptTarget swept = SweepFile.Read(SweepFile.PathOf(folder.FullName, TargetKey));
+        SweepFile.Write(SweepFile.PathOf(folder.FullName, other), swept with { Header = swept.Header with { Target = other } });
+        StoredSweep stored = new(folder.FullName, Catalog(Rules));
+
+        IReadOnlyList<SweptUnknown> unknowns = stored.Unknowns([TargetKey, other]);
+
+        Assert.NotEmpty(unknowns);
+        Assert.Equal(stored.Unknowns([other, TargetKey]).Select(static unknown => unknown.Shortest.ToString()), unknowns.Select(static unknown => unknown.Shortest.ToString()));
+    }
 }
