@@ -1,0 +1,211 @@
+{
+  "scene": "GG02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00A96F4C"
+  },
+  "heap": {
+    "top": "0x00B61630",
+    "cursor": "0x00B61630",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 147,
+      "header": "0x007BC8E0",
+      "address": "0x007BC900",
+      "size": "0x0001B180",
+      "recorded": "0x007BC080",
+      "requested": "0x0001B180",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 434,
+      "header": "0x0090F6F8",
+      "address": "0x0090F740",
+      "size": "0x00041800",
+      "recorded": "0x0090EEC0",
+      "requested": "0x00041800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 2601,
+      "header": "0x00A8DB10",
+      "address": "0x00A8DB20",
+      "size": "0x0001C300",
+      "recorded": "0x00A8D2A0",
+      "requested": "0x0001C300",
+      "alignment": "0x00000010",
+      "caller": "0x00068E71"
+    },
+    {
+      "position": 1,
+      "op": 2715,
+      "header": "0x00AB3140",
+      "address": "0x00AB3150",
+      "size": "0x0000005C",
+      "recorded": "0x00AB28D0",
+      "requested": "0x0000005C",
+      "alignment": "0x00000010",
+      "caller": "0x0003230E"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "GG\\GG02.HOP",
+      "GG\\GG02",
+      "GG\\GG02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00A8D2A8",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96464",
+      "bytes": "D11B6A46"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96468",
+      "bytes": "06"
+    },
+    {
+      "position": 1,
+      "address": "0x00A9647C",
+      "bytes": "04"
+    },
+    {
+      "position": 1,
+      "address": "0x00A966DC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A966E0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A966F8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A966FC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96700",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96704",
+      "bytes": "D028AB00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96708",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96718",
+      "bytes": "0000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A9671A",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96720",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96724",
+      "bytes": "D21B6A46"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96728",
+      "bytes": "06007D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96729",
+      "bytes": "00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A9672A",
+      "bytes": "7D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00A9672C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96730",
+      "bytes": "A05C0600"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96734",
+      "bytes": "80D89100"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96738",
+      "bytes": "00000100"
+    },
+    {
+      "position": 1,
+      "address": "0x00A9673C",
+      "bytes": "04010200"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96740",
+      "bytes": "00000004"
+    },
+    {
+      "position": 1,
+      "address": "0x00A96744",
+      "bytes": "05181800"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x466A1BD1",
+      "name": "SIGN_MECH_01",
+      "class": "EvilHop.Assets.PlatformAsset"
+    },
+    {
+      "id": "0x466A1BD2",
+      "name": "SIGN_MECH_02",
+      "class": "EvilHop.Assets.PlatformAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

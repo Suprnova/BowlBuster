@@ -1,0 +1,235 @@
+{
+  "scene": "GG02",
+  "sphere": {
+    "position": 0,
+    "address": "0x00AD160C"
+  },
+  "heap": {
+    "top": "0x00B61630",
+    "cursor": "0x00B61630",
+    "depth": 8
+  },
+  "blocks": [
+    {
+      "position": 1,
+      "op": 196,
+      "header": "0x007DA650",
+      "address": "0x007DA680",
+      "size": "0x0002F800",
+      "recorded": "0x007D9E00",
+      "requested": "0x0002F800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 434,
+      "header": "0x0090F6F8",
+      "address": "0x0090F740",
+      "size": "0x00041800",
+      "recorded": "0x0090EEC0",
+      "requested": "0x00041800",
+      "alignment": "0x00000040",
+      "caller": "0x00192860"
+    },
+    {
+      "position": 1,
+      "op": 3210,
+      "header": "0x00AD1590",
+      "address": "0x00AD15A0",
+      "size": "0x000001C0",
+      "recorded": "0x00AD0D20",
+      "requested": "0x000001C0",
+      "alignment": "0x00000010",
+      "caller": "0x00033273"
+    }
+  ],
+  "outside": [],
+  "archives": [
+    [],
+    [
+      "PL\\PLY2",
+      "MN\\MNUI",
+      "MN\\MNUI_US",
+      "GG\\GG02.HOP",
+      "GG\\GG02",
+      "GG\\GG02_US"
+    ]
+  ],
+  "values": [
+    {
+      "position": 1,
+      "address": "0x00AD0D28",
+      "bytes": "1E"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0D94",
+      "bytes": "CA08052C"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0D98",
+      "bytes": "1E"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0D9C",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DA0",
+      "bytes": "D0C80300"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DB0",
+      "bytes": "F290479B"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DB4",
+      "bytes": "1E"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DB8",
+      "bytes": "48DB7D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DBC",
+      "bytes": "D0C80300"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DC0",
+      "bytes": "40DB7D00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DC4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DC8",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DCC",
+      "bytes": "589015D0"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DD0",
+      "bytes": "1E"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DD8",
+      "bytes": "D0C8"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DDA",
+      "bytes": "03"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DE0",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DE4",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DE8",
+      "bytes": "8B400E2F"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DEC",
+      "bytes": "1E011F00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DED",
+      "bytes": "01"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DEE",
+      "bytes": "1F00"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DF0",
+      "bytes": "387C9300"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DF4",
+      "bytes": "D0C80300"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DF8",
+      "bytes": "307C9300"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0DFC",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0E00",
+      "bytes": "00000000"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0E04",
+      "bytes": "04C1CC81"
+    },
+    {
+      "position": 1,
+      "address": "0x00AD0E08",
+      "bytes": "1E"
+    }
+  ],
+  "assets": [
+    {
+      "id": "0x2C0508CA",
+      "name": "POWERUP DISP",
+      "class": "EvilHop.Assets.DispatcherAsset"
+    },
+    {
+      "id": "0x2F0E408B",
+      "name": "MINDY_1_ON_DEATH_DISP",
+      "class": "EvilHop.Assets.DispatcherAsset"
+    },
+    {
+      "id": "0x81CCC104",
+      "name": "MINDY_2_ON_DEATH_DISP",
+      "class": "EvilHop.Assets.DispatcherAsset"
+    },
+    {
+      "id": "0x9B4790F2",
+      "name": "_MENU_STREAMING_SOUNDS_ALL DISP",
+      "class": "EvilHop.Assets.DispatcherAsset"
+    },
+    {
+      "id": "0xD0159058",
+      "name": "MINDY_CONVER_DISP",
+      "class": "EvilHop.Assets.DispatcherAsset"
+    }
+  ],
+  "directories": [],
+  "answers": []
+}

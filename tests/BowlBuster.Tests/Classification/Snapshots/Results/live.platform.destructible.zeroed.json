@@ -1,0 +1,323 @@
+{
+  "render": {
+    "rule": "render.bucket",
+    "outcome": "returns",
+    "effects": [
+      {
+        "kind": "none",
+        "at": null
+      }
+    ],
+    "crash": null,
+    "unknown": null,
+    "status": "derived",
+    "traced": false,
+    "conditions": {
+      "render.bucket-add": "returns"
+    },
+    "hypotheses": []
+  },
+  "fields": [
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SIGN_MECH_01",
+        "element": 53,
+        "id": "0x466A1BD1",
+        "name": "destructible",
+        "offset": "0x2A4",
+        "address": "0x00A96F84",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 2601
+      },
+      "written": "zero",
+      "write": "whole",
+      "rule": "live.platform.destructible",
+      "outcome": "zeroed",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.platform.destructible",
+          "outcome": "zeroed"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x00000000",
+        "original": "0x00AB28D0",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [
+        "destructible-unbreakable"
+      ],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SIGN_MECH_02",
+        "element": 54,
+        "id": "0x466A1BD2",
+        "name": "id",
+        "offset": "0x4",
+        "address": "0x00A96FA4",
+        "size": 4,
+        "kind": "AssetId"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 2601
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": null,
+      "outcome": "no-rule",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "no-rule",
+        "key": {
+          "region": "live",
+          "type": "PLAT/Mechanism",
+          "field": "id"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x466A1BD2",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SIGN_MECH_02",
+        "element": 54,
+        "id": "0x466A1BD2",
+        "name": "baseType",
+        "offset": "0x8",
+        "address": "0x00A96FA8",
+        "size": 1,
+        "kind": "BaseType"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 2601
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.type",
+      "outcome": "not-saved",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.type",
+          "outcome": "not-saved"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x06",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.saved-bits": "0"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SIGN_MECH_02",
+        "element": 54,
+        "id": "0x466A1BD2",
+        "name": "linkCount",
+        "offset": "0x9",
+        "address": "0x00A96FA9",
+        "size": 1,
+        "kind": "U8"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 2601
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.link-count",
+      "outcome": "no-links-to-read",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "leave"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x33",
+        "original": "0x00",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.links": "overwritten"
+      },
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SIGN_MECH_02",
+        "element": 54,
+        "id": "0x466A1BD2",
+        "name": "baseFlags",
+        "offset": "0xA",
+        "address": "0x00A96FAA",
+        "size": 2,
+        "kind": "Flags"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 2601
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.flags",
+      "outcome": "other-flags",
+      "effects": [],
+      "crash": null,
+      "unknown": {
+        "reason": "untraced-reader",
+        "key": {
+          "rule": "live.base.flags",
+          "outcome": "other-flags"
+        },
+        "suspect": null
+      },
+      "status": null,
+      "traced": false,
+      "values": {
+        "value": "0x4083",
+        "original": "0x007D",
+        "source": "capture"
+      },
+      "conditions": {},
+      "hypotheses": [],
+      "affected": []
+    },
+    {
+      "field": {
+        "region": "live",
+        "type": "PLAT/Mechanism",
+        "chain": [
+          "Base",
+          "Entity",
+          "PLAT",
+          "PLAT/Mechanism"
+        ],
+        "object": "SIGN_MECH_02",
+        "element": 54,
+        "id": "0x466A1BD2",
+        "name": "links",
+        "offset": "0xC",
+        "address": "0x00A96FAC",
+        "size": 4,
+        "kind": "Address"
+      },
+      "block": {
+        "kind": "live-object",
+        "caller": "0x00068E71",
+        "position": 1,
+        "op": 2601
+      },
+      "written": "4.1f",
+      "write": "whole",
+      "rule": "live.base.links",
+      "outcome": "exit-events",
+      "effects": [],
+      "crash": {
+        "from": "play",
+        "by": "leave"
+      },
+      "unknown": null,
+      "status": "observed",
+      "traced": false,
+      "values": {
+        "value": "0x40833333",
+        "original": "0x00000000",
+        "source": "capture"
+      },
+      "conditions": {
+        "object.gets-exit-events": "true"
+      },
+      "hypotheses": [],
+      "affected": []
+    }
+  ]
+}
