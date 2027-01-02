@@ -2,9 +2,10 @@
 
   <PropertyGroup>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- A stored sweep is tied to the build of this library, which must not change with every commit. -->
+    <!-- A stored sweep is tied to the build of this library, which must not change with the commit or the folder. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <EnableSourceLink>false</EnableSourceLink>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/BowlBuster</PathMap>
   </PropertyGroup>
 
   <ItemGroup>
