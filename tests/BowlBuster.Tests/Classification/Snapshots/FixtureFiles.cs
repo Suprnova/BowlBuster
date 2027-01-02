@@ -1,3 +1,4 @@
+using BowlBuster.Classification;
 using System.Runtime.CompilerServices;
 
 namespace BowlBuster.Tests.Classification.Snapshots;
@@ -19,4 +20,12 @@ internal static class FixtureFiles
         Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*.json").Select(static file => Path.GetFileNameWithoutExtension(file)!).Order(StringComparer.Ordinal) : [];
 
     public static string In(string folder, string name) => Path.Combine(folder, name + ".json");
+
+    /// <summary>The rule outcomes a landing has, as fixtures are named for them.</summary>
+    public static IEnumerable<string> Outcomes(LandingResult result) => result.Fields
+        .SelectMany(static field => field.Affected.Prepend(field))
+        .Prepend<RulingResult>(result.Render)
+        .Where(static ruling => ruling.Rule is not null && ruling.Outcome is not null)
+        .Select(static ruling => $"{ruling.Rule}.{ruling.Outcome}")
+        .Distinct();
 }

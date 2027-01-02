@@ -40,7 +40,7 @@ public class FixtureWriter(ITestOutputHelper output)
         Directory.CreateDirectory(landings);
         Directory.CreateDirectory(results);
         foreach (string name in FixtureFiles.Names(results))
-            covered.UnionWith(Outcomes(JsonSerializer.Deserialize<LandingResult>(File.ReadAllText(FixtureFiles.In(results, name)), LandingFixture.Json)!));
+            covered.UnionWith(FixtureFiles.Outcomes(JsonSerializer.Deserialize<LandingResult>(File.ReadAllText(FixtureFiles.In(results, name)), LandingFixture.Json)!));
 
         ReadLog log = new();
         foreach (SimulatedLoad load in Loads(log))
@@ -49,7 +49,7 @@ public class FixtureWriter(ITestOutputHelper output)
             foreach (uint sphere in Spheres(load.Landing!.Memory))
             {
                 (Landing landing, LandingResult result) = recorder.Classify(sphere);
-                string[] added = [.. Outcomes(result).Where(outcome => !covered.Contains(outcome) && refused.GetValueOrDefault(outcome).Tries < MostTries)];
+                string[] added = [.. FixtureFiles.Outcomes(result).Where(outcome => !covered.Contains(outcome) && refused.GetValueOrDefault(outcome).Tries < MostTries)];
                 if (added.Length is 0) continue;
 
                 LandingFixture fixture = recorder.FixtureOf(landing);
@@ -92,13 +92,6 @@ public class FixtureWriter(ITestOutputHelper output)
 
     private static bool IsSmall(LandingFixture fixture) =>
         fixture.Values.Sum(static value => value.Bytes.Length / 2) <= LandingFixture.MostBytes && fixture.Values.All(static value => value.Bytes.Length / 2 <= LandingFixture.LongestValue);
-
-    private static IEnumerable<string> Outcomes(LandingResult result) => result.Fields
-        .SelectMany(static field => field.Affected.Prepend(field))
-        .Prepend<RulingResult>(result.Render)
-        .Where(static ruling => ruling.Rule is not null && ruling.Outcome is not null)
-        .Select(static ruling => $"{ruling.Rule}.{ruling.Outcome}")
-        .Distinct();
 
     /// <summary>A landing of each load of the recording, after the load it starts with.</summary>
     private static IEnumerable<SimulatedLoad> Loads(ReadLog log)

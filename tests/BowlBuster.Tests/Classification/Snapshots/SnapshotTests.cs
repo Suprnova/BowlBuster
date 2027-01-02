@@ -35,6 +35,15 @@ public class SnapshotTests
 
     [Theory]
     [MemberData(nameof(Landings))]
+    public void Results_OfARecordedLanding_HaveTheOutcomeTheyAreNamedFor(string name)
+    {
+        LandingResult result = JsonSerializer.Deserialize<LandingResult>(File.ReadAllText(FixtureFiles.In(FixtureFiles.Results, name)), LandingFixture.Json)!;
+
+        Assert.Contains(name, FixtureFiles.Outcomes(result));
+    }
+
+    [Theory]
+    [MemberData(nameof(Landings))]
     public void Fixture_OfARecordedLanding_HoldsFieldValuesAndNoBlock(string name)
     {
         LandingFixture fixture = Read(name);
